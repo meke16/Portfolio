@@ -3,7 +3,7 @@ import {
   collection, getDocs, updateDoc, deleteDoc, doc,
   addDoc, serverTimestamp, query, where,
 } from "firebase/firestore";
-import { Mail, Trash2, RefreshCw, Inbox, Send } from "lucide-react";
+import { Mail, Trash2, RefreshCw, Inbox, Send, X } from "lucide-react";
 import { useFirestorePortfolio } from "../../context/FirestorePortfolioContext";
 
 function timeValue(c) {
