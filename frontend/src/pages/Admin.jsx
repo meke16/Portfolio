@@ -81,11 +81,9 @@ function Login() {
               <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               Secure Access
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight text-white tracking-tight">
-              Cher
-              <br />
-              <span className="text-accent">Portfolio</span>
-            </h1>
+            <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-white text-xl font-bold shadow-premium-accent">
+              CP
+            </div>
             <div className="w-10 h-0.5 bg-accent/60 rounded-full" />
             <p className="text-sm text-gray-400 max-w-xs leading-relaxed">
               Manage your projects, content, and analytics from a single command center.
