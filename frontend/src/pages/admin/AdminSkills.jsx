@@ -110,26 +110,26 @@ export default function AdminSkills() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-10 pb-10">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b-[3px] border-white/20 pb-8">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-6">
         <div>
-          <h1 className="text-4xl font-black text-white tracking-tighter uppercase italic">Skills Arsenal</h1>
-          <p className="text-gray-500 font-bold mt-1 text-sm uppercase tracking-wider">Technical capability indexing</p>
+          <h1 className="text-3xl font-bold text-white">Skills Arsenal</h1>
+          <p className="text-gray-500 text-sm mt-1">Technical capability indexing</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
           disabled={!db}
-          className="inline-flex items-center gap-3 px-6 py-3.5 border-[2.5px] border-white bg-white text-black text-[11px] font-black uppercase tracking-widest shadow-brutalist-accent hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all disabled:opacity-50"
+          className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent disabled:opacity-50"
         >
-          <Plus className="w-4 h-4" strokeWidth={3} />
+          <Plus className="w-4 h-4" strokeWidth={2} />
           Register new skill
         </button>
       </div>
 
       {skills.length === 0 ? (
-        <div className="border-[3px] border-white bg-[#111111] py-20 text-center shadow-brutalist-white">
-          <p className="text-white/20 font-black uppercase tracking-widest text-sm italic">No assets indexed.</p>
-          <p className="text-[10px] text-white/10 mt-2 font-bold uppercase tracking-widest">Initialize your professional stack.</p>
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 py-20 text-center shadow-premium-sm">
+          <p className="text-gray-500 text-sm">No assets indexed.</p>
+          <p className="text-xs text-gray-600 mt-2">Initialize your professional stack.</p>
         </div>
       ) : (
         <div className="space-y-12">
@@ -138,7 +138,7 @@ export default function AdminSkills() {
             if (!categories.length) return null;
             return (
               <div key={section.key} className="space-y-8">
-                <h2 className="text-2xl font-black text-white uppercase italic tracking-tight border-l-[6px] border-white pl-4">
+                <h2 className="text-2xl font-bold text-white border-l-4 border-accent pl-4">
                   {section.title}
                 </h2>
                 {categories.map((cat) => {
@@ -146,16 +146,16 @@ export default function AdminSkills() {
                   if (!list.length) return null;
                   return (
                     <div key={`${section.key}-${cat}`} className="space-y-4">
-                      <h3 className="text-[10px] font-black text-white/30 uppercase tracking-[0.25em]">{cat}</h3>
+                      <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">{cat}</h3>
                       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {list.map((skill) => (
                           <div
                             key={skill.id}
-                            className="group border-[2px] border-white bg-[#111111] p-5 flex gap-4 shadow-brutalist-white hover:shadow-brutalist-white-lg transition-all"
+                            className="group rounded-lg bg-white/[0.02] border border-white/5 p-5 flex gap-4 shadow-premium-sm transition-all"
                           >
                             <div className="shrink-0">
                               {skill.logo ? (
-                                <div className="w-12 h-12 border-[1.5px] border-white bg-[#0a0a0a] p-2 shadow-brutalist-white-sm">
+                                <div className="w-12 h-12 rounded-lg border border-white/10 bg-white/[0.02] p-2">
                                   <img
                                     src={skill.logo}
                                     alt=""
@@ -163,39 +163,39 @@ export default function AdminSkills() {
                                   />
                                 </div>
                               ) : (
-                                <div className="w-12 h-12 border-[1.5px] border-white bg-black flex items-center justify-center text-lg font-black text-white shadow-brutalist-white-sm uppercase italic">
+                                <div className="w-12 h-12 rounded-lg border border-white/10 bg-black flex items-center justify-center text-lg font-bold text-white">
                                   {skill.name?.charAt(0)}
                                 </div>
                               )}
                             </div>
                             <div className="flex-1 min-w-0 space-y-3">
                               <div className="flex items-start justify-between gap-2">
-                                <h4 className="font-black text-sm text-white uppercase truncate tracking-tight italic">{skill.name}</h4>
+                                <h4 className="font-semibold text-sm text-white truncate">{skill.name}</h4>
                                 <div className="flex gap-1 shrink-0">
                                   <button
                                     type="button"
                                     onClick={() => openEdit(skill)}
-                                    className="p-1.5 border-[1.5px] border-white bg-[#161616] text-white hover:bg-white hover:text-black transition-all shadow-brutalist-white-sm active:shadow-none"
+                                    className="p-1.5 rounded border border-white/10 text-gray-300 hover:bg-white/5 transition-all"
                                   >
-                                    <Pencil className="w-3.5 h-3.5" strokeWidth={2.5} />
+                                    <Pencil className="w-3.5 h-3.5" strokeWidth={1.5} />
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setDeleteId(skill.id)}
-                                    className="p-1.5 border-[1.5px] border-white bg-[#161616] text-red-500 hover:bg-red-600 hover:text-white transition-all shadow-brutalist-white-sm active:shadow-none"
+                                    className="p-1.5 rounded border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-all"
                                   >
-                                    <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
+                                    <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                                   </button>
                                 </div>
                               </div>
                               <div className="space-y-1.5">
-                                <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-white/30">
+                                <div className="flex justify-between text-xs text-gray-500">
                                   <span>Efficiency</span>
                                   <span className="text-accent">{skill.proficiency}%</span>
                                 </div>
-                                <div className="h-2.5 border-[1.5px] border-white bg-[#0a0a0a] overflow-hidden p-[1px]">
+                                <div className="h-2 rounded-full bg-white/5 overflow-hidden">
                                   <div
-                                    className="h-full bg-white transition-all duration-1000"
+                                    className="h-full rounded-full bg-accent transition-all duration-1000"
                                     style={{ width: `${skill.proficiency}%` }}
                                   />
                                 </div>
@@ -215,22 +215,22 @@ export default function AdminSkills() {
 
       {open && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-[2px]">
-          <div className="w-full max-w-md border-[3px] border-white bg-[#111111] shadow-brutalist-white-lg overflow-y-auto max-h-[90vh]">
-            <div className="flex items-center justify-between p-6 border-b-[3px] border-white/20 bg-[#111111] sticky top-0 z-10">
-              <h2 className="text-2xl font-black text-white uppercase italic tracking-tight">
+          <div className="w-full max-w-md rounded-xl bg-gray-900 border border-white/10 shadow-premium-lg overflow-y-auto max-h-[90vh]">
+            <div className="flex items-center justify-between p-6 border-b border-white/10 sticky top-0 z-10 bg-gray-900">
+              <h2 className="text-xl font-bold text-white">
                 {editing ? "Modify Skill" : "Define Skill"}
               </h2>
               <button
                 type="button"
                 onClick={close}
-                className="p-2 border-[2px] border-white text-white hover:bg-white hover:text-black transition-all shadow-brutalist-white-sm active:shadow-none"
+                className="p-2 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition-all"
               >
-                <X className="w-5 h-5" strokeWidth={3} />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
-            <form onSubmit={handleSubmit} className="p-8 space-y-6">
+            <form onSubmit={handleSubmit} className="p-6 space-y-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Archetype</label>
+                <label className="text-xs font-medium text-gray-400">Archetype</label>
                 <select
                   value={form.skillType}
                   onChange={(e) => {
@@ -241,14 +241,14 @@ export default function AdminSkills() {
                       category: "",
                     });
                   }}
-                  className="w-full px-4 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none focus:bg-[#161616] shadow-brutalist-white-sm uppercase"
+                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 >
                   <option value="hard">TECHNICAL ASSET</option>
                   <option value="soft">COGNITIVE ASSET</option>
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Classification</label>
+                <label className="text-xs font-medium text-gray-400">Classification</label>
                 <select
                   value={categorySelectValue}
                   onChange={(e) => {
@@ -261,7 +261,7 @@ export default function AdminSkills() {
                     setCategoryMode("existing");
                     setForm({ ...form, category: value });
                   }}
-                  className="w-full px-4 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none focus:bg-[#161616] shadow-brutalist-white-sm uppercase"
+                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 >
                   <option value="">SELECT INDEX</option>
                   {typeCategories.map((category) => (
@@ -272,39 +272,39 @@ export default function AdminSkills() {
               </div>
               {categoryMode === "new" && (
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-white/40">New Index Identity</label>
+                  <label className="text-xs font-medium text-gray-400">New Index Identity</label>
                   <input
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
                     placeholder="e.g. INFRASTRUCTURE"
-                    className="w-full px-4 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none shadow-brutalist-white-sm uppercase"
+                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                   />
                 </div>
               )}
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Skill Identity *</label>
+                <label className="text-xs font-medium text-gray-400">Skill Identity *</label>
                 <input
                   required
                   placeholder="e.g. REACT.JS"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none shadow-brutalist-white-sm uppercase"
+                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 />
               </div>
-              <div className="p-6 border-[2px] border-white bg-[#0a0a0a] shadow-brutalist-white-sm">
+              <div className="rounded-lg bg-white/[0.02] border border-white/5 p-6">
                 <ImageUploadField
                   folder="skills"
                   value={form.logo}
                   onChange={(url) => setForm({ ...form, logo: url })}
                 />
-                <p className="text-[9px] font-bold text-gray-500 uppercase mt-4 tracking-widest">Input stream requirement: SVG/PNG.</p>
+                <p className="text-xs text-gray-500 mt-4">Input stream requirement: SVG/PNG.</p>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-white/40">
+                  <label className="text-xs font-medium text-gray-400">
                     Efficiency rating
                   </label>
-                  <span className="text-xs font-black text-accent bg-accent/5 px-2 py-1 border border-white/10">{form.proficiency}%</span>
+                  <span className="text-xs font-semibold text-accent bg-accent/5 px-2 py-1 rounded border border-accent/10">{form.proficiency}%</span>
                 </div>
                 <input
                   type="range"
@@ -315,20 +315,20 @@ export default function AdminSkills() {
                   onChange={(e) =>
                     setForm({ ...form, proficiency: Number(e.target.value) })
                   }
-                  className="w-full h-2 bg-[#0a0a0a] border border-white/20 appearance-none cursor-pointer accent-white"
+                  className="w-full h-2 rounded-full bg-white/5 appearance-none cursor-pointer accent-accent"
                 />
               </div>
-              <div className="flex justify-end gap-4 pt-6 border-t-[2px] border-white/20 border-dashed">
+              <div className="flex justify-end gap-4 pt-6 border-t border-white/10">
                 <button
                   type="button"
                   onClick={close}
-                  className="px-8 py-4 border-[2.5px] border-white bg-transparent text-white text-[11px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-brutalist-white-sm"
+                  className="px-4 py-2 rounded-lg border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/5 transition-all"
                 >
                   Terminate
                 </button>
                 <button
                   type="submit"
-                  className="px-8 py-4 border-[2.5px] border-white bg-white text-black text-[11px] font-black uppercase tracking-widest shadow-brutalist-accent hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
+                  className="px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
                 >
                   {editing ? "Update Ledger" : "Commit Entry"}
                 </button>
@@ -340,21 +340,21 @@ export default function AdminSkills() {
 
       {deleteId != null && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-[2px]">
-          <div className="w-full max-w-md border-[3px] border-white bg-[#111111] p-8 shadow-brutalist-white-lg">
-            <h3 className="text-xl font-black text-white uppercase italic tracking-tight">Purge Skill?</h3>
-            <p className="text-sm font-bold text-gray-500 mt-4 uppercase leading-relaxed">Warning: Irreversible deletion of professional asset.</p>
+          <div className="w-full max-w-md rounded-xl bg-gray-900 border border-white/10 p-6 shadow-premium-lg">
+            <h3 className="text-xl font-bold text-white">Purge Skill?</h3>
+            <p className="text-sm text-gray-400 mt-4">Warning: Irreversible deletion of professional asset.</p>
             <div className="flex justify-end gap-4 mt-10">
               <button
                 type="button"
                 onClick={() => setDeleteId(null)}
-                className="px-8 py-4 border-[2px] border-white bg-transparent text-white text-[10px] font-black uppercase tracking-widest shadow-brutalist-white-sm"
+                className="px-4 py-2 rounded-lg border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/5 transition-all"
               >
                 Abort
               </button>
               <button
                 type="button"
                 onClick={confirmDelete}
-                className="px-8 py-4 border-[2px] border-white bg-red-600 text-white text-[10px] font-black uppercase tracking-widest shadow-brutalist-white-sm"
+                className="px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium hover:bg-red-500/20 transition-all"
               >
                 Purge
               </button>

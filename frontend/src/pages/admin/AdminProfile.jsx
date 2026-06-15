@@ -88,103 +88,103 @@ export default function AdminProfile() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-10 pb-10">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b-[3px] border-white/20 pb-8">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-6">
         <div>
-          <h1 className="text-4xl font-black text-white tracking-tighter uppercase italic">Identity Matrix</h1>
-          <p className="text-gray-500 font-bold mt-1 text-sm uppercase tracking-wider">Core profile configuration and nexus points</p>
+          <h1 className="text-3xl font-bold text-white">Identity Matrix</h1>
+          <p className="text-gray-500 text-sm mt-1">Core profile configuration and nexus points</p>
         </div>
       </div>
 
       <form onSubmit={handleSave} className="space-y-10">
         {/* Basic Information */}
-        <section className="border-[3px] border-white bg-[#111111] shadow-brutalist-white p-10 space-y-10">
-          <div className="flex items-center gap-5 border-b-[2px] border-white/10 pb-6">
-            <User className="w-8 h-8 text-white" strokeWidth={3} />
-            <h2 className="text-2xl font-black text-white uppercase italic tracking-tight">Biometric Metadata</h2>
+        <section className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+            <User className="w-5 h-5 text-accent" strokeWidth={1.5} />
+            <h2 className="text-xl font-bold text-white">Biometric Metadata</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-10">
+          <div className="grid sm:grid-cols-2 gap-6 mt-6">
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Legal Identity *</label>
+              <label className="text-xs font-medium text-gray-400">Legal Identity *</label>
               <input
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-6 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none focus:bg-[#161616] shadow-brutalist-white-sm transition-all uppercase placeholder:text-white/10"
+                className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Professional Title</label>
+              <label className="text-xs font-medium text-gray-400">Professional Title</label>
               <input
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. SYSTEMS ARCHITECT"
-                className="w-full px-6 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none focus:bg-[#161616] shadow-brutalist-white-sm transition-all uppercase placeholder:text-white/10"
+                className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
               />
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Primary Communication Link *</label>
+          <div className="space-y-2 mt-6">
+            <label className="text-xs font-medium text-gray-400">Primary Communication Link *</label>
             <input
               type="email"
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full px-6 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none focus:bg-[#161616] shadow-brutalist-white-sm placeholder:text-white/10"
+              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
             />
           </div>
 
-          <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Persona Narrative (Bio)</label>
+          <div className="space-y-2 mt-6">
+            <label className="text-xs font-medium text-gray-400">Persona Narrative (Bio)</label>
             <textarea
               rows={4}
               value={form.bio}
               onChange={(e) => setForm({ ...form, bio: e.target.value })}
-              className="w-full px-6 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none focus:bg-[#161616] shadow-brutalist-white-sm transition-all resize-none placeholder:text-white/10"
+              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all resize-none"
             />
           </div>
         </section>
 
         {/* Visual Identity */}
-        <section className="border-[3px] border-white bg-[#111111] shadow-brutalist-white p-10 space-y-8">
-          <div className="flex items-center gap-5 border-b-[2px] border-white/10 pb-6">
-            <Image className="w-8 h-8 text-white" strokeWidth={3} />
-            <h2 className="text-2xl font-black text-white uppercase italic tracking-tight">Visual Authentication</h2>
+        <section className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+            <Image className="w-5 h-5 text-accent" strokeWidth={1.5} />
+            <h2 className="text-xl font-bold text-white">Visual Authentication</h2>
           </div>
-          <div className="p-8 border-[2px] border-white bg-[#0a0a0a] shadow-brutalist-white-sm">
+          <div className="rounded-lg bg-white/[0.02] border border-white/5 p-6 mt-6">
             <ImageUploadField
-              label={<span className="text-[10px] font-black uppercase tracking-widest text-white/40">Portrait Payload</span>}
+              label={<span className="text-xs font-medium text-gray-400">Portrait Payload</span>}
               folder="profile"
               value={form.profile_image}
               onChange={(url) => setForm({ ...form, profile_image: url })}
-              helperText={<span className="text-[9px] font-bold text-gray-500 uppercase tracking-tight">Resolution should be optimized for portal display.</span>}
+              helperText={<span className="text-xs text-gray-500">Resolution should be optimized for portal display.</span>}
             />
           </div>
         </section>
 
         {/* Contact Information */}
-        <section className="border-[3px] border-white bg-[#111111] shadow-brutalist-white p-10 space-y-10">
-          <div className="flex items-center gap-5 border-b-[2px] border-white/10 pb-6">
-            <LinkIcon className="w-8 h-8 text-white" strokeWidth={3} />
-            <h2 className="text-2xl font-black text-white uppercase italic tracking-tight">Nexus Points</h2>
+        <section className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+            <LinkIcon className="w-5 h-5 text-accent" strokeWidth={1.5} />
+            <h2 className="text-xl font-bold text-white">Nexus Points</h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 gap-6 mt-6">
             {/* Phone Numbers */}
-            <div className="space-y-8">
-              <label className="text-[11px] font-black uppercase tracking-[0.2em] text-white flex items-center justify-between">
+            <div className="space-y-4">
+              <label className="text-sm font-medium text-gray-300 flex items-center justify-between">
                 Vocal Interface Channels
-                <span className="text-[9px] text-white/30 italic">{form.phones.filter(Boolean).length} Active</span>
+                <span className="text-xs text-gray-500">{form.phones.filter(Boolean).length} Active</span>
               </label>
-              <div className="space-y-6">
+              <div className="space-y-3">
                 {form.phones.map((p, i) => (
-                  <div key={i} className="flex gap-4">
+                  <div key={i} className="flex gap-3">
                     <input
                       value={p}
                       onChange={(e) => updatePhone(i, e.target.value)}
                       placeholder="+X XXX XXX XXXX"
-                      className="flex-1 px-5 py-3 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none shadow-brutalist-white-sm focus:shadow-none focus:translate-x-[1px] focus:translate-y-[1px] transition-all placeholder:text-white/10"
+                      className="flex-1 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                     />
                     {form.phones.length > 1 && (
                       <button
@@ -192,9 +192,9 @@ export default function AdminProfile() {
                         onClick={() =>
                           setForm({ ...form, phones: form.phones.filter((_, j) => j !== i) })
                         }
-                        className="p-3 border-[2px] border-white bg-[#0a0a0a] text-red-500 hover:bg-red-600 hover:text-white shadow-brutalist-white-sm transition-all"
+                        className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition-all"
                       >
-                        <Trash2 className="w-5 h-5" strokeWidth={2.5} />
+                        <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                     )}
                   </div>
@@ -203,27 +203,27 @@ export default function AdminProfile() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, phones: [...form.phones, ""] })}
-                className="inline-flex items-center gap-3 px-6 py-3 border-[2.5px] border-white bg-white text-black text-[10px] font-black uppercase tracking-widest hover:translate-x-[-2px] hover:translate-y-[-2px] shadow-brutalist-white-sm active:shadow-none transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
               >
-                <Plus className="w-5 h-5" strokeWidth={3} />
+                <Plus className="w-4 h-4" strokeWidth={2} />
                 Expand Interface
               </button>
             </div>
 
             {/* Locations */}
-            <div className="space-y-8">
-              <label className="text-[11px] font-black uppercase tracking-[0.2em] text-white flex items-center justify-between">
+            <div className="space-y-4">
+              <label className="text-sm font-medium text-gray-300 flex items-center justify-between">
                 Geospatial Latent Bases
-                <span className="text-[9px] text-white/30 italic">{form.locations.filter(Boolean).length} Active</span>
+                <span className="text-xs text-gray-500">{form.locations.filter(Boolean).length} Active</span>
               </label>
-              <div className="space-y-6">
+              <div className="space-y-3">
                 {form.locations.map((loc, i) => (
-                  <div key={i} className="flex gap-4">
+                  <div key={i} className="flex gap-3">
                     <input
                       value={loc}
                       onChange={(e) => updateLoc(i, e.target.value)}
                       placeholder="e.g. ADDIS ABABA, ETHIOPIA"
-                      className="flex-1 px-5 py-3 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none shadow-brutalist-white-sm focus:shadow-none focus:translate-x-[1px] focus:translate-y-[1px] transition-all uppercase placeholder:text-white/10"
+                      className="flex-1 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                     />
                     {form.locations.length > 1 && (
                       <button
@@ -234,9 +234,9 @@ export default function AdminProfile() {
                             locations: form.locations.filter((_, j) => j !== i),
                           })
                         }
-                        className="p-3 border-[2px] border-white bg-[#0a0a0a] text-red-500 hover:bg-red-600 hover:text-white shadow-brutalist-white-sm transition-all"
+                        className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition-all"
                       >
-                        <Trash2 className="w-5 h-5" strokeWidth={2.5} />
+                        <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                     )}
                   </div>
@@ -245,16 +245,16 @@ export default function AdminProfile() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, locations: [...form.locations, ""] })}
-                className="inline-flex items-center gap-3 px-6 py-3 border-[2.5px] border-white bg-white text-black text-[10px] font-black uppercase tracking-widest hover:translate-x-[-2px] hover:translate-y-[-2px] shadow-brutalist-white-sm active:shadow-none transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
               >
-                <Plus className="w-5 h-5" strokeWidth={3} />
+                <Plus className="w-4 h-4" strokeWidth={2} />
                 Add physical base
               </button>
             </div>
           </div>
 
-          <div className="p-8 border-[2.5px] border-white bg-blue-600/5 space-y-6 shadow-brutalist-white-sm">
-            <label className="text-[11px] font-black uppercase tracking-[0.2em] text-white">Direct Synchronous Link (Telegram)</label>
+          <div className="rounded-lg bg-blue-500/5 border border-blue-500/10 p-6 mt-6">
+            <label className="text-sm font-medium text-gray-300">Direct Synchronous Link (Telegram)</label>
             <input
               value={form.socials.telegram || ""}
               onChange={(e) =>
@@ -264,22 +264,22 @@ export default function AdminProfile() {
                 })
               }
               placeholder="@YOUR_UID"
-              className="w-full px-6 py-4 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none focus:bg-[#161616] shadow-brutalist-white-sm transition-all"
+              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all mt-2"
             />
-            <p className="text-[10px] font-black text-blue-400 uppercase tracking-tighter">Essential: Powers the persistent floating interface uplink.</p>
+            <p className="text-xs text-blue-400/80 mt-2">Essential: Powers the persistent floating interface uplink.</p>
           </div>
         </section>
 
         {/* Social Matrix */}
-        <section className="border-[3px] border-white bg-[#111111] shadow-brutalist-white p-10 space-y-10">
-          <div className="flex items-center gap-5 border-b-[2px] border-white/10 pb-6">
-            <LinkIcon className="w-8 h-8 text-white" strokeWidth={3} />
-            <h2 className="text-2xl font-black text-white uppercase italic tracking-tight">Social Network Indices</h2>
+        <section className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+            <LinkIcon className="w-5 h-5 text-accent" strokeWidth={1.5} />
+            <h2 className="text-xl font-bold text-white">Social Network Indices</h2>
           </div>
-          <div className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
+          <div className="grid sm:grid-cols-2 gap-6 mt-6">
             {Object.keys(emptySocials).filter(k => k !== "telegram").map((key) => (
               <div key={key} className="space-y-2">
-                <label className="text-[11px] font-black uppercase tracking-[0.2em] text-white/30">{key}</label>
+                <label className="text-xs font-medium text-gray-400">{key}</label>
                 <input
                   value={form.socials[key] || ""}
                   onChange={(e) =>
@@ -289,7 +289,7 @@ export default function AdminProfile() {
                     })
                   }
                   placeholder={`https://${key}.com/your-uid`}
-                  className="w-full px-5 py-3 border-[2.5px] border-white bg-[#0a0a0a] font-black text-white outline-none shadow-brutalist-white-sm focus:shadow-none transition-all placeholder:text-white/5"
+                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 />
               </div>
             ))}
@@ -297,23 +297,25 @@ export default function AdminProfile() {
         </section>
 
         {/* Status & Actions */}
-        <div className="flex items-center justify-between gap-8 p-10 border-[3px] border-white bg-black text-white shadow-brutalist-accent sticky bottom-6 z-20">
-          <div className="flex-1">
-            {msg && (
-              <p className={`text-[12px] font-black uppercase tracking-widest italic ${msg.includes("fail") ? "text-red-500" : "text-accent"}`}>
-                {msg}
-              </p>
-            )}
-            {!msg && <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white/20 italic">Waiting for parity commit…</p>}
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 shadow-premium-sm sticky bottom-6 z-20">
+          <div className="flex items-center justify-between gap-8">
+            <div className="flex-1">
+              {msg && (
+                <p className={`text-sm font-medium ${msg.includes("fail") ? "text-red-400" : "text-accent"}`}>
+                  {msg}
+                </p>
+              )}
+              {!msg && <p className="text-sm text-gray-500">Waiting for parity commit...</p>}
+            </div>
+            <button
+              type="submit"
+              disabled={saving || !db}
+              className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent disabled:opacity-50"
+            >
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} /> : null}
+              Commit to Mainframe
+            </button>
           </div>
-          <button
-            type="submit"
-            disabled={saving || !db}
-            className="inline-flex items-center gap-4 px-10 py-5 border-[2.5px] border-white bg-white text-black text-[13px] font-black uppercase tracking-widest hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all shadow-[6px_6px_0_0_rgba(255,255,255,0.2)] active:shadow-none disabled:opacity-50"
-          >
-            {saving ? <Loader2 className="w-5 h-5 animate-spin" strokeWidth={3} /> : null}
-            Commit to Mainframe
-          </button>
         </div>
       </form>
     </div>

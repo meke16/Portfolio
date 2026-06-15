@@ -15,12 +15,12 @@ function timeValue(c) {
 }
 
 function formatWhen(c) {
-  if (!c) return "—";
+  if (!c) return "\u2014";
   try {
     if (typeof c?.seconds === "number") return new Date(c.seconds * 1000).toLocaleString();
     if (typeof c?.toDate === "function") return c.toDate().toLocaleString();
   } catch { /* ignore */ }
-  return "—";
+  return "\u2014";
 }
 
 function isImageAttachment(a) {
@@ -231,57 +231,57 @@ export default function AdminMessages() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-10 pb-10">
-      <div className="flex flex-wrap items-start justify-between gap-6 border-b-[3px] border-white/20 pb-8">
+      <div className="flex flex-wrap items-start justify-between gap-6 border-b border-white/10 pb-6">
         <div>
-          <h1 className="text-4xl font-black text-white tracking-tighter uppercase italic flex items-center gap-4">
-            <Mail className="w-10 h-10" strokeWidth={3} />
+          <h1 className="text-3xl font-bold text-white flex items-center gap-4">
+            <Mail className="w-8 h-8" strokeWidth={1.5} />
             Transmission Hub
           </h1>
-          <p className="text-gray-500 font-bold mt-1 text-sm uppercase tracking-wider">
+          <p className="text-gray-500 text-sm mt-1">
             Inbound communication stream
             {messages.length > 0 && (
-              <span className="text-white/40"> · {messages.length} Records{unread > 0 && <span className="text-accent underline font-black"> · {unread} Unread</span>}</span>
+              <span className="text-white/40"> \u00b7 {messages.length} Records{unread > 0 && <span className="text-accent font-semibold"> \u00b7 {unread} Unread</span>}</span>
             )}
           </p>
         </div>
         <button type="button" onClick={load} disabled={loading || !db}
-          className="inline-flex items-center gap-3 px-8 py-4 border-[2.5px] border-white bg-white text-black text-[11px] font-black uppercase tracking-widest shadow-brutalist-white-sm hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all disabled:opacity-50">
-          <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} strokeWidth={3} />
+          className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent disabled:opacity-50">
+          <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} strokeWidth={2} />
           Sync Stream
         </button>
       </div>
 
-      {error && <div className="border-[2.5px] border-red-500 bg-red-950/30 px-6 py-4 text-[11px] font-black uppercase tracking-widest text-red-500 shadow-brutalist-white-sm">{error}</div>}
-      {!db && <p className="text-red-500 font-black uppercase tracking-widest text-[10px]">Critical Error: Database link inactive.</p>}
+      {error && <div className="rounded-lg bg-red-500/10 border border-red-500/20 px-6 py-4 text-sm font-medium text-red-400">{error}</div>}
+      {!db && <p className="text-red-400 text-sm font-medium">Critical Error: Database link inactive.</p>}
 
       {loading ? (
-        <div className="flex items-center justify-center py-24 border-[3px] border-white/20 border-dashed bg-[#0a0a0a]">
-          <p className="text-white/20 font-black uppercase tracking-[0.2em] animate-pulse text-xs italic">Establishing secure link…</p>
+        <div className="flex items-center justify-center py-24 rounded-lg border border-white/5 border-dashed bg-white/[0.01]">
+          <p className="text-gray-500 text-sm animate-pulse">Establishing secure link...</p>
         </div>
       ) : messages.length === 0 ? (
-        <div className="border-[3px] border-white bg-[#111111] py-24 text-center shadow-brutalist-white">
-          <Inbox className="w-16 h-16 text-white opacity-10 mx-auto mb-6" strokeWidth={2} />
-          <p className="text-white/30 font-black uppercase tracking-widest italic">Archive empty. No inbound transmissions detected.</p>
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 py-24 text-center shadow-premium-sm">
+          <Inbox className="w-16 h-16 text-white opacity-10 mx-auto mb-6" strokeWidth={1.5} />
+          <p className="text-gray-500 text-sm">Archive empty. No inbound transmissions detected.</p>
         </div>
       ) : (
         <div className="flex flex-col lg:flex-row gap-8" style={{ height: "calc(100vh - 240px)" }}>
           {/* Inbox list */}
-          <div className="lg:w-[min(100%,360px)] flex flex-col border-[3px] border-white bg-[#111111] shadow-brutalist-white overflow-hidden shrink-0">
-            <div className="px-6 py-4 border-b-[3px] border-white bg-white text-black text-[11px] font-black uppercase tracking-widest italic">Inbound Queue</div>
-            <ul className="overflow-y-auto flex-1 scrollbar-custom bg-[#0a0a0a]">
+          <div className="lg:w-[min(100%,360px)] flex flex-col rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 shadow-premium-sm overflow-hidden shrink-0">
+            <div className="px-6 py-4 border-b border-white/10 text-sm font-semibold text-white">Inbound Queue</div>
+            <ul className="overflow-y-auto flex-1 scrollbar-custom bg-white/[0.01]">
               {messages.map((m) => (
                 <li key={m.id}>
                   <button type="button" onClick={() => openMessage(m)}
-                    className={`w-full text-left px-6 py-6 border-b-[2px] border-white/10 transition-all relative group ${selected?.id === m.id ? "bg-white/5 translate-x-[2px] translate-y-[2px] border-l-[6px] border-l-accent" : "hover:bg-white/[0.03]"
+                    className={`w-full text-left px-6 py-6 border-b border-white/5 transition-all relative group ${selected?.id === m.id ? "bg-white/5 border-l-2 border-l-accent" : "hover:bg-white/[0.03]"
                       }`}>
                     <div className="flex items-center justify-between gap-4">
-                      <span className={`font-black uppercase tracking-tight truncate text-sm italic ${m.read ? "text-white/30" : "text-white"}`}>
+                      <span className={`font-semibold text-sm truncate ${m.read ? "text-gray-400" : "text-white"}`}>
                         {m.name || "UNIDENTIFIED SOURCE"}
                       </span>
-                      {!m.read && <span className="shrink-0 w-3 h-3 bg-accent shadow-brutalist-accent" />}
+                      {!m.read && <span className="shrink-0 w-2.5 h-2.5 rounded-full bg-accent" />}
                     </div>
-                    <p className="text-[11px] font-bold text-gray-400 truncate mt-1 uppercase italic tracking-tighter">{m.subject || m.message?.slice(0, 50) || "(NO SUBJECT)"}</p>
-                    <p className="text-[9px] font-black text-white/20 mt-3 uppercase tracking-widest">{formatWhen(m.createdAt)}</p>
+                    <p className="text-xs text-gray-500 truncate mt-1">{m.subject || m.message?.slice(0, 50) || "(NO SUBJECT)"}</p>
+                    <p className="text-xs text-gray-600 mt-3">{formatWhen(m.createdAt)}</p>
                   </button>
                 </li>
               ))}
@@ -289,73 +289,73 @@ export default function AdminMessages() {
           </div>
 
           {/* Chat panel */}
-          <div className="flex-1 min-w-0 flex flex-col border-[3px] border-white bg-[#111111] shadow-brutalist-white overflow-hidden relative">
+          <div className="flex-1 min-w-0 flex flex-col rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 shadow-premium-sm overflow-hidden relative">
             {!selected ? (
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-10 bg-[#0a0a0a]">
-                <div className="w-24 h-24 border-[3px] border-white/20 bg-white/5 flex items-center justify-center shadow-brutalist-white-sm mb-6">
+              <div className="flex-1 flex flex-col items-center justify-center text-center p-10 bg-white/[0.01]">
+                <div className="w-24 h-24 rounded-xl border border-white/10 bg-white/[0.02] flex items-center justify-center mb-6">
                   <Mail className="w-10 h-10 text-white opacity-10" />
                 </div>
-                <p className="text-white/20 font-black uppercase tracking-[0.2em] text-xs italic">Select record from inbound queue to initiate inspection</p>
+                <p className="text-gray-500 text-sm">Select record from inbound queue to initiate inspection</p>
               </div>
             ) : (
               <>
                 {/* Header */}
-                <div className="flex items-center justify-between px-8 py-6 border-b-[3px] border-white/20 bg-[#161616] shrink-0">
+                <div className="flex items-center justify-between px-8 py-6 border-b border-white/10 bg-white/[0.02] shrink-0">
                   <div className="space-y-1">
-                    <p className="text-2xl font-black text-white uppercase italic tracking-tight">{selected.name}</p>
+                    <p className="text-xl font-bold text-white">{selected.name}</p>
                     <div className="flex flex-wrap items-center gap-4">
-                      <a href={`mailto:${selected.email}`} className="text-[10px] font-black text-accent uppercase tracking-widest hover:underline">{selected.email}</a>
+                      <a href={`mailto:${selected.email}`} className="text-xs text-accent font-medium hover:underline">{selected.email}</a>
                       {selected.conversationId && (
-                        <span className="text-[10px] font-black bg-white text-black px-2 py-0.5 tracking-tighter">CID: {selected.conversationId}</span>
+                        <span className="text-xs font-medium bg-white/10 text-gray-300 px-2 py-0.5 rounded">CID: {selected.conversationId}</span>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <button type="button" disabled={busyId === selected.id} onClick={() => setDeleteTargetId(selected.id)}
-                      className="p-3 border-[2px] border-white bg-[#0a0a0a] text-red-500 hover:bg-red-600 hover:text-white shadow-brutalist-white-sm transition-all active:shadow-none disabled:opacity-50">
-                      <Trash2 className="w-5 h-5" strokeWidth={2.5} />
+                      className="p-3 rounded-lg border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-all disabled:opacity-50">
+                      <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                     </button>
                     <button type="button" onClick={() => { setSelected(null); setThread([]); }}
-                      className="p-3 border-[2px] border-white text-white hover:bg-white hover:text-black transition-all shadow-brutalist-white-sm active:shadow-none bg-[#0a0a0a]">
-                      <X className="w-5 h-5" strokeWidth={3} />
+                      className="p-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition-all">
+                      <X className="w-4 h-4" strokeWidth={1.5} />
                     </button>
                   </div>
                 </div>
 
                 {/* Thread */}
-                <div className="flex-1 overflow-y-auto px-10 py-10 space-y-8 bg-[#0a0a0a] scrollbar-custom">
+                <div className="flex-1 overflow-y-auto px-10 py-10 space-y-8 bg-white/[0.01] scrollbar-custom">
                   {thread.map((msg) => (
                     <div key={msg.id} className={`flex ${msg.direction === "outbound" ? "justify-end" : "justify-start"}`}>
-                      <div className={`max-w-[85%] px-8 py-6 border-[2.5px] border-white shadow-brutalist-white-sm relative overflow-hidden ${msg.direction === "outbound"
+                      <div className={`max-w-[85%] px-8 py-6 rounded-xl border border-white/10 relative overflow-hidden ${msg.direction === "outbound"
                         ? "bg-white text-black"
-                        : "bg-[#161616] text-white"
+                        : "bg-white/[0.02] text-white"
                         }`}>
                         {msg.source === "email" && msg.direction !== "outbound" && (
-                          <div className="absolute top-0 left-0 right-0 bg-accent text-white text-[8px] font-black uppercase text-center py-0.5 tracking-widest">VIA EMAIL RELAY</div>
+                          <div className="absolute top-0 left-0 right-0 bg-accent text-white text-[8px] font-semibold uppercase text-center py-0.5 tracking-wider">VIA EMAIL RELAY</div>
                         )}
-                        <p className="text-sm font-bold whitespace-pre-wrap leading-relaxed">{msg.message}</p>
+                        <p className="text-sm whitespace-pre-wrap leading-relaxed">{msg.message}</p>
 
                         {Array.isArray(msg.attachments) && msg.attachments.length > 0 && (
                           <div className="mt-6 grid gap-4">
                             {msg.attachments.map((a, i) => (
-                              <div key={`${a.url || a.name}-${i}`} className="border-[2px] border-white/20 bg-black/40 p-4 space-y-3">
+                              <div key={`${a.url || a.name}-${i}`} className="rounded-lg border border-white/10 bg-black/20 p-4 space-y-3">
                                 {isImageAttachment(a) && a.url && (
-                                  <a href={a.url} target="_blank" rel="noreferrer" className="block border-[2px] border-white shadow-brutalist-white-sm overflow-hidden bg-black/20">
+                                  <a href={a.url} target="_blank" rel="noreferrer" className="block rounded-lg border border-white/10 overflow-hidden bg-black/20">
                                     <img src={a.url} alt={a.name} className="max-h-80 w-full object-contain grayscale hover:grayscale-0 transition-all opacity-80 hover:opacity-100" />
                                   </a>
                                 )}
                                 <div className="flex items-center justify-between gap-4">
-                                  <a href={a.url} target="_blank" rel="noreferrer" className="text-[10px] font-black uppercase underline tracking-tighter truncate opacity-40 hover:opacity-100">
+                                  <a href={a.url} target="_blank" rel="noreferrer" className="text-xs font-medium underline truncate text-gray-400 hover:text-white">
                                     {a.name || "ATTACHED_FILE_LOG"}
                                   </a>
-                                  {a.mimeType && <span className="text-[8px] font-black uppercase opacity-20 shrink-0">{a.mimeType}</span>}
+                                  {a.mimeType && <span className="text-[10px] text-gray-600 shrink-0">{a.mimeType}</span>}
                                 </div>
                               </div>
                             ))}
                           </div>
                         )}
 
-                        <p className={`text-[9px] font-black uppercase tracking-widest mt-6 opacity-30 italic ${msg.direction === "outbound" ? "text-right" : ""}`}>
+                        <p className={`text-xs text-gray-500 mt-6 ${msg.direction === "outbound" ? "text-right" : ""}`}>
                           {formatWhen(msg.createdAt)}
                         </p>
                       </div>
@@ -365,18 +365,18 @@ export default function AdminMessages() {
                 </div>
 
                 {/* Input */}
-                <div className="px-8 py-8 border-t-[3px] border-white/20 bg-[#161616] flex gap-6 items-end shrink-0">
+                <div className="px-8 py-6 border-t border-white/10 bg-white/[0.02] flex gap-4 items-end shrink-0">
                   <textarea
                     rows={2}
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder="TRANSMIT RESPONSE…"
-                    className="flex-1 px-6 py-5 border-[2.5px] border-white bg-[#0a0a0a] font-black uppercase text-xs tracking-tight text-white outline-none focus:bg-[#050505] shadow-brutalist-white-sm transition-all resize-none placeholder:text-white/10"
+                    placeholder="TRANSMIT RESPONSE..."
+                    className="flex-1 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all resize-none"
                   />
                   <button type="button" onClick={handleReply} disabled={replying || !replyText.trim()}
-                    className="p-5 border-[2.5px] border-white bg-white text-black shadow-brutalist-accent active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all disabled:opacity-20 disabled:cursor-not-allowed shrink-0">
-                    <Send className="w-6 h-6" strokeWidth={3} />
+                    className="p-4 rounded-lg bg-accent text-white shadow-premium-accent hover:bg-accent-dim transition-all disabled:opacity-20 disabled:cursor-not-allowed shrink-0">
+                    <Send className="w-5 h-5" strokeWidth={2} />
                   </button>
                 </div>
               </>
@@ -387,15 +387,15 @@ export default function AdminMessages() {
 
       {isDeleteModalOpen && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/90 backdrop-blur-[4px]">
-          <div className="w-full max-w-md border-[3px] border-white bg-[#111111] p-10 shadow-brutalist-white-lg">
-            <h3 className="text-xl font-black text-white uppercase italic tracking-tight">Purge document record?</h3>
-            <p className="text-sm font-bold text-gray-500 mt-6 uppercase leading-relaxed tracking-tighter">Warning: Terminal deletion. Communication history will be erased from central archive.</p>
-            <div className="flex justify-end gap-4 mt-12 pt-8 border-t-[2px] border-white/10 border-dashed">
+          <div className="w-full max-w-md rounded-xl bg-gray-900 border border-white/10 p-6 shadow-premium-lg">
+            <h3 className="text-xl font-bold text-white">Purge document record?</h3>
+            <p className="text-sm text-gray-400 mt-4 leading-relaxed">Warning: Terminal deletion. Communication history will be erased from central archive.</p>
+            <div className="flex justify-end gap-4 mt-10 pt-6 border-t border-white/10">
               <button
                 type="button"
                 onClick={() => setDeleteTargetId(null)}
                 disabled={Boolean(busyId)}
-                className="px-8 py-4 border-[2px] border-white bg-transparent text-white text-[11px] font-black uppercase tracking-widest shadow-brutalist-white-sm active:shadow-none hover:bg-white hover:text-black transition-all"
+                className="px-4 py-2 rounded-lg border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/5 transition-all"
               >
                 Abort
               </button>
@@ -403,9 +403,9 @@ export default function AdminMessages() {
                 type="button"
                 onClick={() => handleDelete(deleteTargetId)}
                 disabled={Boolean(busyId)}
-                className="px-8 py-4 border-[2px] border-white bg-red-600 text-white text-[11px] font-black uppercase tracking-widest shadow-brutalist-white-sm active:shadow-none transition-all"
+                className="px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium hover:bg-red-500/20 transition-all"
               >
-                {busyId ? "Purging…" : "Purge Record"}
+                {busyId ? "Purging..." : "Purge Record"}
               </button>
             </div>
           </div>

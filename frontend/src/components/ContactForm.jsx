@@ -67,7 +67,7 @@ function ContactForm({ info }) {
   };
 
   return (
-    <section id="contact" className="min-h-screen py-16 relative bg-[#0a0a0a] overflow-hidden">
+    <section id="contact" className="min-h-screen flex flex-col pt-16 pb-0 relative bg-[#0a0a0a] overflow-hidden">
       <div className="absolute inset-0 opacity-[0.025]"
         style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#ff4500]/8 rounded-full blur-[100px] pointer-events-none" />
@@ -260,9 +260,22 @@ function ContactForm({ info }) {
           </div>
         </div>
         </div>
+      <div className="flex-1"></div>
+      <div className="text-center pb-0">
+        <span style={{
+          fontFamily: "'Georgia', 'Times New Roman', serif",
+          fontSize: "clamp(2.8rem, 10vw, 6rem)",
+          fontWeight: "800",
+          color: "#ff2d20",
+          letterSpacing: "0.15em",
+          lineHeight: 1,
+        }}>
+          Cherinet
+        </span>
+      </div>
       </div>
     </section>
-  );
+    );
 }
 
 export { ContactForm };

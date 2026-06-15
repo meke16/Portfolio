@@ -201,19 +201,19 @@ export default function AdminAnalytics() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-10 pb-10">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b-[3px] border-white/20 pb-8">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-6">
         <div>
-          <h1 className="text-4xl font-black text-white tracking-tighter uppercase italic">Visitor Log Intel</h1>
-          <p className="text-gray-500 font-bold mt-1 text-sm uppercase tracking-wider">Metrics and surveillance data</p>
+          <h1 className="text-3xl font-bold text-white">Visitor Log Intel</h1>
+          <p className="text-gray-500 text-sm mt-1">Metrics and surveillance data</p>
         </div>
-        <div className="flex items-center gap-3 border-[2.5px] border-white p-1.5 bg-[#111111] shadow-brutalist-white-sm">
+        <div className="flex items-center gap-1 rounded-lg bg-white/5 border border-white/10 p-1">
           {["24h", "7d", "30d"].map((range) => (
             <button
               key={range}
               onClick={() => setTimeRange(range)}
-              className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all ${timeRange === range
-                ? "bg-white text-black"
-                : "text-white/20 hover:text-white"
+              className={`px-4 py-2 text-xs font-medium rounded-md transition-all ${timeRange === range
+                ? "bg-accent text-white"
+                : "text-gray-400 hover:text-white"
                 }`}
             >
               {range}
@@ -223,21 +223,21 @@ export default function AdminAnalytics() {
       </div>
 
       {selectedVisitors.size > 0 && (
-        <div className="flex items-center gap-4 px-6 py-4 border-[2.5px] border-white bg-accent/5 shadow-brutalist-white-sm">
-          <span className="text-[10px] font-black uppercase tracking-widest text-white">
+        <div className="flex items-center gap-4 px-6 py-4 rounded-lg bg-accent/5 border border-accent/10">
+          <span className="text-sm font-medium text-white">
             {selectedVisitors.size} Targets Selected
           </span>
           <button
             onClick={handleDeleteSelected}
             disabled={deleting}
-            className="flex items-center gap-2 px-4 py-2 border-[2px] border-white bg-red-600 text-white text-[10px] font-black uppercase tracking-widest shadow-brutalist-white-sm active:shadow-none transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium hover:bg-red-500/20 transition-all disabled:opacity-50"
           >
-            <Trash2 className="w-4 h-4" strokeWidth={3} />
+            <Trash2 className="w-4 h-4" strokeWidth={1.5} />
             Purge Cluster
           </button>
           <button
             onClick={() => setSelectedVisitors(new Set())}
-            className="text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-white underline"
+            className="text-sm text-gray-400 hover:text-white underline"
           >
             Abort selection
           </button>
@@ -245,136 +245,136 @@ export default function AdminAnalytics() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-        <div className="border-[3px] border-white bg-[#111111] p-8 shadow-brutalist-white-sm">
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 shadow-premium-sm">
           <div className="flex items-center gap-5">
-            <div className="p-4 border-[2px] border-white bg-blue-600/10 text-blue-400 shadow-brutalist-white-sm">
-              <Users className="w-8 h-8" strokeWidth={3} />
+            <div className="p-3 rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-400">
+              <Users className="w-6 h-6" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Unique Assets</p>
-              <p className="text-4xl font-black text-white tracking-tighter italic">{visitors.length}</p>
+              <p className="text-xs font-medium text-gray-400">Unique Assets</p>
+              <p className="text-3xl font-bold text-white">{visitors.length}</p>
             </div>
           </div>
         </div>
-        <div className="border-[3px] border-white bg-[#111111] p-8 shadow-brutalist-white-sm">
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 shadow-premium-sm">
           <div className="flex items-center gap-5">
-            <div className="p-4 border-[2px] border-white bg-emerald-600/10 text-emerald-400 shadow-brutalist-white-sm">
-              <BarChart3 className="w-8 h-8" strokeWidth={3} />
+            <div className="p-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+              <BarChart3 className="w-6 h-6" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Aggregate Hits</p>
-              <p className="text-4xl font-black text-white tracking-tighter italic">{totalViews}</p>
+              <p className="text-xs font-medium text-gray-400">Aggregate Hits</p>
+              <p className="text-3xl font-bold text-white">{totalViews}</p>
             </div>
           </div>
         </div>
-        <div className="border-[3px] border-white bg-[#111111] p-8 shadow-brutalist-white-sm">
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 shadow-premium-sm">
           <div className="flex items-center gap-5">
-            <div className="p-4 border-[2px] border-white bg-violet-600/10 text-violet-400 shadow-brutalist-white-sm">
-              <Clock className="w-8 h-8" strokeWidth={3} />
+            <div className="p-3 rounded-lg border border-violet-500/20 bg-violet-500/10 text-violet-400">
+              <Clock className="w-6 h-6" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Mean Exposure</p>
-              <p className="text-4xl font-black text-white tracking-tighter italic">{formatDuration(avgDuration)}</p>
+              <p className="text-xs font-medium text-gray-400">Mean Exposure</p>
+              <p className="text-3xl font-bold text-white">{formatDuration(avgDuration)}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-[3px] border-white bg-[#111111] shadow-brutalist-white overflow-hidden">
-        <div className="px-8 py-6 border-b-[3px] border-white bg-white flex items-center justify-between">
-          <h2 className="text-sm font-black text-black uppercase tracking-widest italic">Active surveillance log</h2>
-          <span className="text-[9px] font-black text-black/50 uppercase tracking-tighter italic">Showing {Math.min(visitors.length, 50)} of {visitors.length} indexed records</span>
+      <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 shadow-premium-sm overflow-hidden">
+        <div className="px-8 py-6 border-b border-white/10 flex items-center justify-between">
+          <h2 className="text-sm font-bold text-white">Active surveillance log</h2>
+          <span className="text-xs text-gray-500">Showing {Math.min(visitors.length, 50)} of {visitors.length} indexed records</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-[#161616] border-b-[2.5px] border-white/20">
-                <th className="py-6 px-8 w-10">
-                  <button onClick={toggleSelectAll} className="p-1 border-[2px] border-white bg-[#0a0a0a] text-white shadow-brutalist-white-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
+              <tr className="bg-white/[0.02] border-b border-white/5">
+                <th className="py-5 px-8 w-10">
+                  <button onClick={toggleSelectAll} className="p-1 rounded border border-white/10 text-white hover:bg-white/5 transition-all">
                     {selectedVisitors.size === visitors.length && visitors.length > 0 ? (
-                      <CheckSquare className="w-4 h-4" strokeWidth={3} />
+                      <CheckSquare className="w-4 h-4" strokeWidth={1.5} />
                     ) : (
-                      <Square className="w-4 h-4" strokeWidth={3} />
+                      <Square className="w-4 h-4" strokeWidth={1.5} />
                     )}
                   </button>
                 </th>
-                <th className="py-6 px-4 text-[11px] font-black uppercase tracking-widest text-white/20">Timestamp</th>
-                <th className="py-6 px-4 text-[11px] font-black uppercase tracking-widest text-white/20">Hardware Class</th>
-                <th className="py-6 px-4 text-[11px] font-black uppercase tracking-widest text-white/20">Coordinates</th>
-                <th className="py-6 px-4 text-[11px] font-black uppercase tracking-widest text-white/20">Page Depth</th>
-                <th className="py-6 px-4 text-[11px] font-black uppercase tracking-widest text-white/20">Duration</th>
-                <th className="py-6 px-8 w-10"></th>
+                <th className="py-5 px-4 text-xs font-medium text-gray-500">Timestamp</th>
+                <th className="py-5 px-4 text-xs font-medium text-gray-500">Hardware Class</th>
+                <th className="py-5 px-4 text-xs font-medium text-gray-500">Coordinates</th>
+                <th className="py-5 px-4 text-xs font-medium text-gray-500">Page Depth</th>
+                <th className="py-5 px-4 text-xs font-medium text-gray-500">Duration</th>
+                <th className="py-5 px-8 w-10"></th>
               </tr>
             </thead>
-            <tbody className="divide-y-[1.5px] divide-white/5 bg-[#111111]">
+            <tbody className="divide-y divide-white/5">
               {visitors.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-24 text-center">
-                    <p className="text-white/20 font-black uppercase tracking-[0.2em] text-xs italic">Zero activity signatures detected in current timeframe.</p>
+                    <p className="text-gray-500 text-sm">Zero activity signatures detected in current timeframe.</p>
                   </td>
                 </tr>
               ) : (
                 visitors.slice(0, 50).map((visitor) => (
                   <tr
                     key={visitor.sessionId}
-                    className="group hover:bg-white/[0.03] transition-colors"
+                    className="group hover:bg-white/[0.02] transition-colors"
                   >
-                    <td className="py-5 px-8">
+                    <td className="py-4 px-8">
                       <button
                         onClick={() => toggleSelect(visitor.sessionId)}
-                        className="p-1 border-[2px] border-white bg-[#0a0a0a] text-white shadow-brutalist-white-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all"
+                        className="p-1 rounded border border-white/10 text-white hover:bg-white/5 transition-all"
                       >
                         {selectedVisitors.has(visitor.sessionId) ? (
-                          <div className="bg-white p-0.5"><CheckSquare className="w-3.5 h-3.5 text-black" strokeWidth={3} /></div>
+                          <div className="bg-white rounded p-0.5"><CheckSquare className="w-3.5 h-3.5 text-black" strokeWidth={1.5} /></div>
                         ) : (
-                          <Square className="w-4 h-4" strokeWidth={3} />
+                          <Square className="w-4 h-4" strokeWidth={1.5} />
                         )}
                       </button>
                     </td>
                     <td
-                      className="py-5 px-4 whitespace-nowrap text-[12px] font-black uppercase tracking-tight text-white/80 group-hover:text-white cursor-pointer italic"
+                      className="py-4 px-4 whitespace-nowrap text-sm font-medium text-gray-300 group-hover:text-white cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
                       {formatTimeAgo(visitor.lastSeen)}
                     </td>
                     <td
-                      className="py-5 px-4 cursor-pointer"
+                      className="py-4 px-4 cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
                       <div className="flex items-center gap-4">
-                        <Monitor className="w-4 h-4 text-white/10 group-hover:text-white/40 transition-colors" strokeWidth={2.5} />
-                        <span className="text-[11px] font-black uppercase tracking-widest text-white/40 group-hover:text-white/80">
-                          {visitor.device?.browser} · {visitor.device?.os}
-                          {visitor.device?.isMobile && <span className="bg-white text-black px-2 py-0.5 text-[8px] ml-3 tracking-tighter font-black italic">MOBILE</span>}
+                        <Monitor className="w-4 h-4 text-white/10 group-hover:text-white/30 transition-colors" strokeWidth={1.5} />
+                        <span className="text-xs text-gray-400 group-hover:text-gray-300">
+                          {visitor.device?.browser} &middot; {visitor.device?.os}
+                          {visitor.device?.isMobile && <span className="bg-white/10 text-gray-300 px-2 py-0.5 text-[10px] ml-3 rounded font-medium">MOBILE</span>}
                         </span>
                       </div>
                     </td>
                     <td
-                      className="py-5 px-4 text-[11px] font-black uppercase tracking-widest text-white/40 group-hover:text-white/60 cursor-pointer"
+                      className="py-4 px-4 text-xs text-gray-400 group-hover:text-gray-300 cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
-                      {visitor.location?.city ? `${visitor.location.city}, ` : ""}<span className="text-white/80">{visitor.location?.country || "UNKNOWN"}</span>
+                      {visitor.location?.city ? `${visitor.location.city}, ` : ""}<span className="text-gray-300">{visitor.location?.country || "UNKNOWN"}</span>
                     </td>
                     <td
-                      className="py-5 px-4 cursor-pointer"
+                      className="py-4 px-4 cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
-                      <span className="text-[11px] font-black uppercase tracking-widest text-white italic underline decoration-white/10 underline-offset-4 group-hover:decoration-white/40 transition-all">{visitor.pageCount} Targets</span>
+                      <span className="text-xs font-medium text-white underline decoration-white/10 underline-offset-4 group-hover:decoration-white/30 transition-all">{visitor.pageCount} Targets</span>
                     </td>
                     <td
-                      className="py-5 px-4 text-[12px] font-black text-white group-hover:text-accent transition-colors cursor-pointer"
+                      className="py-4 px-4 text-sm font-medium text-white group-hover:text-accent transition-colors cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
                       {formatDuration(visitor.totalDuration)}
                     </td>
-                    <td className="py-5 px-8 text-right">
+                    <td className="py-4 px-8 text-right">
                       <button
                         onClick={() => handleDeleteVisitor(visitor)}
                         disabled={deleting}
-                        className="p-2.5 border-[2px] border-white bg-[#0a0a0a] text-red-500 hover:bg-red-600 hover:text-white shadow-brutalist-white-sm transition-all active:shadow-none disabled:opacity-50"
+                        className="p-2 rounded-lg border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-all disabled:opacity-50"
                         title="Purge record"
                       >
-                        <Trash2 className="w-4 h-4" strokeWidth={2.5} />
+                        <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                     </td>
                   </tr>
@@ -387,64 +387,64 @@ export default function AdminAnalytics() {
 
       {selectedVisitor && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 backdrop-blur-[3px] p-4">
-          <div className="bg-[#111111] border-[3px] border-white max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-brutalist-white-lg">
-            <div className="flex items-center justify-between p-8 border-b-[3px] border-white/20 bg-[#111111] sticky top-0 z-10">
+          <div className="rounded-xl bg-gray-900 border border-white/10 max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-premium-lg">
+            <div className="flex items-center justify-between p-8 border-b border-white/10 sticky top-0 z-10 bg-gray-900">
               <div>
-                <h3 className="text-3xl font-black text-white uppercase italic tracking-tight">Record Inspection</h3>
-                <p className="text-[10px] font-black text-white/20 uppercase mt-2 tracking-[0.2em] italic">
-                  Cluster ID: <span className="text-white/40">{selectedVisitor.sessionId}</span>
+                <h3 className="text-2xl font-bold text-white">Record Inspection</h3>
+                <p className="text-xs text-gray-500 mt-2">
+                  Cluster ID: <span className="text-gray-400">{selectedVisitor.sessionId}</span>
                 </p>
               </div>
               <button
                 onClick={() => setSelectedVisitor(null)}
-                className="p-3 border-[2px] border-white text-white hover:bg-white hover:text-black transition-all shadow-brutalist-white-sm active:shadow-none"
+                className="p-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition-all"
               >
-                <X className="w-6 h-6" strokeWidth={3} />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="p-8 border-b-[2.5px] border-white/10 bg-[#0a0a0a] flex flex-wrap items-center gap-10 overflow-x-auto">
+            <div className="p-8 border-b border-white/10 bg-white/[0.01] flex flex-wrap items-center gap-10 overflow-x-auto">
               <div className="shrink-0 space-y-2">
-                <p className="text-[9px] font-black text-white/20 uppercase tracking-widest">Hardware Architecture</p>
-                <p className="text-[11px] font-black text-white uppercase tracking-tight italic">
+                <p className="text-xs font-medium text-gray-500">Hardware Architecture</p>
+                <p className="text-sm font-semibold text-white">
                   {selectedVisitor.device?.browser} / {selectedVisitor.device?.os}
-                  {selectedVisitor.device?.isMobile && <span className="text-accent ml-2">· MOBILE_ACTIVE</span>}
+                  {selectedVisitor.device?.isMobile && <span className="text-accent ml-2">&middot; MOBILE_ACTIVE</span>}
                 </p>
               </div>
-              <div className="shrink-0 space-y-2 border-l-[2px] border-white/10 pl-10">
-                <p className="text-[9px] font-black text-white/20 uppercase tracking-widest">Total Exposure</p>
-                <p className="text-[11px] font-black text-white uppercase tracking-tight italic">{formatDuration(selectedVisitor.totalDuration)}</p>
+              <div className="shrink-0 space-y-2 border-l border-white/10 pl-10">
+                <p className="text-xs font-medium text-gray-500">Total Exposure</p>
+                <p className="text-sm font-semibold text-white">{formatDuration(selectedVisitor.totalDuration)}</p>
               </div>
-              <div className="shrink-0 space-y-2 border-l-[2px] border-white/10 pl-10">
-                <p className="text-[9px] font-black text-white/20 uppercase tracking-widest">Physical Coordinates</p>
-                <p className="text-[11px] font-black text-white uppercase tracking-tight italic">
+              <div className="shrink-0 space-y-2 border-l border-white/10 pl-10">
+                <p className="text-xs font-medium text-gray-500">Physical Coordinates</p>
+                <p className="text-sm font-semibold text-white">
                   {selectedVisitor.location?.city ? `${selectedVisitor.location.city}, ` : ""}
                   {selectedVisitor.location?.country || "UNKNOWN_ORIGIN"}
                 </p>
               </div>
-              <div className="shrink-0 space-y-2 border-l-[2px] border-white/10 pl-10">
-                <p className="text-[9px] font-black text-white/20 uppercase tracking-widest">Network ID</p>
-                <p className="text-[11px] font-black text-white tracking-tight italic">{selectedVisitor.location?.ip || "MASKED"}</p>
+              <div className="shrink-0 space-y-2 border-l border-white/10 pl-10">
+                <p className="text-xs font-medium text-gray-500">Network ID</p>
+                <p className="text-sm font-semibold text-white">{selectedVisitor.location?.ip || "MASKED"}</p>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-10 space-y-10 scrollbar-custom bg-[#050505]">
-              <div className="border-l-[4px] border-accent pl-8">
-                <h4 className="text-base font-black text-white uppercase tracking-widest mb-8 italic underline decoration-white/10 underline-offset-8">Sequence of Operations</h4>
+            <div className="flex-1 overflow-y-auto p-10 space-y-10 scrollbar-custom bg-white/[0.01]">
+              <div className="border-l-2 border-accent pl-6">
+                <h4 className="text-base font-bold text-white mb-6 underline decoration-white/10 underline-offset-8">Sequence of Operations</h4>
                 <div className="grid gap-6">
                   {selectedVisitor.pages.filter(p => p.views > 0).map((page, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-6 border-[2.5px] border-white bg-[#111111] shadow-brutalist-white-sm group hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                      className="flex items-center justify-between p-6 rounded-lg bg-white/[0.02] border border-white/5 transition-all"
                     >
                       <div>
-                        <p className="text-white font-black uppercase text-sm tracking-tight italic">{page.page}</p>
-                        <p className="text-[10px] font-black text-white/30 mt-2 uppercase tracking-[0.1em]">
-                          Hits: {page.views} · Latency: {formatDuration(page.duration)}
+                        <p className="text-white font-semibold text-sm">{page.page}</p>
+                        <p className="text-xs text-gray-500 mt-2">
+                          Hits: {page.views} &middot; Latency: {formatDuration(page.duration)}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-white font-black text-base uppercase tracking-tighter italic">{formatDuration(page.duration)}</p>
+                        <p className="text-white font-bold text-base">{formatDuration(page.duration)}</p>
                       </div>
                     </div>
                   ))}

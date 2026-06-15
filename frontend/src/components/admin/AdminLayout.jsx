@@ -45,21 +45,22 @@ export default function AdminLayout({ onLogout }) {
     ) || menuItems[0];
 
   const linkClass = ({ isActive }) =>
-    `group flex items-center gap-3 px-4 py-3 border-[2px] transition-all ${isActive
-      ? "bg-white text-black border-white shadow-brutalist-accent translate-x-[2px] translate-y-[2px] shadow-none"
-      : "text-gray-400 border-transparent hover:border-white hover:bg-white/5 active:bg-white/10"
-    } font-bold uppercase text-[11px] tracking-wider ${sidebarCollapsed ? "justify-center px-0" : ""}`;
+    `group flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+      isActive
+        ? "bg-accent/10 text-accent border-l-2 border-accent"
+        : "text-gray-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent"
+    } ${sidebarCollapsed ? "justify-center px-0 border-l-0" : ""}`;
 
   return (
-    <div className="flex h-screen w-full bg-[#0a0a0a] text-white overflow-hidden font-sans">
-      {/* Grid Pattern Background for Main Area */}
+    <div className="flex h-screen w-full bg-[#0a0a0a] text-white overflow-hidden">
+      {/* Subtle grid bg */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
         style={{
           backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-          backgroundSize: '32px 32px'
+          backgroundSize: '48px 48px'
         }}
-      ></div>
+      />
 
       {mobileOpen && (
         <button
@@ -71,32 +72,36 @@ export default function AdminLayout({ onLogout }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r-[3px] border-white/20 bg-[#111111] transition-all duration-300 lg:static lg:translate-x-0 ${sidebarCollapsed ? "w-20" : "w-72"
-          } ${mobileOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-black/60 backdrop-blur-xl border-r border-white/5 transition-all duration-300 lg:static lg:translate-x-0 ${
+          sidebarCollapsed ? "w-20" : "w-64"
+        } ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className={`p-6 border-b-[3px] border-white/10 bg-[#111111] ${sidebarCollapsed ? "flex justify-center" : ""}`}>
+        <div className={`p-5 border-b border-white/5 ${sidebarCollapsed ? "flex justify-center" : ""}`}>
           <NavLink
             to="/admin"
-            className="font-black text-xl tracking-tighter text-white inline-flex items-center gap-3"
+            className="inline-flex items-center gap-3"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center border-[2.5px] border-white bg-accent text-white text-sm font-black shadow-brutalist-white-sm shrink-0">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white text-sm font-black shrink-0">
               CP
             </span>
-            {!sidebarCollapsed && <span>ADMIN</span>}
+            {!sidebarCollapsed && (
+              <div>
+                <span className="text-sm font-bold tracking-tight">ADMIN</span>
+                <p className="text-[10px] font-medium text-gray-500 -mt-0.5">Meke V1</p>
+              </div>
+            )}
           </NavLink>
-          {!sidebarCollapsed && <p className="text-[10px] font-bold text-gray-500 mt-2 uppercase tracking-[0.2em]">Meke V1</p>}
         </div>
 
-        <nav className="flex-1 p-4 space-y-4 overflow-y-auto custom-scrollbar">
+        <nav className="flex-1 p-3 space-y-6 overflow-y-auto custom-scrollbar">
           <div>
             {!sidebarCollapsed && (
-              <p className="px-4 mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
+              <p className="px-4 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                 Navigation
               </p>
             )}
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {menuItems.map(({ to, label, icon: Icon, end }) => (
                 <NavLink
                   key={to}
@@ -106,7 +111,7 @@ export default function AdminLayout({ onLogout }) {
                   onClick={() => setMobileOpen(false)}
                   title={sidebarCollapsed ? label : ""}
                 >
-                  <Icon className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" strokeWidth={2.5} />
+                  <Icon className="w-4 h-4 shrink-0" strokeWidth={2} />
                   {!sidebarCollapsed && label}
                 </NavLink>
               ))}
@@ -115,11 +120,11 @@ export default function AdminLayout({ onLogout }) {
 
           <div>
             {!sidebarCollapsed && (
-              <p className="px-4 mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
+              <p className="px-4 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                 Quick actions
               </p>
             )}
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {quickActionItems.map(({ to, label, icon: Icon, end }) => (
                 <NavLink
                   key={to}
@@ -129,7 +134,7 @@ export default function AdminLayout({ onLogout }) {
                   onClick={() => setMobileOpen(false)}
                   title={sidebarCollapsed ? label : ""}
                 >
-                  <Icon className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" strokeWidth={2.5} />
+                  <Icon className="w-4 h-4 shrink-0" strokeWidth={2} />
                   {!sidebarCollapsed && label}
                 </NavLink>
               ))}
@@ -137,72 +142,72 @@ export default function AdminLayout({ onLogout }) {
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex items-center gap-3 px-4 py-3 border-[2px] border-transparent text-gray-400 hover:border-white hover:bg-white/5 font-bold uppercase text-[11px] tracking-wider transition-all ${sidebarCollapsed ? "justify-center px-0" : ""}`}
+                className={`group flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition-all border-l-2 border-transparent ${sidebarCollapsed ? "justify-center px-0 border-l-0" : ""}`}
                 title={sidebarCollapsed ? "View site" : ""}
               >
-                <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2.5} />
+                <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2} />
                 {!sidebarCollapsed && "View site"}
               </a>
             </div>
           </div>
         </nav>
 
-        <div className="p-4 border-t-[3px] border-white/10 bg-[#111111]">
+        <div className="p-3 border-t border-white/5">
           <button
             type="button"
             onClick={onLogout}
-            className={`flex w-full items-center gap-3 px-4 py-4 border-[2.5px] border-white bg-red-500/10 text-red-500 font-black uppercase text-[11px] tracking-widest hover:bg-red-500 hover:text-white shadow-brutalist-white-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all ${sidebarCollapsed ? "justify-center px-0" : ""}`}
-            title={sidebarCollapsed ? "Logout System" : ""}
+            className={`flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all ${sidebarCollapsed ? "justify-center px-0" : ""}`}
+            title={sidebarCollapsed ? "Logout" : ""}
           >
-            <LogOut className="w-4 h-4 shrink-0" strokeWidth={3} />
-            {!sidebarCollapsed && "Logout System"}
+            <LogOut className="w-4 h-4 shrink-0" strokeWidth={2} />
+            {!sidebarCollapsed && "Logout"}
           </button>
         </div>
       </aside>
 
       <div className="relative z-10 flex flex-1 flex-col min-w-0 overflow-hidden transition-all duration-300">
-        <header className="flex h-20 shrink-0 items-center justify-between gap-4 border-b-[3px] border-white/10 bg-[#111111] px-6 lg:px-10">
+        <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-white/5 bg-black/30 backdrop-blur-md px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <button
               type="button"
-              className="lg:hidden p-2 border-[2px] border-white bg-[#111111] shadow-brutalist-white-sm active:shadow-none active:translate-x-[1px] active:translate-y-[1px]"
+              className="lg:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all"
               onClick={() => setMobileOpen((o) => !o)}
             >
-              {mobileOpen ? <X className="w-5 h-5" strokeWidth={2.5} /> : <Menu className="w-5 h-5" strokeWidth={2.5} />}
+              {mobileOpen ? <X className="w-5 h-5" strokeWidth={2} /> : <Menu className="w-5 h-5" strokeWidth={2} />}
             </button>
             <button
               type="button"
-              className="hidden lg:flex p-2 border-[2px] border-white bg-[#111111] shadow-brutalist-white-sm active:shadow-none active:translate-x-[1px] active:translate-y-[1px] hover:bg-white hover:text-black transition-all"
+              className="hidden lg:flex p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
             >
-              {sidebarCollapsed ? <ChevronRight className="w-5 h-5" strokeWidth={2.5} /> : <ChevronLeft className="w-5 h-5" strokeWidth={2.5} />}
+              {sidebarCollapsed ? <ChevronRight className="w-5 h-5" strokeWidth={2} /> : <ChevronLeft className="w-5 h-5" strokeWidth={2} />}
             </button>
             <div className="min-w-0">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">Protocol</p>
-              <h1 className="text-lg font-black text-white uppercase tracking-tight truncate italic">
+              <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wider">
+                {activeItem.label === "Dashboard" ? "Overview" : "Management"}
+              </p>
+              <h1 className="text-base font-bold text-white tracking-tight">
                 {activeItem.label}
               </h1>
             </div>
           </div>
-          <div className="flex items-center gap-4">
-            <a
-              href="/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 border-[2.5px] border-white px-5 py-2.5 bg-accent text-white font-black text-[11px] uppercase tracking-widest shadow-brutalist-white-sm hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-brutalist-white transition-all"
-            >
-              Public Uplink <ExternalLink className="w-3.5 h-3.5" strokeWidth={3} />
-            </a>
-          </div>
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
+          >
+            <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} />
+            View site
+          </a>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6 md:p-10 relative scrollbar-custom">
+        <main className="flex-1 overflow-y-auto p-6 md:p-8 relative scrollbar-custom">
           <div className="max-w-7xl mx-auto">
             <Outlet />
           </div>
         </main>
       </div>
     </div>
-
   );
 }

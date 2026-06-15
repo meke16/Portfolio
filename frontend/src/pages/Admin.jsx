@@ -63,127 +63,96 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] px-4 relative overflow-hidden font-sans">
-      {/* Grid Pattern Background */}
+    <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] px-4 relative overflow-hidden">
       <div
-        className="absolute inset-0 opacity-[0.05]"
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
         style={{
           backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
+          backgroundSize: '48px 48px'
         }}
-      ></div>
+      />
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
-      <div className="relative z-10 flex flex-col md:flex-row w-full max-w-4xl bg-[#111111] border-[3px] border-white shadow-brutalist-white-lg overflow-hidden">
-        {/* Left Column: Branding */}
-        <div className="flex-1 p-8 md:p-12 border-b-[3px] md:border-b-0 md:border-r-[3px] border-white flex flex-col justify-center bg-[#111111]">
-          <div className="space-y-6">
-            <p className="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-gray-400">
-              CHER PORTFOLIO
-            </p>
-            <h1 className="text-5xl md:text-7xl font-black leading-none uppercase text-white">
-              MEKE <br />
-              <span className="text-accent">VAULT</span>
+      <div className="relative z-10 flex flex-col md:flex-row w-full max-w-4xl bg-black/40 backdrop-blur-xl border border-white/5 rounded-2xl shadow-premium-lg overflow-hidden">
+        <div className="flex-1 p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/5 flex flex-col justify-center bg-gradient-to-br from-accent/[0.03] to-transparent">
+          <div className="space-y-5">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] font-semibold uppercase tracking-widest">
+              <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+              Secure Access
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight text-white tracking-tight">
+              Cher
+              <br />
+              <span className="text-accent">Portfolio</span>
             </h1>
-            <div className="w-12 h-1 bg-white"></div>
-            <p className="text-sm md:text-base text-gray-400 max-w-xs leading-relaxed font-bold">
-              Secure mainframe access. Manage projects, surveillance logs, and core identity parameters.
+            <div className="w-10 h-0.5 bg-accent/60 rounded-full" />
+            <p className="text-sm text-gray-400 max-w-xs leading-relaxed">
+              Manage your projects, content, and analytics from a single command center.
             </p>
           </div>
-          <div className="mt-12 pt-12 border-t border-white/10 flex items-center gap-4">
-            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest italic">
-              Authorized personnel only // encryption active
+          <div className="mt-10 pt-8 border-t border-white/5">
+            <p className="text-[10px] font-medium text-gray-600 tracking-wider">
+              Authorized administrators only
             </p>
           </div>
         </div>
 
-        {/* Right Column: Form */}
-        <div className="flex-1 p-8 md:p-12 bg-[#161616] flex flex-col justify-center relative">
-          {/* Decorative small box like in ui.png */}
-          <div className="hidden md:block absolute top-0 right-0 w-24 h-24 border-l-[3px] border-b-[3px] border-white bg-accent/5"></div>
-
-          <div className="max-w-sm mx-auto w-full space-y-8">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-black uppercase text-white italic tracking-tighter">Enter Credentials</h2>
-              <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">Authentication required for uplink</p>
+        <div className="flex-1 p-8 md:p-12 flex flex-col justify-center">
+          <div className="max-w-sm mx-auto w-full space-y-6">
+            <div className="space-y-1.5">
+              <h2 className="text-xl font-bold text-white tracking-tight">Sign in</h2>
+              <p className="text-sm text-gray-500">Enter your credentials to continue.</p>
             </div>
 
             {error && (
-              <div className="p-3 bg-red-500/10 border-2 border-red-500 text-red-500 text-[10px] font-black uppercase shadow-brutalist-accent">
-                PROTECTION TRIGGERED: {error}
+              <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-medium">
+                {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40">
-                  Uplink identity
-                </label>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-white/50">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  </div>
-                  <input
-                    type="email"
-                    placeholder="ADMIN@MAINFRAME"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="w-full pl-12 pr-4 py-4 bg-[#0a0a0a] border-[2.5px] border-white text-white font-black uppercase tracking-widest shadow-brutalist-white-sm focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none transition-all outline-none placeholder:text-white/10"
-                  />
-                </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-gray-400">Email</label>
+                <input
+                  type="email"
+                  placeholder="admin@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40">
-                  Access Vector
-                </label>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-white/50">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
-                  </div>
-                  <input
-                    type="password"
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="w-full pl-12 pr-4 py-4 bg-[#0a0a0a] border-[2.5px] border-white text-white font-black shadow-brutalist-white-sm focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none transition-all outline-none placeholder:text-white/10"
-                  />
-                </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-gray-400">Password</label>
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-5 bg-white text-black font-black uppercase tracking-[0.2em] flex items-center justify-center gap-3 shadow-brutalist-accent active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all disabled:opacity-50 border-[2.5px] border-white"
+                className="w-full py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all disabled:opacity-50 shadow-premium-accent flex items-center justify-center gap-2"
               >
                 {loading ? (
-                  "AUTHENTICATING..."
+                  "Authenticating..."
                 ) : (
                   <>
-                    INITIALIZE UPLINK
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                    Sign in
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                     </svg>
                   </>
                 )}
               </button>
             </form>
-
-            <div className="pt-4 flex items-center justify-center gap-4 text-[9px] font-black text-gray-500 uppercase tracking-[0.2em]">
-              <div className="flex items-center gap-1.5">
-                <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></div>
-                ENCRYPTION: AES-256
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></div>
-                STATUS: SYNCED
-              </div>
-            </div>
           </div>
         </div>
       </div>

@@ -1,31 +1,40 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { collection, getDocs } from "firebase/firestore";
-import { FolderKanban, Wrench, User, Mail, ArrowRight } from "lucide-react";
+import { collection, getDocs, query, orderBy, where } from "firebase/firestore";
+import {
+  FolderKanban,
+  Wrench,
+  User,
+  Mail,
+  ArrowRight,
+  BarChart3,
+  Activity,
+  Eye,
+  Clock,
+  MessageCircle,
+} from "lucide-react";
 import { useFirestorePortfolio } from "../../context/FirestorePortfolioContext";
 
-function StatCard({ title, value, icon: Icon, color, bg, to }) {
+function StatCard({ title, value, icon: Icon, to, accent }) {
   const inner = (
-    <div className="group border-[2.5px] border-white bg-[#111111] p-6 transition-all duration-200 shadow-brutalist-white hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-brutalist-white-lg cursor-pointer h-full min-h-36">
-      <div className="flex h-full flex-col justify-between gap-5">
+    <div className="group relative bg-white/[0.03] backdrop-blur-sm border border-white/5 rounded-xl p-6 hover:bg-white/[0.06] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer h-full min-h-32 shadow-premium-sm hover:shadow-premium">
+      <div className="flex h-full flex-col justify-between gap-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">
+            <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">
               {title}
             </p>
-            <p className="text-4xl font-black text-white mt-2 tabular-nums leading-none truncate tracking-tighter italic">
+            <p className="text-3xl font-bold text-white mt-1.5 tabular-nums leading-none tracking-tight">
               {value}
             </p>
           </div>
-          <div
-            className={`border-[2px] border-white p-3 transition-transform duration-200 group-hover:rotate-3 shadow-brutalist-white-sm ${bg}`}
-          >
-            <Icon className={`w-5 h-5 ${color}`} strokeWidth={3} />
+          <div className={`p-3 rounded-xl bg-gradient-to-br ${accent} shadow-premium-sm shrink-0`}>
+            <Icon className="w-5 h-5 text-white" strokeWidth={2} />
           </div>
         </div>
-        <div className="inline-flex items-center text-[10px] font-black uppercase tracking-widest text-white/30 group-hover:text-accent transition-colors">
-          Open {title}
-          <ArrowRight className="w-3.5 h-3.5 ml-2 transition-transform group-hover:translate-x-1" strokeWidth={3} />
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 group-hover:text-accent transition-colors">
+          View details
+          <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
         </div>
       </div>
     </div>
@@ -33,10 +42,30 @@ function StatCard({ title, value, icon: Icon, color, bg, to }) {
   return to ? <Link to={to}>{inner}</Link> : inner;
 }
 
+function formatTimeAgo(timestamp) {
+  if (!timestamp?.toDate) return "";
+  const now = new Date();
+  const then = timestamp.toDate();
+  const diffMs = now - then;
+  const diffMins = Math.floor(diffMs / 60000);
+  if (diffMins < 1) return "Just now";
+  if (diffMins < 60) return `${diffMins}m ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours}h ago`;
+  const diffDays = Math.floor(diffHours / 24);
+  if (diffDays < 7) return `${diffDays}d ago`;
+  return then.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
 export default function AdminDashboard() {
   const { db, info, projects, skills, reload } = useFirestorePortfolio();
   const [msgTotal, setMsgTotal] = useState(0);
   const [msgUnread, setMsgUnread] = useState(0);
+  const [analyticsData, setAnalyticsData] = useState([]);
+  const [recentMessages, setRecentMessages] = useState([]);
+  const [loadingAnalytics, setLoadingAnalytics] = useState(true);
+  const [weekLabels, setWeekLabels] = useState([]);
+  const [weekData, setWeekData] = useState([]);
 
   useEffect(() => {
     if (!db) {
@@ -56,183 +85,376 @@ export default function AdminDashboard() {
       });
   }, [db, reload]);
 
-  return (
-    <div className="space-y-10 pb-10">
-      {/* Welcome Hero Card */}
-      <div className="relative border-[3px] border-white bg-[#111111] p-8 md:p-12 shadow-brutalist-white-lg overflow-hidden">
-        {/* Accent corner */}
-        <div className="absolute top-0 right-0 w-32 h-32 border-l-[3px] border-b-[3px] border-white/20 bg-accent/5"></div>
+  useEffect(() => {
+    if (!db) return;
+    loadAnalytics();
+    loadRecentMessages();
+  }, [db]);
 
+  const loadAnalytics = async () => {
+    setLoadingAnalytics(true);
+    try {
+      const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      const q = query(
+        collection(db, "analytics"),
+        where("timestamp", ">=", sevenDaysAgo),
+        orderBy("timestamp", "desc")
+      );
+      const snapshot = await getDocs(q);
+      const data = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      setAnalyticsData(data);
+
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const dailyViews = {};
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
+        const key = d.toDateString();
+        dailyViews[key] = 0;
+      }
+      data.forEach((item) => {
+        if (item.type === "pageview" && item.timestamp?.toDate) {
+          const key = item.timestamp.toDate().toDateString();
+          if (dailyViews[key] !== undefined) dailyViews[key]++;
+        }
+      });
+      const labels = Object.keys(dailyViews).map((k) => dayNames[new Date(k).getDay()]);
+      const values = Object.values(dailyViews);
+      setWeekLabels(labels);
+      setWeekData(values);
+    } catch (e) {
+      console.error("Dashboard analytics load error:", e);
+      setWeekLabels([]);
+      setWeekData([]);
+    } finally {
+      setLoadingAnalytics(false);
+    }
+  };
+
+  const loadRecentMessages = async () => {
+    try {
+      const q = query(
+        collection(db, "messages"),
+        where("direction", "==", "inbound"),
+        orderBy("createdAt", "desc")
+      );
+      const snapshot = await getDocs(q);
+      const msgs = snapshot.docs.slice(0, 5).map((d) => ({ id: d.id, ...d.data() }));
+      setRecentMessages(msgs);
+    } catch (e) {
+      setRecentMessages([]);
+    }
+  };
+
+  const uniqueVisitors = useMemo(() => {
+    const sessions = new Set();
+    analyticsData.forEach((d) => {
+      if (d.sessionId) sessions.add(d.sessionId);
+    });
+    return sessions.size;
+  }, [analyticsData]);
+
+  const totalPageViews = useMemo(() => {
+    return analyticsData.filter((d) => d.type === "pageview").length;
+  }, [analyticsData]);
+
+  const avgDuration = useMemo(() => {
+    const durations = analyticsData.filter((d) => d.type === "page_duration");
+    if (durations.length === 0) return 0;
+    const total = durations.reduce((acc, d) => acc + (d.durationSeconds || 0), 0);
+    return Math.round(total / durations.length);
+  }, [analyticsData]);
+
+  const maxVal = Math.max(...weekData, 1);
+
+  return (
+    <div className="space-y-8 pb-10">
+      {/* Hero */}
+      <div className="relative rounded-xl bg-gradient-to-br from-accent/10 via-black to-black border border-white/5 p-8 md:p-10 overflow-hidden shadow-premium-lg">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
         <div className="relative z-10">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-accent font-black">
-            PORTFOLIO CENTRAL COMMAND
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+            Portfolio Command Center
           </p>
-          <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight mt-3 uppercase italic">
-            Dashboard
+          <h1 className="text-3xl md:text-4xl font-bold text-white mt-2 tracking-tight">
+            Welcome back{info?.name ? `, ${info.name}` : ""}
           </h1>
-          <p className="text-gray-400 font-bold mt-4 max-w-2xl text-lg leading-relaxed">
-            Welcome back{info?.name ? `, ${info.name}` : ""}. Mainframe status: SYNCED. Hardware: CLOUD_FIRESTORE.
+          <p className="text-sm text-gray-400 mt-2 max-w-xl">
+            System synced. All collections operational.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/admin/projects"
-              className="inline-flex items-center gap-3 border-[2.5px] border-white bg-white px-6 py-3.5 text-[11px] font-black text-black uppercase tracking-widest shadow-brutalist-accent hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
             >
               Manage projects
-              <ArrowRight className="w-4 h-4" strokeWidth={3} />
+              <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </Link>
             <Link
               to="/admin/messages"
-              className="inline-flex items-center gap-3 border-[2.5px] border-white bg-[#0a0a0a] px-6 py-3.5 text-[11px] font-black text-white uppercase tracking-widest shadow-brutalist-white-sm hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm font-semibold hover:bg-white/10 transition-all"
             >
               Review inbox
-              <ArrowRight className="w-4 h-4" strokeWidth={3} />
+              <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      {/* Stat cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         <StatCard
           title="Projects"
           value={projects?.length ?? 0}
           icon={FolderKanban}
-          color="text-white"
-          bg="bg-blue-600/20"
+          accent="from-blue-600 to-blue-800"
           to="/admin/projects"
         />
         <StatCard
           title="Skills"
           value={skills?.length ?? 0}
           icon={Wrench}
-          color="text-white"
-          bg="bg-emerald-600/20"
+          accent="from-emerald-600 to-emerald-800"
           to="/admin/skills"
         />
         <StatCard
           title="Messages"
-          value={msgUnread > 0 ? `${msgUnread}` : msgTotal}
+          value={msgUnread > 0 ? `${msgUnread} unread` : msgTotal}
           icon={Mail}
-          color="text-white"
-          bg="bg-orange-600/20"
+          accent="from-orange-600 to-orange-800"
           to="/admin/messages"
         />
         <StatCard
           title="Profile"
-          value={info?.name ? "Active" : "Miss"}
+          value={info?.name ? "Active" : "Incomplete"}
           icon={User}
-          color="text-white"
-          bg="bg-violet-600/20"
+          accent="from-violet-600 to-violet-800"
           to="/admin/profile"
         />
       </div>
 
-      <div className="border-[3px] border-white bg-[#111111] p-8 shadow-brutalist-white">
-        <div className="flex items-center justify-between mb-8 border-b-[2.5px] border-white/10 pb-4">
-          <h2 className="text-xl font-black text-white uppercase flex items-center gap-3 italic">
-            <User className="w-6 h-6" strokeWidth={3} />
+      {/* Quick Analytics Widget */}
+      <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+            <BarChart3 className="w-5 h-5 text-accent" strokeWidth={2} />
+            Quick Analytics
+          </h2>
+          <Link
+            to="/admin/analytics"
+            className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
+          >
+            Full report →
+          </Link>
+        </div>
+        {loadingAnalytics ? (
+          <p className="text-sm text-gray-500">Loading analytics...</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="bg-white/[0.03] rounded-lg border border-white/5 p-4">
+              <div className="flex items-center gap-2.5 text-gray-400 mb-2">
+                <Eye className="w-4 h-4" strokeWidth={2} />
+                <span className="text-xs font-medium uppercase tracking-wider">Page Views</span>
+              </div>
+              <p className="text-2xl font-bold text-white">{totalPageViews}</p>
+              <p className="text-xs text-gray-500 mt-0.5">Last 7 days</p>
+            </div>
+            <div className="bg-white/[0.03] rounded-lg border border-white/5 p-4">
+              <div className="flex items-center gap-2.5 text-gray-400 mb-2">
+                <User className="w-4 h-4" strokeWidth={2} />
+                <span className="text-xs font-medium uppercase tracking-wider">Visitors</span>
+              </div>
+              <p className="text-2xl font-bold text-white">{uniqueVisitors}</p>
+              <p className="text-xs text-gray-500 mt-0.5">Unique sessions</p>
+            </div>
+            <div className="bg-white/[0.03] rounded-lg border border-white/5 p-4">
+              <div className="flex items-center gap-2.5 text-gray-400 mb-2">
+                <Clock className="w-4 h-4" strokeWidth={2} />
+                <span className="text-xs font-medium uppercase tracking-wider">Avg Duration</span>
+              </div>
+              <p className="text-2xl font-bold text-white">
+                {avgDuration < 60 ? `${avgDuration}s` : `${Math.floor(avgDuration / 60)}m ${avgDuration % 60}s`}
+              </p>
+              <p className="text-xs text-gray-500 mt-0.5">Per session</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Mini Chart + Activity Feed */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        {/* Mini Chart */}
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <h2 className="text-base font-bold text-white flex items-center gap-2.5 mb-6">
+            <Activity className="w-5 h-5 text-accent" strokeWidth={2} />
+            7-Day Page Views
+          </h2>
+          {loadingAnalytics ? (
+            <p className="text-sm text-gray-500">Loading chart...</p>
+          ) : weekData.length === 0 || weekData.every((v) => v === 0) ? (
+            <p className="text-sm text-gray-500">No data available yet.</p>
+          ) : (
+            <div className="flex items-end gap-2.5 h-36 pt-2">
+              {weekLabels.map((label, i) => (
+                <div key={i} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span className="text-xs font-semibold text-gray-400">{weekData[i]}</span>
+                  <div
+                    className="w-full rounded-md bg-gradient-to-t from-accent/80 to-accent/30 transition-all duration-500 hover:from-accent hover:to-accent/60"
+                    style={{ height: `${(weekData[i] / maxVal) * 100}%`, minHeight: weekData[i] > 0 ? '8px' : '0px' }}
+                  />
+                  <span className="text-[10px] font-medium text-gray-500">{label}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Activity Feed */}
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+              <MessageCircle className="w-5 h-5 text-accent" strokeWidth={2} />
+              Recent Messages
+            </h2>
+            <Link
+              to="/admin/messages"
+              className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
+            >
+              All messages →
+            </Link>
+          </div>
+          {recentMessages.length === 0 ? (
+            <p className="text-sm text-gray-500">No messages yet.</p>
+          ) : (
+            <ul className="space-y-3">
+              {recentMessages.map((m) => (
+                <li
+                  key={m.id}
+                  className="flex items-start gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors"
+                >
+                  <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${m.read ? 'bg-gray-600' : 'bg-accent'}`} />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-white truncate">{m.name || "Anonymous"}</p>
+                    <p className="text-xs text-gray-400 truncate mt-0.5">{m.subject || "No subject"}</p>
+                    <p className="text-[10px] text-gray-600 mt-0.5">{formatTimeAgo(m.createdAt)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      {/* Profile Identity */}
+      <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+        <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
+          <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+            <User className="w-5 h-5 text-accent" strokeWidth={2} />
             Profile Identity
           </h2>
           <Link
             to="/admin/profile"
-            className="text-[10px] font-black text-accent uppercase tracking-widest hover:underline"
+            className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
           >
-            Edit Profile →
+            Edit profile →
           </Link>
         </div>
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-5 border-[2px] border-white bg-[#161616] shadow-brutalist-white-sm">
-            <dt className="text-[10px] font-black uppercase text-white/30 tracking-widest">Full Name</dt>
-            <dd className="text-white font-black mt-2 truncate italic">{info?.name || "—"}</dd>
-          </div>
-          <div className="p-5 border-[2px] border-white bg-[#161616] shadow-brutalist-white-sm">
-            <dt className="text-[10px] font-black uppercase text-white/30 tracking-widest">Auth Title</dt>
-            <dd className="text-white font-black mt-2 truncate italic">{info?.title || "—"}</dd>
-          </div>
-          <div className="p-5 border-[2px] border-white bg-[#161616] shadow-brutalist-white-sm">
-            <dt className="text-[10px] font-black uppercase text-white/30 tracking-widest">Comm Link</dt>
-            <dd className="text-white font-black mt-2 truncate italic">{info?.email || "—"}</dd>
-          </div>
-          <div className="p-5 border-[2px] border-white bg-[#161616] shadow-brutalist-white-sm">
-            <dt className="text-[10px] font-black uppercase text-white/30 tracking-widest">Narrative Status</dt>
-            <dd className="text-white font-black mt-2 italic">{info?.bio ? "ACTIVE" : "MISSING"}</dd>
-          </div>
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { label: "Full Name", value: info?.name || "—" },
+            { label: "Title", value: info?.title || "—" },
+            { label: "Email", value: info?.email || "—" },
+            { label: "Bio Status", value: info?.bio ? "Active" : "Missing" },
+          ].map(({ label, value }) => (
+            <div key={label} className="bg-white/[0.02] rounded-lg border border-white/5 p-4">
+              <dt className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">{label}</dt>
+              <dd className="text-sm font-semibold text-white mt-1.5 truncate">{value}</dd>
+            </div>
+          ))}
         </dl>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-8">
-        <div className="border-[3px] border-white bg-[#111111] p-8 shadow-brutalist-white">
-          <div className="flex items-center justify-between mb-8 border-b-[2.5px] border-white/10 pb-4">
-            <h2 className="text-xl font-black text-white uppercase flex items-center gap-3 italic">
-              <FolderKanban className="w-6 h-6" strokeWidth={3} />
-              Featured projects
+      {/* Projects + Skills */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        {/* Featured projects */}
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
+            <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+              <FolderKanban className="w-5 h-5 text-accent" strokeWidth={2} />
+              Featured Projects
             </h2>
             <Link
               to="/admin/projects"
-              className="text-[10px] font-black text-accent uppercase tracking-widest hover:underline"
+              className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
             >
               All projects →
             </Link>
           </div>
-          <ul className="space-y-4">
+          <ul className="space-y-2">
             {(projects || []).slice(0, 4).map((p) => (
               <li
                 key={p.id}
-                className="flex items-center gap-4 p-4 border-[2px] border-white bg-[#161616] hover:bg-white/5 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors"
               >
+                <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="font-black text-white uppercase truncate italic">{p.title}</p>
-                  <p className="text-[10px] font-bold text-white/30 uppercase tracking-wider truncate mt-1">
-                    {p.technologies || "Legacy Stack"}
+                  <p className="text-sm font-semibold text-white truncate">{p.title}</p>
+                  <p className="text-xs text-gray-500 truncate mt-0.5">
+                    {p.technologies || "No stack listed"}
                   </p>
                 </div>
-                <div className="w-2 h-2 bg-accent shadow-brutalist-accent"></div>
               </li>
             ))}
             {(!projects || projects.length === 0) && (
-              <p className="text-white/20 font-bold uppercase text-xs italic">Zero collections found.</p>
+              <p className="text-sm text-gray-500">No projects yet.</p>
             )}
           </ul>
         </div>
 
-        <div className="border-[3px] border-white bg-[#111111] p-8 shadow-brutalist-white">
-          <div className="flex items-center justify-between mb-8 border-b-[2.5px] border-white/10 pb-4">
-            <h2 className="text-xl font-black text-white uppercase flex items-center gap-3 italic">
-              <Wrench className="w-6 h-6" strokeWidth={3} />
+        {/* Skills */}
+        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
+            <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+              <Wrench className="w-5 h-5 text-accent" strokeWidth={2} />
               Technical Arsenal
             </h2>
             <Link
               to="/admin/skills"
-              className="text-[10px] font-black text-accent uppercase tracking-widest hover:underline"
+              className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
             >
               All skills →
             </Link>
           </div>
           <ul className="space-y-3">
-            {(skills || []).slice(0, 6).map((s) => (
-              <li key={s.id} className="flex items-center gap-4 p-3 border-[2px] border-white bg-[#161616]">
-                <div className="w-10 h-10 border-[1.5px] border-white bg-[#0a0a0a] p-1.5 shadow-brutalist-white-sm">
-                  {s.logo ? (
-                    <img src={s.logo} alt="" className="w-full h-full object-contain filter invert opacity-80" />
-                  ) : (
-                    <span className="w-full h-full flex items-center justify-center text-xs font-black text-white">
-                      {s.name?.charAt(0)}
-                    </span>
-                  )}
+            {(skills || []).slice(0, 5).map((s) => (
+              <li key={s.id} className="p-3 rounded-lg bg-white/[0.02] border border-white/5">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/5 p-1.5 flex items-center justify-center shrink-0">
+                    {s.logo ? (
+                      <img src={s.logo} alt="" className="w-full h-full object-contain opacity-70" />
+                    ) : (
+                      <span className="text-xs font-bold text-gray-400">{s.name?.charAt(0)}</span>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-white truncate">{s.name}</p>
+                    <p className="text-[10px] text-gray-500 capitalize">{s.category || "General"}</p>
+                  </div>
+                  <span className="text-xs font-semibold text-accent">{s.proficiency}%</span>
                 </div>
-                <span className="flex-1 font-black uppercase text-xs tracking-wider text-white truncate italic">{s.name}</span>
-                <span className="text-[10px] font-black text-accent bg-accent/10 px-2 py-1 border border-accent/20">
-                  {s.proficiency}%
-                </span>
+                <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-accent to-accent/60 transition-all duration-500"
+                    style={{ width: `${s.proficiency}%` }}
+                  />
+                </div>
               </li>
             ))}
             {(!skills || skills.length === 0) && (
-              <p className="text-white/20 font-bold uppercase text-xs italic">No assets indexed.</p>
+              <p className="text-sm text-gray-500">No skills added yet.</p>
             )}
           </ul>
         </div>
       </div>
     </div>
-
   );
 }
