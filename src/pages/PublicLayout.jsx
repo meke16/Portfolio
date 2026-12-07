@@ -13,11 +13,20 @@ import { ContactPage } from "./ContactPage";
 import { BlogPage } from "./BlogPage";
 import { TestimonialsPage } from "./TestimonialsPage";
 import { NotFoundPage } from "./NotFoundPage";
+import AllProjectsPage from "./AllProjectsPage";
+import AllPostsPage from "./AllPostsPage";
 import FloatingContactButton from "../components/FloatingContactButton";
 import SiteFooter from "../components/SiteFooter";
 
+// Full listing pages behind the home page's "Browse all" links. `id` is the
+// home section they belong to (lit in the navbar while you're there).
+const FULL_PAGES = {
+  "/projects": { id: "projects", title: "All projects", element: <AllProjectsPage /> },
+  "/blog": { id: "blog", title: "All posts", element: <AllPostsPage /> },
+};
+
 // One scrolling page. Each entry is a section anchor (#id); `path` keeps the
-// old per-section URLs (/projects, …) working and names it in analytics.
+// old per-section URLs (/about, …) working and names it in analytics.
 const SECTIONS = [
   { id: "home", path: "/", label: "Home" },
   { id: "about", path: "/about", label: "About" },
@@ -95,17 +104,45 @@ function PublicLayout() {
   }, [blogs?.length, testimonials?.length, workExperience?.experiences?.length]);
   const sectionIds = useMemo(() => sections.map((s) => s.id), [sections]);
 
-  const legacySection = SECTIONS.find((s) => s.path === location.pathname);
-  const isKnownRoute = Boolean(legacySection);
-  const activeId = useActiveSection(loading ? [] : sectionIds);
+  const fullPage = FULL_PAGES[location.pathname] || null;
+  const legacySection = fullPage ? null : SECTIONS.find((s) => s.path === location.pathname);
+  const isKnownRoute = Boolean(legacySection || fullPage);
+  const scrollActiveId = useActiveSection(loading || fullPage ? [] : sectionIds);
+  const activeId = fullPage ? fullPage.id : scrollActiveId;
 
   useEffect(() => {
     setShowWarning(fromCache);
   }, [fromCache]);
 
   useEffect(() => {
-    if (info?.name) document.title = info.name;
-  }, [info?.name]);
+    if (!info?.name) return;
+    document.title = fullPage ? `${fullPage.title} · ${info.name}` : info.name;
+  }, [info?.name, fullPage]);
+
+  // Remember where the reader was on the home page, so Back from a full page returns there.
+  // (Layout effect: the listener is gone before the shorter page can clamp the scroll.)
+  const homeScrollY = useRef(0);
+  useLayoutEffect(() => {
+    if (fullPage) return undefined;
+    const save = () => {
+      homeScrollY.current = window.scrollY;
+    };
+    window.addEventListener("scroll", save, { passive: true });
+    return () => window.removeEventListener("scroll", save);
+  }, [fullPage]);
+
+  // In-app moves between the home page and a full page: go to the #hash if there is one,
+  // back to the saved spot when returning home, otherwise to the top.
+  const previousPath = useRef(location.pathname);
+  useLayoutEffect(() => {
+    const from = previousPath.current;
+    if (from === location.pathname) return;
+    previousPath.current = location.pathname;
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else if (!fullPage && FULL_PAGES[from]) window.scrollTo(0, homeScrollY.current);
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash, fullPage]);
 
   // Old per-section URLs (/projects) and #hash links → one page scrolled to that section.
   // The target stays pinned briefly: live data, fonts and images can still grow
@@ -119,7 +156,7 @@ function PublicLayout() {
   }, []);
 
   useEffect(() => {
-    if (loading || scrolledOnce.current || !isKnownRoute) return;
+    if (loading || scrolledOnce.current || !legacySection) return;
     scrolledOnce.current = true;
     const target = legacySection.id !== "home" ? legacySection.id : location.hash.slice(1);
     if (legacySection.path !== "/") {
@@ -142,7 +179,7 @@ function PublicLayout() {
     };
     const timer = setTimeout(stop, 4000);
     stopEvents.forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
-  }, [loading, isKnownRoute, legacySection, location.hash, navigate, jumpToPending]);
+  }, [loading, legacySection, location.hash, navigate, jumpToPending]);
 
   // Live data replacing the bundled fallback changes section heights.
   useLayoutEffect(() => {
@@ -237,21 +274,27 @@ function PublicLayout() {
         </div>
       )}
 
-      <Navbar sections={sections} activeId={activeId} />
+      <Navbar sections={sections} activeId={activeId} onHome={!fullPage} />
       <FloatingContactButton info={info} />
 
       <main className="relative">
-        <HeroSection info={info} />
-        {sections
-          .filter((s) => s.id !== "home")
-          .map((s, idx) => (
-            <React.Fragment key={s.id}>
-              {React.cloneElement(SECTION_CONTENT[s.id], { id: s.id, index: idx + 2, label: s.label })}
-            </React.Fragment>
-          ))}
+        {fullPage ? (
+          fullPage.element
+        ) : (
+          <>
+            <HeroSection info={info} />
+            {sections
+              .filter((s) => s.id !== "home")
+              .map((s, idx) => (
+                <React.Fragment key={s.id}>
+                  {React.cloneElement(SECTION_CONTENT[s.id], { id: s.id, index: idx + 2, label: s.label })}
+                </React.Fragment>
+              ))}
+          </>
+        )}
       </main>
 
-      <SiteFooter info={info} sections={sections} />
+      <SiteFooter info={info} sections={sections} onHome={!fullPage} />
     </div>
   );
 }

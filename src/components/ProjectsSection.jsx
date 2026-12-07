@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Github, X } from "lucide-react";
 import Section from "./Section";
 import RichText from "./RichText";
+import { ViewAllLink } from "./ListingControls";
 import { excerpt, parseTech } from "../lib/content";
 
-const TOP_FILTERS = 7;
 const pad = (n) => String(n).padStart(2, "0");
 
 function toImages(image) {
@@ -314,14 +314,14 @@ function ProjectDialog({ project, total, onClose }) {
   );
 }
 
-/* ── Section ─────────────────────────────────────────────── */
+/* ── Data ────────────────────────────────────────────────── */
 
-function ProjectsSection({ projects, id = "projects", index, label = "Projects" }) {
-  const [filter, setFilter] = useState("All");
-  const [showAllFilters, setShowAllFilters] = useState(false);
-  const [openId, setOpenId] = useState(null);
-
-  const items = useMemo(
+/**
+ * Projects ranked by their `order` (1 = best), ready for display. `number` is the
+ * rank shown on cards; the home page shows the first few.
+ */
+export function useProjectItems(projects) {
+  return useMemo(
     () =>
       [...(projects || [])]
         .sort((a, b) => (a.order || 0) - (b.order || 0))
@@ -334,26 +334,19 @@ function ProjectsSection({ projects, id = "projects", index, label = "Projects" 
         })),
     [projects]
   );
+}
 
-  // Technologies by how many projects use them.
-  const techCounts = useMemo(() => {
-    const counts = new Map();
-    items.forEach((p) => p.tech.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
-    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  }, [items]);
+/* ── Home-page section: the top-ranked projects ─────────── */
 
-  const visibleFilters = showAllFilters
-    ? techCounts
-    : techCounts.filter(([t], i) => i < TOP_FILTERS || t === filter);
-  const hiddenCount = techCounts.length - visibleFilters.length;
+function ProjectsSection({ projects, id = "projects", index, label = "Projects", limit = 5 }) {
+  const [openId, setOpenId] = useState(null);
+  const items = useProjectItems(projects);
 
-  const filtered = filter === "All" ? items : items.filter((p) => p.tech.includes(filter));
-  const spotlight = filter === "All" && items.length >= 4 ? items.find((p) => p.images.length > 0) : null;
-  const gridItems = spotlight ? filtered.filter((p) => p !== spotlight) : filtered;
+  // Rank 1 is the spotlight when it has a screenshot; the rest sit in a 2×2 grid.
+  const shown = items.slice(0, limit);
+  const spotlight = shown.length >= 3 && shown[0].images.length > 0 ? shown[0] : null;
+  const gridItems = spotlight ? shown.slice(1) : shown;
   const openProject = items.find((p) => p.id === openId);
-
-  const chip = (active) =>
-    `${active ? "neo-btn" : "neo-outline text-fg-muted hover:text-fg"} inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[0.6875rem] transition-colors`;
 
   return (
     <Section
@@ -363,69 +356,28 @@ function ProjectsSection({ projects, id = "projects", index, label = "Projects" 
       title="Selected work"
       intro="A focused look at the work that best shows how I think, build, and polish product experiences."
       aside={
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-fg-subtle">{items.length} projects</p>
+        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-fg-subtle">
+          Top {shown.length} of {items.length} projects
+        </p>
       }
     >
       {!items.length ? (
         <p className="neo-outline p-8 text-center text-fg-subtle">No projects yet.</p>
       ) : (
         <>
-          {techCounts.length > 1 && (
-            <div className="mb-10 flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter projects by technology">
-              {[["All", items.length], ...visibleFilters].map(([tech, count]) => (
-                <button
-                  key={tech}
-                  type="button"
-                  aria-pressed={filter === tech}
-                  onClick={() => setFilter(tech)}
-                  className={chip(filter === tech)}
-                >
-                  {tech}
-                  <span className={filter === tech ? "opacity-80" : "text-fg-faint"}>{count}</span>
-                </button>
-              ))}
-              {(hiddenCount > 0 || showAllFilters) && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllFilters((v) => !v)}
-                  className="px-2 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle underline decoration-line underline-offset-4 transition-colors hover:text-accent"
-                >
-                  {showAllFilters ? "Show fewer" : `+${hiddenCount} more`}
-                </button>
-              )}
-            </div>
-          )}
-
-          <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {spotlight && (
-              <motion.div layout className="md:col-span-2 lg:col-span-3">
+              <div className="md:col-span-2">
                 <ProjectCard project={spotlight} onOpen={setOpenId} spotlight />
-              </motion.div>
+              </div>
             )}
-            <AnimatePresence mode="popLayout">
-              {gridItems.map((project) => (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <ProjectCard project={project} onOpen={setOpenId} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-
-          {filtered.length === 0 && (
-            <div className="py-16 text-center">
-              <p className="font-mono text-sm text-fg-subtle">No projects use {filter} yet.</p>
-              <button type="button" onClick={() => setFilter("All")} className="mt-3 font-mono text-sm text-accent hover:underline">
-                Show all projects
-              </button>
-            </div>
-          )}
+            {gridItems.map((project) => (
+              <ProjectCard key={project.id} project={project} onOpen={setOpenId} />
+            ))}
+          </div>
+          <ViewAllLink to="/projects" total={`${items.length} projects`}>
+            Browse all projects
+          </ViewAllLink>
         </>
       )}
 
@@ -434,5 +386,5 @@ function ProjectsSection({ projects, id = "projects", index, label = "Projects" 
   );
 }
 
-export { ProjectsSection };
+export { ProjectsSection, ProjectCard, ProjectDialog };
 export default ProjectsSection;

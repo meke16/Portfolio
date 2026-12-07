@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import EdgeWordmark from "./EdgeWordmark";
 import { CONTAINER } from "./Section";
 import { socialHref } from "./HeroSection";
+import { SectionLink } from "./Navbar";
 
 const SOCIAL_LABELS = {
   github: "GitHub",
@@ -15,7 +16,7 @@ const SOCIAL_LABELS = {
   telegram: "Telegram",
 };
 
-export default function SiteFooter({ info, sections = [] }) {
+export default function SiteFooter({ info, sections = [], onHome = true }) {
   const name = String(info?.name || "Cherinet Habtamu").trim();
   const firstName = name.split(/\s+/)[0];
   const email = Array.isArray(info?.email) ? info.email[0] : info?.email;
@@ -36,9 +37,9 @@ export default function SiteFooter({ info, sections = [] }) {
               <ArrowUpRight className="mt-1 h-6 w-6 shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           ) : (
-            <a href="#contact" className="mt-4 inline-block font-display text-4xl font-bold text-fg hover:text-accent">
+            <SectionLink id="contact" onHome={onHome} className="mt-4 inline-block font-display text-4xl font-bold text-fg hover:text-accent">
               Let&apos;s talk
-            </a>
+            </SectionLink>
           )}
         </div>
 
@@ -47,9 +48,9 @@ export default function SiteFooter({ info, sections = [] }) {
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm lg:grid-cols-1">
             {sections.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="text-fg-muted transition-colors hover:text-accent">
+                <SectionLink id={s.id} onHome={onHome} className="text-fg-muted transition-colors hover:text-accent">
                   {s.label}
-                </a>
+                </SectionLink>
               </li>
             ))}
           </ul>
@@ -79,10 +80,14 @@ export default function SiteFooter({ info, sections = [] }) {
 
       <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle`}>
         <span>© {year} {name}</span>
-        <a href="#home" className="inline-flex items-center gap-2 transition-colors hover:text-accent">
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="inline-flex items-center gap-2 uppercase transition-colors hover:text-accent"
+        >
           Back to top
           <ArrowUp className="h-3.5 w-3.5" />
-        </a>
+        </button>
       </div>
 
       {/* Name flush to the left, right and bottom edges of the viewport */}

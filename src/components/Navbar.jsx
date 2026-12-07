@@ -1,5 +1,14 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
+
+/**
+ * A link to a home-page section: a plain #anchor on the home page (native smooth scroll),
+ * an in-app link to /#id from the full listing pages.
+ */
+export function SectionLink({ id, onHome = true, ...props }) {
+  return onHome ? <a href={`#${id}`} {...props} /> : <Link to={{ pathname: "/", hash: `#${id}` }} {...props} />;
+}
 
 const ICONS = {
   home: <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1" />,
@@ -51,7 +60,7 @@ function useScrollState() {
   return state;
 }
 
-export function Navbar({ sections = [], activeId = "home" }) {
+export function Navbar({ sections = [], activeId = "home", onHome = true }) {
   const navRef = useRef(null);
   const [indicator, setIndicator] = useState(null);
   const [mobileHidden, setMobileHidden] = useState(false);
@@ -105,9 +114,10 @@ export function Navbar({ sections = [], activeId = "home" }) {
             {sections.map((s) => {
               const active = s.id === activeId;
               return (
-                <a
+                <SectionLink
                   key={s.id}
-                  href={`#${s.id}`}
+                  id={s.id}
+                  onHome={onHome}
                   data-nav-id={s.id}
                   aria-current={active ? "true" : undefined}
                   className={`group relative z-10 flex items-center gap-2 rounded-control px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
@@ -118,7 +128,7 @@ export function Navbar({ sections = [], activeId = "home" }) {
                     <NavIcon id={s.id} />
                   </span>
                   {s.label}
-                </a>
+                </SectionLink>
               );
             })}
           </div>
@@ -136,9 +146,10 @@ export function Navbar({ sections = [], activeId = "home" }) {
           {sections.map((s) => {
             const active = s.id === activeId;
             return (
-              <a
+              <SectionLink
                 key={s.id}
-                href={`#${s.id}`}
+                id={s.id}
+                onHome={onHome}
                 aria-current={active ? "true" : undefined}
                 className="relative flex min-w-[68px] flex-col items-center justify-center rounded-control px-2 py-2"
               >
@@ -147,7 +158,7 @@ export function Navbar({ sections = [], activeId = "home" }) {
                   <NavIcon id={s.id} />
                 </span>
                 <span className={`mt-0.5 text-[0.625rem] font-medium ${active ? "text-accent" : "text-fg-subtle"}`}>{s.label}</span>
-              </a>
+              </SectionLink>
             );
           })}
         </div>

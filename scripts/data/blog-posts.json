@@ -10,7 +10,7 @@
     "publishedAt": "2026-12-07T09:00:00.000Z",
     "coverImage": "",
     "externalUrl": "",
-    "featured": true
+    "featured": false
   },
   {
     "id": "blog-laravel-rust-beta-reading-the-benchmark",
@@ -23,7 +23,7 @@
     "publishedAt": "2026-12-07T09:00:00.000Z",
     "coverImage": "",
     "externalUrl": "",
-    "featured": true
+    "featured": false
   },
   {
     "id": "blog-laravel-go-beta",
@@ -62,7 +62,7 @@
     "publishedAt": "2026-12-07T09:00:00.000Z",
     "coverImage": "",
     "externalUrl": "",
-    "featured": false
+    "featured": true
   },
   {
     "id": "blog-building-software-for-ethiopian-schools-and-campuses",
@@ -75,7 +75,7 @@
     "publishedAt": "2026-12-07T09:00:00.000Z",
     "coverImage": "",
     "externalUrl": "",
-    "featured": false
+    "featured": true
   },
   {
     "id": "blog-developer-and-project-manager",
@@ -88,6 +88,6 @@
     "publishedAt": "2026-12-07T09:00:00.000Z",
     "coverImage": "",
     "externalUrl": "",
-    "featured": false
+    "featured": true
   }
 ]
