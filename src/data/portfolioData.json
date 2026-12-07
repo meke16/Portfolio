@@ -217,6 +217,21 @@
         "/projects/fala-pharmacy-1.jpg"
       ],
       "description": "Fala is a pharmacy management system for a government hospital in Ethiopia, built around the APTS (Auditable Pharmaceutical Transactions and Services) workflow: every dose evaluated, paid for or covered, and traced to its batch. I designed and built it on my own.\n\n## Prescription workflow\n- Dispensers register the paper prescription, and a pharmacist evaluates each line against a checklist: approve, modify, reject or mark unavailable.\n- The system prices it, with program drugs and free-service patients at no cost. Cash patients pay at the cashier, while community health insurance (CBHI), credit and free patients skip payment.\n- Dispensing picks batches first-expiry-first-out (FEFO), records patient counseling, and prints the slip and labels. Partial dispensing and returns are supported.\n\n## Stock you can trust\n- Store-to-unit requisitions: the store approves quantities, a runner picks and delivers, and the receiving unit confirms.\n- Goods receiving with batch, expiry and cost.\n- Damage, loss, expiry write-offs and physical counts only apply after a different user approves them.\n- A single service owns every stock change, with row locks, FEFO, expired stock never picked, and a ledger entry (the bin card) for every movement. A database check stops stock from ever going negative.\n- Role-based access and a full audit log."
+    },
+    {
+      "id": "project-orthonet-hu-gibi-gubae",
+      "title": "Orthonet: Member Platform for HU Gibi Gubae",
+      "year": "2026",
+      "order": 13,
+      "featured": true,
+      "url": "https://orthonet.mekashatechnologies.com",
+      "github_url": "",
+      "technologies": "Laravel, Filament, React, TypeScript, Zustand, Firebase Cloud Messaging, i18next, PWA",
+      "image": [
+        "/projects/orthonet-1.jpg",
+        "/projects/orthonet-2.jpg"
+      ],
+      "description": "Orthonet is the member platform for HU Gibi Gubae, the Orthodox Tewahedo student fellowship at Haramaya University: a bilingual Amharic and English website, an installable member app, and an admin panel for the fellowship's leaders.\n\n## For members\n- Sign up, or sign in with Google, and manage your profile and photo.\n- News with images and sharing, and an events calendar that switches between the Ethiopian and Gregorian calendars.\n- Your family and section within the fellowship.\n- A support desk: open a ticket and chat with the support team, with attachments.\n- Push notifications, and an app you can install on your phone (PWA).\n\n## For leaders\n- A Filament admin for members, families and sections, news, events and support tickets.\n- Ethiopian calendar conversion throughout the admin, with image uploads and previews for news."
     }
   ],
   "skills": [
@@ -688,25 +703,59 @@
     ]
   },
   "workExperience": {
+    "headline": "Work & Experience",
+    "intro": "A quick look at where I have worked, what I built, and how I contributed.",
     "experiences": [
       {
-        "role": "Full Stack Devloper & Project Manager",
-        "period": "2026 - Present",
-        "company": "Tanef Tech",
-        "highlights": [
-          "Shipped multiple client projects,",
-          "CMS backends,",
-          "Handled deployment and maintenance,",
-          "Project Management"
-        ],
-        "location": "Addis Ababa",
-        "type": "Full Time",
         "id": "exp-1775483149322-lv8rv",
-        "summary": ""
+        "role": "Full Stack Developer & Project Manager",
+        "company": "Tanef Tech",
+        "type": "Full Time",
+        "period": "2025 - Present",
+        "location": "Addis Ababa",
+        "summary": "I build and deliver web and mobile products for Tanef Tech's clients and manage the projects end to end. The School Management System I built on my own before joining is what led to this role, and it now continues at the company as School Management V2.",
+        "highlights": [
+          "School Management V2: grew my school system into a multi-branch platform with a Laravel and Filament admin, a React internal-operations app, a student and parent portal on a Go API, and a React Native mobile app",
+          "It covers the whole school: online exams, attendance and marks, fees with Chapa payments, payroll and HR, transport, library and assets, all on the Ethiopian calendar",
+          "Bilih Stock: architected a multi-tenant inventory and business platform on Laravel with a PostgreSQL schema per tenant, an inventory ERP, a central admin for plans and subscriptions, and a customer storefront",
+          "Build REST APIs, cross-platform mobile apps and offline-capable PWAs for multiple client products",
+          "Adapt and deploy core systems for individual clients, from requirements and design through testing and release",
+          "As project manager, run planning, task coordination, client communication and on-time delivery across parallel projects"
+        ]
+      },
+      {
+        "id": "exp-independent-projects",
+        "role": "Full-Stack Developer",
+        "company": "Independent projects",
+        "type": "",
+        "period": "2024 - Present",
+        "location": "Ethiopia",
+        "summary": "Products I design and build myself, from the data model to deployment.",
+        "highlights": [
+          "Fala Pharmacy Management: a pharmacy system for a government hospital, built around the APTS workflow, with pharmacist evaluation, cash, CBHI and credit payment paths, FEFO dispensing and an auditable stock ledger",
+          "Orthonet: the member platform for Haramaya University's Gibi Gubae fellowship, with a bilingual Amharic and English site, Google sign-in, news, Ethiopian-calendar events, a support desk and push notifications",
+          "A national transport platform, unreleased but well advanced, in active development since March 2026: passenger booking app, operator ERP and regulator portal with live maps, on a multi-tenant Laravel backend",
+          "On that platform: seat booking with online payment, ticket resale and refunds with automatic payouts, signed QR tickets, national ID (Fayda) verification and an AI assistant",
+          "School Management System for Ethiopian schools: portals for admins, teachers and students, custom mark types and term results; the project that led to my role at Tanef Tech"
+        ]
+      },
+      {
+        "id": "exp-haramaya-university",
+        "role": "Software Developer",
+        "company": "Haramaya University",
+        "type": "Campus & client projects",
+        "period": "2024 - Present",
+        "location": "Haramaya",
+        "summary": "At Haramaya University I've built software for the campus: for security staff at the gates, for hackathon organisers, and for the businesses that run the Sport Village gym and DSTV match screenings.",
+        "highlights": [
+          "PC Management System: replaced paper laptop logs at the campus gates with digital verification across every branch, with multi-student search for busy hours",
+          "Eastern Ethiopia Cursor Hackathon: event platform for the biggest inter-university hackathon in Eastern Ethiopia, with registration, schedules and a real-time admin dashboard",
+          "Hackathon 2026 Team Directory: a searchable directory of teams and participants, with filters by university and live participation stats",
+          "Sports Village Gym: member portal and gym management with Chapa payments, QR check-in, attendance, finances and reports, built in a team of three",
+          "SV DSTV: ticketing for live match screenings, with a fixture marketplace, payment approval and one-time QR passes scanned at the gate, built with a teammate"
+        ]
       }
-    ],
-    "intro": "A quick look at where I have worked, what I built, and how I contributed.",
-    "headline": "Work & Experience"
+    ]
   },
   "testimonials": [],
   "blogs": [

@@ -13,6 +13,7 @@
     "sync:data": "node scripts/sync-data.js",
     "seed:blogs": "node scripts/seed-content.mjs blogs",
     "seed:projects": "node scripts/seed-content.mjs projects",
+    "seed:experience": "node scripts/seed-content.mjs experience",
     "migrate:neon-firestore": "node scripts/migrate-neon-to-firestore.mjs"
   },
   "dependencies": {

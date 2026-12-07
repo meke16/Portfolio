@@ -1,0 +1,55 @@
+{
+  "headline": "Work & Experience",
+  "intro": "A quick look at where I have worked, what I built, and how I contributed.",
+  "experiences": [
+    {
+      "id": "exp-1775483149322-lv8rv",
+      "role": "Full Stack Developer & Project Manager",
+      "company": "Tanef Tech",
+      "type": "Full Time",
+      "period": "2025 - Present",
+      "location": "Addis Ababa",
+      "summary": "I build and deliver web and mobile products for Tanef Tech's clients and manage the projects end to end. The School Management System I built on my own before joining is what led to this role, and it now continues at the company as School Management V2.",
+      "highlights": [
+        "School Management V2: grew my school system into a multi-branch platform with a Laravel and Filament admin, a React internal-operations app, a student and parent portal on a Go API, and a React Native mobile app",
+        "It covers the whole school: online exams, attendance and marks, fees with Chapa payments, payroll and HR, transport, library and assets, all on the Ethiopian calendar",
+        "Bilih Stock: architected a multi-tenant inventory and business platform on Laravel with a PostgreSQL schema per tenant, an inventory ERP, a central admin for plans and subscriptions, and a customer storefront",
+        "Build REST APIs, cross-platform mobile apps and offline-capable PWAs for multiple client products",
+        "Adapt and deploy core systems for individual clients, from requirements and design through testing and release",
+        "As project manager, run planning, task coordination, client communication and on-time delivery across parallel projects"
+      ]
+    },
+    {
+      "id": "exp-independent-projects",
+      "role": "Full-Stack Developer",
+      "company": "Independent projects",
+      "type": "",
+      "period": "2024 - Present",
+      "location": "Ethiopia",
+      "summary": "Products I design and build myself, from the data model to deployment.",
+      "highlights": [
+        "Fala Pharmacy Management: a pharmacy system for a government hospital, built around the APTS workflow, with pharmacist evaluation, cash, CBHI and credit payment paths, FEFO dispensing and an auditable stock ledger",
+        "Orthonet: the member platform for Haramaya University's Gibi Gubae fellowship, with a bilingual Amharic and English site, Google sign-in, news, Ethiopian-calendar events, a support desk and push notifications",
+        "A national transport platform, unreleased but well advanced, in active development since March 2026: passenger booking app, operator ERP and regulator portal with live maps, on a multi-tenant Laravel backend",
+        "On that platform: seat booking with online payment, ticket resale and refunds with automatic payouts, signed QR tickets, national ID (Fayda) verification and an AI assistant",
+        "School Management System for Ethiopian schools: portals for admins, teachers and students, custom mark types and term results; the project that led to my role at Tanef Tech"
+      ]
+    },
+    {
+      "id": "exp-haramaya-university",
+      "role": "Software Developer",
+      "company": "Haramaya University",
+      "type": "Campus & client projects",
+      "period": "2024 - Present",
+      "location": "Haramaya",
+      "summary": "At Haramaya University I've built software for the campus: for security staff at the gates, for hackathon organisers, and for the businesses that run the Sport Village gym and DSTV match screenings.",
+      "highlights": [
+        "PC Management System: replaced paper laptop logs at the campus gates with digital verification across every branch, with multi-student search for busy hours",
+        "Eastern Ethiopia Cursor Hackathon: event platform for the biggest inter-university hackathon in Eastern Ethiopia, with registration, schedules and a real-time admin dashboard",
+        "Hackathon 2026 Team Directory: a searchable directory of teams and participants, with filters by university and live participation stats",
+        "Sports Village Gym: member portal and gym management with Chapa payments, QR check-in, attendance, finances and reports, built in a team of three",
+        "SV DSTV: ticketing for live match screenings, with a fixture marketplace, payment approval and one-time QR passes scanned at the gate, built with a teammate"
+      ]
+    }
+  ]
+}

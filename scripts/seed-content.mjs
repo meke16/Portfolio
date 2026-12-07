@@ -4,8 +4,10 @@
  *   node scripts/seed-content.mjs blogs                     # dry run: shows what would happen
  *   node scripts/seed-content.mjs projects --write          # adds entries that don't exist yet
  *   node scripts/seed-content.mjs blogs --write --overwrite # also replaces existing ones
+ *   node scripts/seed-content.mjs experience --write --overwrite  # replaces content/workExperience
  *
- * npm shortcuts: `npm run seed:blogs`, `npm run seed:projects` (append `-- --write`).
+ * npm shortcuts: `npm run seed:blogs`, `npm run seed:projects`, `npm run seed:experience`
+ * (append `-- --write`).
  *
  * Uses the service account in .env: FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL,
  * FIREBASE_PRIVATE_KEY. Each entry is stored under its "id", so running it twice
@@ -18,9 +20,12 @@ import { fileURLToPath } from "url";
 import { initializeApp, cert } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 
+// Collections: the file holds an array of entries, one document per "id".
+// Single documents ("doc"): the file holds the whole document.
 const SOURCES = {
-  blogs: "scripts/data/blog-posts.json",
-  projects: "scripts/data/projects.json",
+  blogs: { file: "scripts/data/blog-posts.json", collection: "blogs" },
+  projects: { file: "scripts/data/projects.json", collection: "projects" },
+  experience: { file: "scripts/data/experience.json", doc: "content/workExperience" },
 };
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,8 +62,9 @@ const clientEmail = env.FIREBASE_CLIENT_EMAIL;
 const privateKey = env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
 
 const source = SOURCES[collectionName];
-const entries = JSON.parse(readFileSync(join(root, source), "utf-8"));
-console.log(`${entries.length} ${collectionName} in ${source}${write ? "" : " (dry run — add --write to save)"}`);
+const data = JSON.parse(readFileSync(join(root, source.file), "utf-8"));
+const dryNote = write ? "" : " (dry run — add --write to save)";
+console.log(source.doc ? `${source.doc} from ${source.file}${dryNote}` : `${data.length} ${collectionName} in ${source.file}${dryNote}`);
 
 if (!projectId || !clientEmail || !privateKey) {
   console.error("Missing FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL or FIREBASE_PRIVATE_KEY in .env");
@@ -67,11 +73,24 @@ if (!projectId || !clientEmail || !privateKey) {
 
 const db = getFirestore(initializeApp({ credential: cert({ projectId, clientEmail, privateKey }) }));
 
+if (source.doc) {
+  const ref = db.doc(source.doc);
+  const exists = (await ref.get()).exists;
+  if (exists && !overwrite) {
+    console.log(`  skip     ${source.doc} (already in Firestore — pass --overwrite to replace it)`);
+  } else {
+    console.log(`  ${exists ? "replace" : "add    "}  ${source.doc}`);
+    if (write) await ref.set(data);
+  }
+  console.log(write ? "Done." : "Dry run. Nothing was written.");
+  process.exit(0);
+}
+
 let added = 0;
 let replaced = 0;
 let skipped = 0;
-for (const { id, ...entry } of entries) {
-  const ref = db.collection(collectionName).doc(id);
+for (const { id, ...entry } of data) {
+  const ref = db.collection(source.collection).doc(id);
   const exists = (await ref.get()).exists;
   if (exists && !overwrite) {
     console.log(`  skip     ${id} (already in Firestore)`);
