@@ -13,7 +13,17 @@ function formatDate(value, long = false) {
   return d.toLocaleDateString("en", long ? { day: "numeric", month: "long", year: "numeric" } : { month: "short", year: "numeric" });
 }
 
-/** Full-screen reader for posts written on the site (no external link). */
+/** An http(s) link's host for the button label ("laravel.com"), or null for anything else. */
+function linkHost(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.hostname.replace(/^www\./, "") : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Full-screen reader for every post. A post's external link is a button at the bottom. */
 function PostReader({ post, author, onClose }) {
   const closeRef = useRef(null);
 
@@ -36,6 +46,7 @@ function PostReader({ post, author, onClose }) {
   }, [onClose]);
 
   const meta = [post.category, formatDate(post.publishedAt, true), post.readTime].filter(Boolean);
+  const host = post.externalUrl ? linkHost(post.externalUrl) : null;
 
   return createPortal(
     <motion.div
@@ -79,12 +90,25 @@ function PostReader({ post, author, onClose }) {
           {post.coverImage && (
             <img src={post.coverImage} alt="" className="mt-8 w-full border border-line object-cover" />
           )}
-          <div className="mt-10 border-t border-line pt-10">
-            <RichText text={post.content} className="text-base [&_p]:leading-[1.8]" />
+          {post.content && (
+            <div className="mt-10 border-t border-line pt-10">
+              <RichText text={post.content} className="text-base [&_p]:leading-[1.8]" />
+            </div>
+          )}
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-subtle">Written by {author}</p>
+            {host && (
+              <a
+                href={post.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs"
+              >
+                Visit {host}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
           </div>
-          <p className="mt-12 border-t border-line pt-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-subtle">
-            Written by {author}
-          </p>
         </article>
       </div>
     </motion.div>,
@@ -125,18 +149,12 @@ function BlogSection({ blogs, id = "blog", index, label = "Blog" }) {
         <ul className="border-t-2 border-line">
           {posts.map((blog, i) => {
             const meta = [formatDate(blog.publishedAt), blog.readTime].filter(Boolean);
-            const external = Boolean(blog.externalUrl);
-            const readable = !external && Boolean(blog.content);
-            const Wrapper = external ? "a" : readable ? "button" : "div";
-            const props = external
-              ? { href: blog.externalUrl, target: "_blank", rel: "noopener noreferrer" }
-              : readable
-                ? { type: "button", onClick: () => setOpenId(blog.id) }
-                : {};
+            // Every post opens in the on-site reader; external links live at the bottom of the post.
             return (
               <li key={blog.id || i} className="border-b-2 border-line">
-                <Wrapper
-                  {...props}
+                <button
+                  type="button"
+                  onClick={() => setOpenId(blog.id)}
                   className="group grid w-full grid-cols-1 gap-4 py-8 text-left sm:grid-cols-12 sm:items-center sm:gap-8"
                 >
                   <div className="space-y-1 font-mono text-[0.6875rem] uppercase tracking-[0.18em] sm:col-span-3">
@@ -161,17 +179,12 @@ function BlogSection({ blogs, id = "blog", index, label = "Blog" }) {
                         onError={(e) => { e.currentTarget.style.display = "none"; }}
                       />
                     )}
-                    {external && (
-                      <ArrowUpRight className="h-6 w-6 shrink-0 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    )}
-                    {readable && (
-                      <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
-                        Read
-                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                      </span>
-                    )}
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
+                      Read
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
                   </div>
-                </Wrapper>
+                </button>
               </li>
             );
           })}
