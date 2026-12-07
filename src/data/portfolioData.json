@@ -269,6 +269,25 @@
       "title": "Educational Content Admin (Laravel + Filament)",
       "featured": true,
       "description": "## Features\n\n- Admin panel at `/admin` (Filament v4) with custom login/registration and a progress bar.\n- Content management:\n\t- Grades, Subjects (enum-based), Chapters, Subchapters.\n\t- Questions with rich-text, attachments, options, and correct answer selection.\n\t- Study Materials upload (public disk) with auto type/size detection.\n\t- YouTube Videos: paste a URL to auto-fetch title/author/duration and embed.\n- Dashboard widgets: stats overview, subjects per grade, content distribution, monthly growth, recent activity.\n- Cloudinary integration for rich editor attachments (images/files inside questions/explanations/options).\n- API-ready via Laravel Sanctum.\n- Dockerized: Nginx + PHP-FPM with optimized caches and Filament assets publishing on start.\n\n## Tech Stack\n\n- Laravel 12, PHP 8.2/8.3, Eloquent ORM\n- Filament v4 (admin, widgets, pages, resources)\n- Sanctum (API auth), Pest (testing)\n- Vite 7 + Tailwind CSS 4\n- Cloudinary (uploads in rich editors)\n- Google API Client (YouTube)\n\n## Data Model Overview\n\n- Grade → has many Subjects, Videos, Materials.\n- Subject → belongs to Grade; has many Chapters, Materials.\n- Chapter → belongs to Subject; has many Subchapters, Materials.\n- Subchapter → belongs to Chapter; has many Questions.\n- Question → belongs to Subchapter; has many Options.\n- Option → belongs to Question.\n- Video → belongs to Grade, Subject, Chapter.\n- Material → belongs to Grade, Subject, Chapter."
+    },
+    {
+      "id": "project-tanef-school-management",
+      "title": "Tanef School: School Management System for Ethiopian Schools",
+      "year": "2026",
+      "order": 14,
+      "featured": true,
+      "url": "https://tanefschool.com",
+      "github_url": "",
+      "technologies": "Laravel, Filament, React, Go, React Native, Chapa, PWA",
+      "image": [
+        "/projects/tanef-school-1.jpg",
+        "/projects/tanef-school-2.jpg",
+        "/projects/tanef-school-3.jpg",
+        "/projects/tanef-school-4.jpg",
+        "/projects/tanef-school-5.jpg",
+        "/projects/tanef-school-6.jpg"
+      ],
+      "description": "Tanef School is a school management platform for Ethiopian schools, built at Tanef Tech. One system runs a school across all of its branches: admissions, academics, attendance, exams, fees, HR and payroll, with mobile apps for students and parents and an installable web app for staff.\n\nIt grew out of the school management system I built on my own before joining Tanef Tech, and I continue to develop it there with the team.\n\n## For school staff\n- A Laravel and Filament admin for multi-branch schools, with a dashboard of students, teachers, staff, enrollment and finances by branch.\n- Student records with barcode IDs, admissions and enrollment, classes, subjects, timetables and the academic calendar, all on the Ethiopian calendar.\n- Attendance, online exams, marks, report cards and transcripts.\n- Fee billing with Chapa payments, expenses, payroll and HR.\n- Transport, library, inventory and assets, plus reports and data export.\n- An assistant in the admin that answers questions about the school's data.\n- A React app for internal operations, role-based access and audit logs.\n\n## For students and parents\n- Student and parent apps in Amharic and English: a React Native mobile app and a web portal on a Go API.\n- Parents follow each child's attendance, grades, fees due and school announcements.\n- Students see their timetable, assignments, learning materials, exams and grades.\n- SMS, email and push notifications.\n\nThe public website is in English, Amharic and Afaan Oromoo."
     }
   ],
   "skills": [

@@ -57,5 +57,24 @@
       "/projects/orthonet-2.jpg"
     ],
     "description": "Orthonet is the member platform for HU Gibi Gubae, the Orthodox Tewahedo student fellowship at Haramaya University: a bilingual Amharic and English website, an installable member app, and an admin panel for the fellowship's leaders.\n\n## For members\n- Sign up, or sign in with Google, and manage your profile and photo.\n- News with images and sharing, and an events calendar that switches between the Ethiopian and Gregorian calendars.\n- Your family and section within the fellowship.\n- A support desk: open a ticket and chat with the support team, with attachments.\n- Push notifications, and an app you can install on your phone (PWA).\n\n## For leaders\n- A Filament admin for members, families and sections, news, events and support tickets.\n- Ethiopian calendar conversion throughout the admin, with image uploads and previews for news."
+  },
+  {
+    "id": "project-tanef-school-management",
+    "title": "Tanef School: School Management System for Ethiopian Schools",
+    "year": "2026",
+    "order": 14,
+    "featured": true,
+    "url": "https://tanefschool.com",
+    "github_url": "",
+    "technologies": "Laravel, Filament, React, Go, React Native, Chapa, PWA",
+    "image": [
+      "/projects/tanef-school-1.jpg",
+      "/projects/tanef-school-2.jpg",
+      "/projects/tanef-school-3.jpg",
+      "/projects/tanef-school-4.jpg",
+      "/projects/tanef-school-5.jpg",
+      "/projects/tanef-school-6.jpg"
+    ],
+    "description": "Tanef School is a school management platform for Ethiopian schools, built at Tanef Tech. One system runs a school across all of its branches: admissions, academics, attendance, exams, fees, HR and payroll, with mobile apps for students and parents and an installable web app for staff.\n\nIt grew out of the school management system I built on my own before joining Tanef Tech, and I continue to develop it there with the team.\n\n## For school staff\n- A Laravel and Filament admin for multi-branch schools, with a dashboard of students, teachers, staff, enrollment and finances by branch.\n- Student records with barcode IDs, admissions and enrollment, classes, subjects, timetables and the academic calendar, all on the Ethiopian calendar.\n- Attendance, online exams, marks, report cards and transcripts.\n- Fee billing with Chapa payments, expenses, payroll and HR.\n- Transport, library, inventory and assets, plus reports and data export.\n- An assistant in the admin that answers questions about the school's data.\n- A React app for internal operations, role-based access and audit logs.\n\n## For students and parents\n- Student and parent apps in Amharic and English: a React Native mobile app and a web portal on a Go API.\n- Parents follow each child's attendance, grades, fees due and school announcements.\n- Students see their timetable, assignments, learning materials, exams and grades.\n- SMS, email and push notifications.\n\nThe public website is in English, Amharic and Afaan Oromoo."
   }
 ]
