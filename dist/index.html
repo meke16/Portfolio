@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Cherinet Habtamu - Full Stack Developer building fast, accessible, and beautiful digital products." />
     <meta name="keywords" content="cherinet, cherinet habtamu, full stack developer, web developer, react, portfolio, addis ababa" />
     <meta name="author" content="Cherinet Habtamu" />
@@ -11,6 +11,7 @@
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -34,18 +35,13 @@
 
     <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='13' fill='%23ff4500'%3E%26lt%3B%2F%26gt%3B%3C/text%3E%3C/svg%3E" type="image/svg+xml">
 
-    <!-- Compensate for OS display scaling (125%, 150%, etc.) on desktop only -->
+    <!-- Apply the saved theme before first paint (see src/components/ThemeToggle.jsx) -->
     <script>
-      (function() {
-        const isMobile = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-        if (isMobile) return;
-        const dpr = window.devicePixelRatio || 1;
-        if (Math.abs(dpr - 1) > 0.05) {
-          const baseFontSize = 16;
-          const adjustedFontSize = baseFontSize / dpr;
-          document.documentElement.style.fontSize = adjustedFontSize + 'px';
-        }
-      })();
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
     </script>
 
     <title>Cherinet Habtamu - Full Stack Developer</title>
@@ -64,8 +60,8 @@
       "knowsAbout": ["Web Development", "React", "Node.js", "Full Stack Development"]
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-CE2joHs_.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BaHw4HAG.css">
+    <script type="module" crossorigin src="/assets/index-C96-iKiZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DWkQhbl6.css">
   </head>
   <body>
     <div id="root"></div>
