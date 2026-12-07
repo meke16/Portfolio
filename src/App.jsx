@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { FirestorePortfolioProvider } from "./context/FirestorePortfolioContext";
 import { PublicLayout } from "./pages/PublicLayout";
 import Admin from "./pages/Admin";
+import TestimonialFormPage from "./pages/TestimonialFormPage";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <FirestorePortfolioProvider>
         <Routes>
           <Route path="/admin/*" element={<Admin />} />
+          <Route path="/testimonials/write" element={<TestimonialFormPage />} />
           <Route path="/*" element={<PublicLayout />} />
         </Routes>
       </FirestorePortfolioProvider>

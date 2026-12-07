@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { collection, getDocs, query, orderBy, where, writeBatch, deleteDoc, doc } from "firebase/firestore";
 import { useFirestorePortfolio } from "../../context/FirestorePortfolioContext";
-import { BarChart3, Users, Clock, Monitor, Trash2, X, CheckSquare, Square } from "lucide-react";
+import { BarChart3, Users, Clock, Monitor, Trash2, X, CheckSquare, Square, ShieldAlert } from "lucide-react";
 
 function formatDuration(seconds) {
   if (!seconds || seconds < 60) return `${Math.round(seconds || 0)}s`;
@@ -47,6 +47,7 @@ export default function AdminAnalytics() {
   const [selectedVisitors, setSelectedVisitors] = useState(new Set());
   const [selectedVisitor, setSelectedVisitor] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [networkFilter, setNetworkFilter] = useState("all");
 
   useEffect(() => {
     if (!db) {
@@ -183,6 +184,12 @@ export default function AdminAnalytics() {
     setSelectedVisitors(newSelected);
   };
 
+  const filteredVisitors = visitors.filter((visitor) => {
+    if (networkFilter === "vpn") return visitor.location?.isVpnLike;
+    if (networkFilter === "direct") return !visitor.location?.isVpnLike;
+    return true;
+  });
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -194,26 +201,26 @@ export default function AdminAnalytics() {
   if (!db) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500">Firebase not configured</p>
+        <p className="text-fg-subtle">Firebase not configured</p>
       </div>
     );
   }
 
   return (
     <div className="max-w-6xl mx-auto space-y-10 pb-10">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-fg/10 pb-6">
         <div>
-          <h1 className="text-3xl font-bold text-white">Visitor Log Intel</h1>
-          <p className="text-gray-500 text-sm mt-1">Metrics and surveillance data</p>
+          <h1 className="text-3xl font-bold text-fg">Visitor Log Intel</h1>
+          <p className="text-fg-subtle text-sm mt-1">Metrics and surveillance data</p>
         </div>
-        <div className="flex items-center gap-1 rounded-lg bg-white/5 border border-white/10 p-1">
+        <div className="flex items-center gap-1 rounded-lg bg-fg/5 border border-fg/10 p-1">
           {["24h", "7d", "30d"].map((range) => (
             <button
               key={range}
               onClick={() => setTimeRange(range)}
               className={`px-4 py-2 text-xs font-medium rounded-md transition-all ${timeRange === range
-                ? "bg-accent text-white"
-                : "text-gray-400 hover:text-white"
+                ? "bg-accent text-on-accent"
+                : "text-fg-muted hover:text-fg"
                 }`}
             >
               {range}
@@ -224,7 +231,7 @@ export default function AdminAnalytics() {
 
       {selectedVisitors.size > 0 && (
         <div className="flex items-center gap-4 px-6 py-4 rounded-lg bg-accent/5 border border-accent/10">
-          <span className="text-sm font-medium text-white">
+          <span className="text-sm font-medium text-fg">
             {selectedVisitors.size} Targets Selected
           </span>
           <button
@@ -237,7 +244,7 @@ export default function AdminAnalytics() {
           </button>
           <button
             onClick={() => setSelectedVisitors(new Set())}
-            className="text-sm text-gray-400 hover:text-white underline"
+            className="text-sm text-fg-muted hover:text-fg underline"
           >
             Abort selection
           </button>
@@ -245,52 +252,70 @@ export default function AdminAnalytics() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 shadow-premium-sm">
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 shadow-premium-sm">
           <div className="flex items-center gap-5">
             <div className="p-3 rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-400">
               <Users className="w-6 h-6" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-xs font-medium text-gray-400">Unique Assets</p>
-              <p className="text-3xl font-bold text-white">{visitors.length}</p>
+              <p className="text-xs font-medium text-fg-muted">Unique Assets</p>
+              <p className="text-3xl font-bold text-fg">{visitors.length}</p>
             </div>
           </div>
         </div>
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 shadow-premium-sm">
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 shadow-premium-sm">
           <div className="flex items-center gap-5">
             <div className="p-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
               <BarChart3 className="w-6 h-6" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-xs font-medium text-gray-400">Aggregate Hits</p>
-              <p className="text-3xl font-bold text-white">{totalViews}</p>
+              <p className="text-xs font-medium text-fg-muted">Aggregate Hits</p>
+              <p className="text-3xl font-bold text-fg">{totalViews}</p>
             </div>
           </div>
         </div>
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 shadow-premium-sm">
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 shadow-premium-sm">
           <div className="flex items-center gap-5">
             <div className="p-3 rounded-lg border border-violet-500/20 bg-violet-500/10 text-violet-400">
               <Clock className="w-6 h-6" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-xs font-medium text-gray-400">Mean Exposure</p>
-              <p className="text-3xl font-bold text-white">{formatDuration(avgDuration)}</p>
+              <p className="text-xs font-medium text-fg-muted">Mean Exposure</p>
+              <p className="text-3xl font-bold text-fg">{formatDuration(avgDuration)}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 shadow-premium-sm overflow-hidden">
-        <div className="px-8 py-6 border-b border-white/10 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-white">Active surveillance log</h2>
-          <span className="text-xs text-gray-500">Showing {Math.min(visitors.length, 50)} of {visitors.length} indexed records</span>
+      <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 shadow-premium-sm overflow-hidden">
+        <div className="px-8 py-6 border-b border-fg/10 flex items-center justify-between">
+          <h2 className="text-sm font-bold text-fg">Active surveillance log</h2>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 rounded-lg border border-fg/10 bg-fg/5 p-1">
+              {[
+                ["all", "All"],
+                ["vpn", "VPN-like"],
+                ["direct", "Direct"],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setNetworkFilter(value)}
+                  className={`rounded-md px-2.5 py-1.5 text-[11px] font-medium transition ${networkFilter === value ? "bg-accent text-on-accent" : "text-fg-muted hover:text-fg"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <span className="hidden text-xs text-fg-subtle sm:inline">Showing {Math.min(filteredVisitors.length, 50)} of {filteredVisitors.length}</span>
+          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-white/[0.02] border-b border-white/5">
+              <tr className="bg-fg/[0.02] border-b border-fg/5">
                 <th className="py-5 px-8 w-10">
-                  <button onClick={toggleSelectAll} className="p-1 rounded border border-white/10 text-white hover:bg-white/5 transition-all">
+                  <button onClick={toggleSelectAll} className="p-1 rounded border border-fg/10 text-fg hover:bg-fg/5 transition-all">
                     {selectedVisitors.size === visitors.length && visitors.length > 0 ? (
                       <CheckSquare className="w-4 h-4" strokeWidth={1.5} />
                     ) : (
@@ -298,41 +323,41 @@ export default function AdminAnalytics() {
                     )}
                   </button>
                 </th>
-                <th className="py-5 px-4 text-xs font-medium text-gray-500">Timestamp</th>
-                <th className="py-5 px-4 text-xs font-medium text-gray-500">Hardware Class</th>
-                <th className="py-5 px-4 text-xs font-medium text-gray-500">Coordinates</th>
-                <th className="py-5 px-4 text-xs font-medium text-gray-500">Page Depth</th>
-                <th className="py-5 px-4 text-xs font-medium text-gray-500">Duration</th>
+                <th className="py-5 px-4 text-xs font-medium text-fg-subtle">Timestamp</th>
+                <th className="py-5 px-4 text-xs font-medium text-fg-subtle">Hardware Class</th>
+                <th className="py-5 px-4 text-xs font-medium text-fg-subtle">Coordinates</th>
+                <th className="py-5 px-4 text-xs font-medium text-fg-subtle">Page Depth</th>
+                <th className="py-5 px-4 text-xs font-medium text-fg-subtle">Duration</th>
                 <th className="py-5 px-8 w-10"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-fg/5">
               {visitors.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-24 text-center">
-                    <p className="text-gray-500 text-sm">Zero activity signatures detected in current timeframe.</p>
+                    <p className="text-fg-subtle text-sm">Zero activity signatures detected in current timeframe.</p>
                   </td>
                 </tr>
               ) : (
-                visitors.slice(0, 50).map((visitor) => (
+                filteredVisitors.slice(0, 50).map((visitor) => (
                   <tr
                     key={visitor.sessionId}
-                    className="group hover:bg-white/[0.02] transition-colors"
+                    className="group hover:bg-fg/[0.02] transition-colors"
                   >
                     <td className="py-4 px-8">
                       <button
                         onClick={() => toggleSelect(visitor.sessionId)}
-                        className="p-1 rounded border border-white/10 text-white hover:bg-white/5 transition-all"
+                        className="p-1 rounded border border-fg/10 text-fg hover:bg-fg/5 transition-all"
                       >
                         {selectedVisitors.has(visitor.sessionId) ? (
-                          <div className="bg-white rounded p-0.5"><CheckSquare className="w-3.5 h-3.5 text-black" strokeWidth={1.5} /></div>
+                          <div className="bg-fg rounded p-0.5"><CheckSquare className="w-3.5 h-3.5 text-canvas" strokeWidth={1.5} /></div>
                         ) : (
                           <Square className="w-4 h-4" strokeWidth={1.5} />
                         )}
                       </button>
                     </td>
                     <td
-                      className="py-4 px-4 whitespace-nowrap text-sm font-medium text-gray-300 group-hover:text-white cursor-pointer"
+                      className="py-4 px-4 whitespace-nowrap text-sm font-medium text-fg-soft group-hover:text-fg cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
                       {formatTimeAgo(visitor.lastSeen)}
@@ -342,27 +367,28 @@ export default function AdminAnalytics() {
                       onClick={() => setSelectedVisitor(visitor)}
                     >
                       <div className="flex items-center gap-4">
-                        <Monitor className="w-4 h-4 text-white/10 group-hover:text-white/30 transition-colors" strokeWidth={1.5} />
-                        <span className="text-xs text-gray-400 group-hover:text-gray-300">
+                        <Monitor className="w-4 h-4 text-fg/10 group-hover:text-fg/30 transition-colors" strokeWidth={1.5} />
+                        <span className="text-xs text-fg-muted group-hover:text-fg-soft">
                           {visitor.device?.browser} &middot; {visitor.device?.os}
-                          {visitor.device?.isMobile && <span className="bg-white/10 text-gray-300 px-2 py-0.5 text-[10px] ml-3 rounded font-medium">MOBILE</span>}
+                          {visitor.device?.isMobile && <span className="bg-fg/10 text-fg-soft px-2 py-0.5 text-[10px] ml-3 rounded font-medium">MOBILE</span>}
                         </span>
                       </div>
                     </td>
                     <td
-                      className="py-4 px-4 text-xs text-gray-400 group-hover:text-gray-300 cursor-pointer"
+                      className="py-4 px-4 text-xs text-fg-muted group-hover:text-fg-soft cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
-                      {visitor.location?.city ? `${visitor.location.city}, ` : ""}<span className="text-gray-300">{visitor.location?.country || "UNKNOWN"}</span>
+                      {visitor.location?.city ? `${visitor.location.city}, ` : ""}<span className="text-fg-soft">{visitor.location?.country || "UNKNOWN"}</span>
+                      {visitor.location?.isVpnLike && <span className="ml-2 inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300"><ShieldAlert className="h-3 w-3" /> VPN-like</span>}
                     </td>
                     <td
                       className="py-4 px-4 cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
-                      <span className="text-xs font-medium text-white underline decoration-white/10 underline-offset-4 group-hover:decoration-white/30 transition-all">{visitor.pageCount} Targets</span>
+                      <span className="text-xs font-medium text-fg underline decoration-white/10 underline-offset-4 group-hover:decoration-white/30 transition-all">{visitor.pageCount} Targets</span>
                     </td>
                     <td
-                      className="py-4 px-4 text-sm font-medium text-white group-hover:text-accent transition-colors cursor-pointer"
+                      className="py-4 px-4 text-sm font-medium text-fg group-hover:text-accent transition-colors cursor-pointer"
                       onClick={() => setSelectedVisitor(visitor)}
                     >
                       {formatDuration(visitor.totalDuration)}
@@ -386,65 +412,65 @@ export default function AdminAnalytics() {
       </div>
 
       {selectedVisitor && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 backdrop-blur-[3px] p-4">
-          <div className="rounded-xl bg-gray-900 border border-white/10 max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-premium-lg">
-            <div className="flex items-center justify-between p-8 border-b border-white/10 sticky top-0 z-10 bg-gray-900">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-scrim/80 backdrop-blur-[3px] p-4">
+          <div className="rounded-xl bg-surface border border-fg/10 max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-premium-lg">
+            <div className="flex items-center justify-between p-8 border-b border-fg/10 sticky top-0 z-10 bg-surface">
               <div>
-                <h3 className="text-2xl font-bold text-white">Record Inspection</h3>
-                <p className="text-xs text-gray-500 mt-2">
-                  Cluster ID: <span className="text-gray-400">{selectedVisitor.sessionId}</span>
+                <h3 className="text-2xl font-bold text-fg">Record Inspection</h3>
+                <p className="text-xs text-fg-subtle mt-2">
+                  Cluster ID: <span className="text-fg-muted">{selectedVisitor.sessionId}</span>
                 </p>
               </div>
               <button
                 onClick={() => setSelectedVisitor(null)}
-                className="p-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition-all"
+                className="p-3 rounded-lg border border-fg/10 text-fg-soft hover:bg-fg/5 transition-all"
               >
                 <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="p-8 border-b border-white/10 bg-white/[0.01] flex flex-wrap items-center gap-10 overflow-x-auto">
+            <div className="p-8 border-b border-fg/10 bg-fg/[0.01] flex flex-wrap items-center gap-10 overflow-x-auto">
               <div className="shrink-0 space-y-2">
-                <p className="text-xs font-medium text-gray-500">Hardware Architecture</p>
-                <p className="text-sm font-semibold text-white">
+                <p className="text-xs font-medium text-fg-subtle">Hardware Architecture</p>
+                <p className="text-sm font-semibold text-fg">
                   {selectedVisitor.device?.browser} / {selectedVisitor.device?.os}
                   {selectedVisitor.device?.isMobile && <span className="text-accent ml-2">&middot; MOBILE_ACTIVE</span>}
                 </p>
               </div>
-              <div className="shrink-0 space-y-2 border-l border-white/10 pl-10">
-                <p className="text-xs font-medium text-gray-500">Total Exposure</p>
-                <p className="text-sm font-semibold text-white">{formatDuration(selectedVisitor.totalDuration)}</p>
+              <div className="shrink-0 space-y-2 border-l border-fg/10 pl-10">
+                <p className="text-xs font-medium text-fg-subtle">Total Exposure</p>
+                <p className="text-sm font-semibold text-fg">{formatDuration(selectedVisitor.totalDuration)}</p>
               </div>
-              <div className="shrink-0 space-y-2 border-l border-white/10 pl-10">
-                <p className="text-xs font-medium text-gray-500">Physical Coordinates</p>
-                <p className="text-sm font-semibold text-white">
+              <div className="shrink-0 space-y-2 border-l border-fg/10 pl-10">
+                <p className="text-xs font-medium text-fg-subtle">Physical Coordinates</p>
+                <p className="text-sm font-semibold text-fg">
                   {selectedVisitor.location?.city ? `${selectedVisitor.location.city}, ` : ""}
                   {selectedVisitor.location?.country || "UNKNOWN_ORIGIN"}
                 </p>
               </div>
-              <div className="shrink-0 space-y-2 border-l border-white/10 pl-10">
-                <p className="text-xs font-medium text-gray-500">Network ID</p>
-                <p className="text-sm font-semibold text-white">{selectedVisitor.location?.ip || "MASKED"}</p>
+              <div className="shrink-0 space-y-2 border-l border-fg/10 pl-10">
+                <p className="text-xs font-medium text-fg-subtle">Network ID</p>
+                <p className="text-sm font-semibold text-fg">{selectedVisitor.location?.ip || "MASKED"}</p>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-10 space-y-10 scrollbar-custom bg-white/[0.01]">
+            <div className="flex-1 overflow-y-auto p-10 space-y-10 scrollbar-custom bg-fg/[0.01]">
               <div className="border-l-2 border-accent pl-6">
-                <h4 className="text-base font-bold text-white mb-6 underline decoration-white/10 underline-offset-8">Sequence of Operations</h4>
+                <h4 className="text-base font-bold text-fg mb-6 underline decoration-white/10 underline-offset-8">Sequence of Operations</h4>
                 <div className="grid gap-6">
                   {selectedVisitor.pages.filter(p => p.views > 0).map((page, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-6 rounded-lg bg-white/[0.02] border border-white/5 transition-all"
+                      className="flex items-center justify-between p-6 rounded-lg bg-fg/[0.02] border border-fg/5 transition-all"
                     >
                       <div>
-                        <p className="text-white font-semibold text-sm">{page.page}</p>
-                        <p className="text-xs text-gray-500 mt-2">
+                        <p className="text-fg font-semibold text-sm">{page.page}</p>
+                        <p className="text-xs text-fg-subtle mt-2">
                           Hits: {page.views} &middot; Latency: {formatDuration(page.duration)}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-white font-bold text-base">{formatDuration(page.duration)}</p>
+                        <p className="text-fg font-bold text-base">{formatDuration(page.duration)}</p>
                       </div>
                     </div>
                   ))}

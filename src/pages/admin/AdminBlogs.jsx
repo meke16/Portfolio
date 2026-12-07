@@ -125,16 +125,16 @@ export default function AdminBlogs() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-10 pb-10">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-fg/10 pb-6">
         <div>
-          <h1 className="text-3xl font-bold text-white">Dispatch Archive</h1>
-          <p className="text-gray-500 text-sm mt-1">Editorial content distribution index</p>
+          <h1 className="text-3xl font-bold text-fg">Dispatch Archive</h1>
+          <p className="text-fg-subtle text-sm mt-1">Editorial content distribution index</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
           disabled={!db}
-          className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent disabled:opacity-50"
+          className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-accent text-on-accent text-sm font-semibold hover:bg-accent-hover transition-all shadow-premium-accent disabled:opacity-50"
         >
           <Plus className="w-4 h-4" strokeWidth={2} />
           Initialize dispatch
@@ -142,20 +142,20 @@ export default function AdminBlogs() {
       </div>
 
       {sortedBlogs.length === 0 ? (
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 py-20 text-center shadow-premium-sm">
-          <p className="text-gray-500 text-sm">No editorial assets indexed.</p>
-          <p className="text-xs text-gray-600 mt-2">Draft your first professional dispatch.</p>
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 py-20 text-center shadow-premium-sm">
+          <p className="text-fg-subtle text-sm">No editorial assets indexed.</p>
+          <p className="text-xs text-fg-faint mt-2">Draft your first professional dispatch.</p>
         </div>
       ) : (
         <div className="grid gap-6">
           {sortedBlogs.map((post) => (
             <article
               key={post.id}
-              className="group rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 flex flex-col sm:flex-row gap-6 shadow-premium-sm transition-all"
+              className="group rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 flex flex-col sm:flex-row gap-6 shadow-premium-sm transition-all"
             >
               <div className="shrink-0">
                 {post.coverImage ? (
-                  <div className="w-32 h-32 rounded-lg border border-white/10 overflow-hidden bg-black">
+                  <div className="w-32 h-32 rounded-lg border border-fg/10 overflow-hidden bg-canvas">
                     <img
                       src={post.coverImage}
                       alt=""
@@ -163,7 +163,7 @@ export default function AdminBlogs() {
                     />
                   </div>
                 ) : (
-                  <div className="w-32 h-32 rounded-lg border border-white/10 bg-white/[0.02] flex items-center justify-center text-4xl font-bold text-white">
+                  <div className="w-32 h-32 rounded-lg border border-fg/10 bg-fg/[0.02] flex items-center justify-center text-4xl font-bold text-fg">
                     {post.title?.charAt(0)}
                   </div>
                 )}
@@ -172,9 +172,9 @@ export default function AdminBlogs() {
               <div className="flex-1 min-w-0 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="font-bold text-xl text-white">{post.title}</h3>
+                    <h3 className="font-bold text-xl text-fg">{post.title}</h3>
                     {post.featured && (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-accent text-white px-3 py-1 rounded-md">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-accent text-on-accent px-3 py-1 rounded-md">
                         <Star className="w-3 h-3 fill-current" />
                         Featured
                       </span>
@@ -185,7 +185,7 @@ export default function AdminBlogs() {
                     <button
                       type="button"
                       onClick={() => openEdit(post)}
-                      className="p-2 rounded-lg border border-white/10 text-blue-400 hover:bg-blue-500/10 transition-all"
+                      className="p-2 rounded-lg border border-fg/10 text-blue-400 hover:bg-blue-500/10 transition-all"
                     >
                       <Pencil className="w-4 h-4" strokeWidth={1.5} />
                     </button>
@@ -199,18 +199,18 @@ export default function AdminBlogs() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500">
-                  {post.category && <span className="text-xs font-medium bg-white/10 text-gray-300 px-2 py-0.5 rounded">{post.category}</span>}
-                  {post.readTime && <span className="border-l border-white/10 pl-4">Metrics: {post.readTime}</span>}
+                <div className="flex flex-wrap items-center gap-4 text-xs text-fg-subtle">
+                  {post.category && <span className="text-xs font-medium bg-fg/10 text-fg-soft px-2 py-0.5 rounded">{post.category}</span>}
+                  {post.readTime && <span className="border-l border-fg/10 pl-4">Metrics: {post.readTime}</span>}
                   {post.publishedAt && (
-                    <span className="inline-flex items-center gap-1.5 border-l border-white/10 pl-4">
+                    <span className="inline-flex items-center gap-1.5 border-l border-fg/10 pl-4">
                       <CalendarDays className="w-3.5 h-3.5" strokeWidth={1.5} />
                       Log: {new Date(post.publishedAt).toLocaleDateString()}
                     </span>
                   )}
                 </div>
 
-                <p className="text-sm text-gray-400 line-clamp-2 leading-relaxed">{post.excerpt || post.content}</p>
+                <p className="text-sm text-fg-muted line-clamp-2 leading-relaxed">{post.excerpt || post.content}</p>
               </div>
             </article>
           ))}
@@ -218,16 +218,16 @@ export default function AdminBlogs() {
       )}
 
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-[2px]">
-          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-gray-900 border border-white/10 shadow-premium-lg">
-            <div className="flex items-center justify-between p-6 border-b border-white/10 sticky top-0 z-10 bg-gray-900">
-              <h2 className="text-xl font-bold text-white">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-[2px]">
+          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-surface border border-fg/10 shadow-premium-lg">
+            <div className="flex items-center justify-between p-6 border-b border-fg/10 sticky top-0 z-10 bg-surface">
+              <h2 className="text-xl font-bold text-fg">
                 {editing ? "Modify editorial" : "New dispatch draft"}
               </h2>
               <button
                 type="button"
                 onClick={close}
-                className="p-2 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition-all"
+                className="p-2 rounded-lg border border-fg/10 text-fg-soft hover:bg-fg/5 transition-all"
               >
                 <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
@@ -235,125 +235,125 @@ export default function AdminBlogs() {
 
             <form onSubmit={handleSubmit} className="p-6 space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-medium text-gray-400">Dispatch Identity *</label>
+                <label className="text-xs font-medium text-fg-muted">Dispatch Identity *</label>
                 <input
                   required
                   placeholder="e.g. THE FUTURE OF NEURAL INTERFACES"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                  className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 />
               </div>
 
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-gray-400">Categorization</label>
+                  <label className="text-xs font-medium text-fg-muted">Categorization</label>
                   <input
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
                     placeholder="e.g. ENGINEERING"
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                    className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-gray-400">Transmission latency</label>
+                  <label className="text-xs font-medium text-fg-muted">Transmission latency</label>
                   <input
                     value={form.readTime}
                     onChange={(e) => setForm({ ...form, readTime: e.target.value })}
                     placeholder="e.g. 10 MIN READ"
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                    className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-gray-400">Activation log date</label>
+                  <label className="text-xs font-medium text-fg-muted">Activation log date</label>
                   <input
                     type="date"
                     value={form.publishedAt}
                     onChange={(e) => setForm({ ...form, publishedAt: e.target.value })}
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                    className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-gray-400">Access fragment (Slug)</label>
+                  <label className="text-xs font-medium text-fg-muted">Access fragment (Slug)</label>
                   <input
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
                     placeholder="e.g. neural-interface-v1"
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                    className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                   />
                 </div>
               </div>
 
-              <div className="rounded-lg bg-white/[0.02] border border-white/5 p-6">
+              <div className="rounded-lg bg-fg/[0.02] border border-fg/5 p-6">
                 <ImageUploadField
-                  label={<span className="text-xs font-medium text-gray-400">Primary visual asset</span>}
+                  label={<span className="text-xs font-medium text-fg-muted">Primary visual asset</span>}
                   folder="blogs"
                   value={form.coverImage}
                   onChange={(url) => setForm({ ...form, coverImage: url })}
-                  helperText={<span className="text-xs text-gray-500">Input stream requirement: PNG/JPG/WebP. High-fidelity only.</span>}
+                  helperText={<span className="text-xs text-fg-subtle">Input stream requirement: PNG/JPG/WebP. High-fidelity only.</span>}
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-medium text-gray-400">External distribution target</label>
+                <label className="text-xs font-medium text-fg-muted">External distribution target</label>
                 <input
                   value={form.externalUrl}
                   onChange={(e) => setForm({ ...form, externalUrl: e.target.value })}
                   placeholder="https://medium.com/..."
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                  className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 />
-                <p className="text-xs text-gray-500 mt-1">Redirect transmission if specified</p>
+                <p className="text-xs text-fg-subtle mt-1">Redirect transmission if specified</p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-medium text-gray-400">Executive Summary (Excerpt)</label>
+                <label className="text-xs font-medium text-fg-muted">Executive Summary (Excerpt)</label>
                 <textarea
                   rows={3}
                   placeholder="Summarize the core narrative payload..."
                   value={form.excerpt}
                   onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all resize-none"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-medium text-gray-400">Primary Narrative Payload (Content)</label>
+                <label className="text-xs font-medium text-fg-muted">Primary Narrative Payload (Content)</label>
                 <textarea
                   rows={8}
                   placeholder="Transmit your knowledge..."
                   value={form.content}
                   onChange={(e) => setForm({ ...form, content: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all resize-y"
+                  className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all resize-y"
                 />
               </div>
 
-              <label className="flex items-center justify-between gap-4 rounded-lg bg-white/[0.02] border border-white/5 p-4 cursor-pointer hover:bg-white/5 transition-colors">
+              <label className="flex items-center justify-between gap-4 rounded-lg bg-fg/[0.02] border border-fg/5 p-4 cursor-pointer hover:bg-fg/5 transition-colors">
                 <div>
-                  <span className="text-sm font-medium text-white">Promote to Featured dispatch</span>
-                  <p className="text-xs text-gray-500 mt-1">Primary sequence activation</p>
+                  <span className="text-sm font-medium text-fg">Promote to Featured dispatch</span>
+                  <p className="text-xs text-fg-subtle mt-1">Primary sequence activation</p>
                 </div>
                 <input
                   type="checkbox"
                   checked={form.featured}
                   onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-                  className="w-5 h-5 rounded border border-white/10 bg-white/5 accent-accent"
+                  className="w-5 h-5 rounded border border-fg/10 bg-fg/5 accent-accent"
                 />
               </label>
 
-              <div className="flex justify-end gap-4 pt-6 border-t border-white/10">
+              <div className="flex justify-end gap-4 pt-6 border-t border-fg/10">
                 <button
                   type="button"
                   onClick={close}
-                  className="px-4 py-2 rounded-lg border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/5 transition-all"
+                  className="px-4 py-2 rounded-lg border border-fg/10 text-sm font-medium text-fg-soft hover:bg-fg/5 transition-all"
                 >
                   Terminate
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
+                  className="px-6 py-3 rounded-lg bg-accent text-on-accent text-sm font-semibold hover:bg-accent-hover transition-all shadow-premium-accent"
                 >
                   {editing ? "Commit Update" : "Publish Dispatch"}
                 </button>
@@ -364,15 +364,15 @@ export default function AdminBlogs() {
       )}
 
       {deleteId != null && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-[2px]">
-          <div className="w-full max-w-md rounded-xl bg-gray-900 border border-white/10 p-6 shadow-premium-lg">
-            <h3 className="text-xl font-bold text-white">Purge dispatch document?</h3>
-            <p className="text-sm text-gray-400 mt-4">Warning: Irreversible data removal from content stream.</p>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-scrim/90 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-xl bg-surface border border-fg/10 p-6 shadow-premium-lg">
+            <h3 className="text-xl font-bold text-fg">Purge dispatch document?</h3>
+            <p className="text-sm text-fg-muted mt-4">Warning: Irreversible data removal from content stream.</p>
             <div className="flex justify-end gap-4 mt-10">
               <button
                 type="button"
                 onClick={() => setDeleteId(null)}
-                className="px-4 py-2 rounded-lg border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/5 transition-all"
+                className="px-4 py-2 rounded-lg border border-fg/10 text-sm font-medium text-fg-soft hover:bg-fg/5 transition-all"
               >
                 Abort
               </button>

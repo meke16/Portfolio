@@ -1,132 +1,99 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { useFirestorePortfolio } from "../context/FirestorePortfolioContext";
+import Section from "../components/Section";
+import RichText from "../components/RichText";
 
-function AboutPage() {
+/** "Started with curiosity — Early stage" → { title, stage } */
+function splitStage(title) {
+  const m = String(title || "").match(/^(.*?)\s+[—–-]\s+(.+)$/);
+  return m ? { title: m[1], stage: m[2] } : { title, stage: "" };
+}
+
+function NumberedList({ heading, items }) {
+  if (!items?.length) return null;
+  return (
+    <div className="neo-card p-6">
+      <h3 className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-fg-subtle">{heading}</h3>
+      <ol className="mt-5 space-y-3">
+        {items.map((item, i) => (
+          <li key={i} className="flex gap-4 text-[0.9375rem] leading-snug text-fg-soft">
+            <span className="w-6 shrink-0 font-mono text-xs leading-6 text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <span className="leading-6">{item}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function AboutPage({ id = "about", index, label = "About" }) {
   const { info, about } = useFirestorePortfolio();
-  const firstName = info?.name?.split(" ")[0] || "I";
-  const focusCount = Array.isArray(about?.focusAreas) ? about.focusAreas.length : 0;
-  const principleCount = Array.isArray(about?.principles) ? about.principles.length : 0;
-  const journeyCount = Array.isArray(about?.journey) ? about.journey.length : 0;
+  const location = Array.isArray(info?.locations) ? info.locations[0] : info?.locations;
+  const email = Array.isArray(info?.email) ? info.email[0] : info?.email;
+  const journey = Array.isArray(about?.journey) ? about.journey : [];
+
+  const facts = [
+    { term: "Role", value: info?.title },
+    { term: "Based in", value: location },
+    { term: "Email", value: email, href: email ? `mailto:${email}` : null },
+  ].filter((f) => f.value);
 
   return (
-    <section className="min-h-screen pt-16 pb-14 bg-[#0a0a0a] relative overflow-hidden">
-      {/* Subtle grid */}
-      <div className="absolute inset-0 opacity-[0.025]"
-        style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#ff4500]/8 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-5xl mx-auto">
-
-          {/* Header */}
-          <div className="mb-8 max-w-3xl">
-            <p className="text-xs font-mono tracking-[0.2em] text-[#ff4500] uppercase mb-2">About me</p>
-            <h1 className="text-3xl md:text-4xl font-black text-white leading-tight">
-              {about?.headline || `Who is ${firstName}?`}
-            </h1>
-            <div className="mt-3 w-10 h-0.5 bg-[#ff4500]" />
-            <p className="mt-4 text-[#999] text-base md:text-[15px] leading-relaxed max-w-2xl">
-              {about?.overview || "I build modern web experiences with a strong focus on user experience, performance, and maintainable architecture."}
-            </p>
-          </div>
-
-          {/* Info cards */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-            <div className="rounded-xl border border-white/[0.07] bg-[#111] p-5">
-              <p className="text-xs text-[#555] font-mono uppercase tracking-wider mb-1">Role</p>
-              <p className="text-white font-semibold">{info?.title || "Full Stack Developer"}</p>
-            </div>
-            <div className="rounded-xl border border-white/[0.07] bg-[#111] p-5">
-              <p className="text-xs text-[#555] font-mono uppercase tracking-wider mb-1">Email</p>
-              <p className="text-white font-semibold break-all">{info?.email || "—"}</p>
-            </div>
-            <div className="rounded-xl border border-white/[0.07] bg-[#111] p-5">
-              <p className="text-xs text-[#555] font-mono uppercase tracking-wider mb-1">Focus areas</p>
-              <p className="text-white font-semibold">{String(focusCount).padStart(2, "0")}</p>
-            </div>
-            <div className="rounded-xl border border-white/[0.07] bg-[#111] p-5">
-              <p className="text-xs text-[#555] font-mono uppercase tracking-wider mb-1">Principles</p>
-              <p className="text-white font-semibold">{String(principleCount + journeyCount).padStart(2, "0")}</p>
-            </div>
-          </div>
-
-          {/* Journey */}
-          {Array.isArray(about?.journey) && about.journey.length > 0 && (
-            <div className="mb-8">
-              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
-                <span className="w-5 h-0.5 bg-[#ff4500]" />
-                My journey
-              </h2>
-              <div className="space-y-3 border-l border-white/[0.07] pl-6">
-                {about.journey.map((item, idx) => (
-                  <div key={`${item.title}-${idx}`} className="relative">
-                    <div className="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-[#ff4500]" />
-                    <div className="rounded-xl border border-white/[0.07] bg-[#111] p-5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h3 className="text-white font-semibold">{item.title}</h3>
-                        {item.period && (
-                          <span className="text-xs px-2.5 py-1 rounded-full bg-[#ff4500]/10 text-[#ff4500] font-mono">
-                            {item.period}
-                          </span>
-                        )}
-                      </div>
-                      {item.description && (
-                        <p className="text-[#888] text-sm leading-relaxed">{item.description}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <Section
+      id={id}
+      index={index}
+      label={label}
+      title={about?.headline || "About me"}
+      intro={about?.overview || "I build modern web experiences with a strong focus on user experience, performance, and maintainable architecture."}
+    >
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Journey */}
+        <div className="lg:col-span-7">
+          {journey.length > 0 && (
+            <>
+              <h3 className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-fg-subtle">How I got here</h3>
+              <ol className="mt-8 border-l-2 border-line">
+                {journey.map((step, i) => {
+                  const { title, stage } = splitStage(step.title);
+                  return (
+                    <li key={`${step.title}-${i}`} className="relative pb-12 pl-8 last:pb-0">
+                      <span className="absolute -left-[7px] top-1 h-3 w-3 bg-accent" aria-hidden="true" />
+                      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-accent">
+                        {[step.period, stage].filter(Boolean).join(" · ") || `Chapter ${String(i + 1).padStart(2, "0")}`}
+                      </p>
+                      <h4 className="mt-2 font-display text-2xl font-bold leading-tight text-fg">{title}</h4>
+                      <RichText text={step.description} className="mt-3 max-w-2xl text-[0.9375rem]" />
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
           )}
-
-          {/* Focus & Principles */}
-          <div className="grid md:grid-cols-2 gap-3 mb-8">
-            {Array.isArray(about?.focusAreas) && about.focusAreas.length > 0 && (
-              <div className="rounded-xl border border-white/[0.07] bg-[#111] p-5">
-                <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
-                  <span className="w-3 h-0.5 bg-[#ff4500]" /> Focus areas
-                </h3>
-                <ul className="space-y-2">
-                  {about.focusAreas.map((item, idx) => (
-                    <li key={idx} className="text-[#888] text-sm flex items-center gap-2">
-                      <span className="text-[#ff4500]">→</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {Array.isArray(about?.principles) && about.principles.length > 0 && (
-              <div className="rounded-xl border border-white/[0.07] bg-[#111] p-5">
-                <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
-                  <span className="w-3 h-0.5 bg-[#ff4500]" /> Principles
-                </h3>
-                <ul className="space-y-2">
-                  {about.principles.map((item, idx) => (
-                    <li key={idx} className="text-[#888] text-sm flex items-center gap-2">
-                      <span className="text-[#ff4500]">→</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* CTAs */}
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link to="/projects"
-              className="px-5 py-2.5 bg-[#ff4500] text-white text-sm font-semibold rounded-md hover:bg-[#cc3700] transition-colors shadow-[0_10px_25px_rgba(255,69,0,0.18)]">
-              See featured work
-            </Link>
-            <Link to="/contact"
-              className="px-5 py-2.5 border border-white/15 text-white text-sm font-semibold rounded-md hover:bg-white/5 transition-all">
-              Start a conversation
-            </Link>
-          </div>
         </div>
+
+        {/* Facts, focus, principles */}
+        <aside className="space-y-6 lg:col-span-5">
+          {facts.length > 0 && (
+            <dl className="neo-outline divide-y divide-line">
+              {facts.map((f) => (
+                <div key={f.term} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 py-4">
+                  <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-fg-subtle">{f.term}</dt>
+                  <dd className="min-w-0 break-words text-right text-sm font-medium text-fg">
+                    {f.href ? (
+                      <a href={f.href} className="break-all transition-colors hover:text-accent">{f.value}</a>
+                    ) : (
+                      f.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <NumberedList heading="What I focus on" items={about?.focusAreas} />
+          <NumberedList heading="How I work" items={about?.principles} />
+        </aside>
       </div>
-    </section>
+    </Section>
   );
 }
 

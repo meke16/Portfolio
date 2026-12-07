@@ -92,21 +92,20 @@ All admin forms include **CSRF tokens** to prevent unauthorized requests.
 
 ## ⚙️ Technical Stack
 
-- **Frontend:** React (located in `/frontend`)  
+- **Frontend:** React 18 + Vite (project root)  
 - React Router for navigation  
-- Axios for API requests  
-- TailwindCSS / CSS Modules for styling  
-- **Backend:** PHP 8.4  
-- **Database:** MySQL  
-- **Server:** PHP Built-in Server  
-- **Icons:** Font Awesome + DevIcon  
+- TailwindCSS for styling, Framer Motion for animation  
+- **Data & auth:** Firebase (Firestore + Auth), with `src/data/portfolioData.json` as offline fallback  
+- **Serverless API:** Vercel functions in `api/` (contact email, inbound email)  
+- **Images:** Cloudinary uploads  
+- **Icons:** lucide-react, react-icons, DevIcon  
 
 ---
 
 ## 🎨 Customization
 
 ### Change Colors
-In your React app (`frontend/src/styles/variables.css` or similar):
+In `src/App.css` (and the `accent` colors in `tailwind.config.js`):
 ```css
 :root {
 --primary-color: #3498db;

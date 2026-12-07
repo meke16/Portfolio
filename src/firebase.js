@@ -53,7 +53,7 @@ if (missing.length === 0) {
   }
 } else if (typeof window !== "undefined") {
   console.warn(
-    `[Firebase] Missing env: ${missing.join(", ")} — add frontend/.env (see .env.example). Auth and Firestore are disabled until then.`
+    `[Firebase] Missing env: ${missing.join(", ")} — add .env (see .env.example). Auth and Firestore are disabled until then.`
   );
 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "frontend",
+  "name": "portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -11,6 +11,8 @@
     "preview": "vite preview",
     "deploy:firebase-rules": "firebase deploy --only firestore:rules,storage",
     "sync:data": "node scripts/sync-data.js",
+    "seed:blogs": "node scripts/seed-content.mjs blogs",
+    "seed:projects": "node scripts/seed-content.mjs projects",
     "migrate:neon-firestore": "node scripts/migrate-neon-to-firestore.mjs"
   },
   "dependencies": {

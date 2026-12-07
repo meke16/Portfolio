@@ -20,7 +20,10 @@ function toWhatsAppHref(raw) {
   if (/^https?:\/\//i.test(value)) return value;
 
   let digits = value.replace(/\D+/g, "");
-  if (!digits) return "";
+  if (!digits) {
+    const slug = value.replace(/^@/, "").replace(/^\//, "");
+    return slug ? `https://wa.me/${slug}` : "";
+  }
 
   // Convert local ETH format (09...) to international (251...).
   if (digits.startsWith("0")) {
@@ -129,8 +132,8 @@ export default function FloatingContactButton({ info }) {
   return (
     <div ref={panelRef} className="fixed right-4 bottom-24 md:bottom-6 z-[55] flex flex-col items-end gap-2">
       {open && (
-        <div className="w-[230px] rounded-2xl border border-white/10 bg-[#0f0f0f]/95 backdrop-blur-xl p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
-          <p className="px-2 pb-2 text-[10px] font-mono tracking-[0.16em] uppercase text-[#666]">
+        <div className="w-[230px] rounded-card border border-line bg-surface/95 backdrop-blur-xl p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+          <p className="px-2 pb-2 text-[0.625rem] font-mono tracking-[0.16em] uppercase text-fg-subtle">
             Quick contact
           </p>
           <div className="space-y-1">
@@ -141,25 +144,25 @@ export default function FloatingContactButton({ info }) {
                   href={item.href}
                   target={item.key === "call" ? undefined : "_blank"}
                   rel={item.key === "call" ? undefined : "noopener noreferrer"}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-[#ff4500]/35 hover:bg-[#ff4500]/10 transition-all duration-200"
+                  className="flex items-center gap-3 rounded-card px-3 py-2.5 border border-transparent hover:border-accent/35 hover:bg-accent/10 transition-all duration-200"
                 >
-                  <span className="text-[#ff4500]">{item.icon}</span>
+                  <span className="text-accent">{item.icon}</span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-white">{item.label}</span>
+                    <span className="block text-sm font-semibold text-fg">{item.label}</span>
                     {item.detail && (
-                      <span className="block text-[11px] text-[#8a8a8a] truncate">{item.detail}</span>
+                      <span className="block text-[0.6875rem] text-fg-muted truncate">{item.detail}</span>
                     )}
                   </span>
                 </a>
               ) : (
                 <div
                   key={item.key}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 border border-white/10 opacity-55"
+                  className="flex items-center gap-3 rounded-card px-3 py-2.5 border border-line opacity-55"
                 >
-                  <span className="text-[#666]">{item.icon}</span>
+                  <span className="text-fg-subtle">{item.icon}</span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[#9a9a9a]">{item.label}</span>
-                    <span className="block text-[11px] text-[#666] truncate">Not set</span>
+                    <span className="block text-sm font-semibold text-fg-muted">{item.label}</span>
+                    <span className="block text-[0.6875rem] text-fg-subtle truncate">Not set</span>
                   </span>
                 </div>
               )
@@ -171,7 +174,7 @@ export default function FloatingContactButton({ info }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-14 h-14 rounded-full bg-[#ff4500] text-white shadow-[0_16px_36px_rgba(255,69,0,0.35)] hover:bg-[#e63e00] active:scale-95 transition-all duration-200 flex items-center justify-center"
+        className="neo-btn w-14 h-14 active:scale-95 transition-all duration-200 flex items-center justify-center"
         aria-label={open ? "Close quick contact" : "Open quick contact"}
         aria-expanded={open}
       >

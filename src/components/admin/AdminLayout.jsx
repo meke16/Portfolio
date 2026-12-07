@@ -18,6 +18,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import ThemeToggle from "../ThemeToggle";
 
 const menuItems = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -48,47 +49,42 @@ export default function AdminLayout({ onLogout }) {
     `group flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${
       isActive
         ? "bg-accent/10 text-accent border-l-2 border-accent"
-        : "text-gray-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent"
+        : "text-fg-muted hover:text-fg hover:bg-fg/5 border-l-2 border-transparent"
     } ${sidebarCollapsed ? "justify-center px-0 border-l-0" : ""}`;
 
   return (
-    <div className="flex h-screen w-full bg-[#0a0a0a] text-white overflow-hidden">
+    <div className="flex h-screen w-full bg-canvas text-fg overflow-hidden">
+      <ThemeToggle />
       {/* Subtle grid bg */}
-      <div
-        className="absolute inset-0 opacity-[0.02] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-          backgroundSize: '48px 48px'
-        }}
-      />
+      <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-grid [--grid-size:48px]" />
 
       {mobileOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-40 bg-scrim/60 lg:hidden"
           aria-label="Close menu"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-black/60 backdrop-blur-xl border-r border-white/5 transition-all duration-300 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-canvas/60 backdrop-blur-xl border-r border-fg/5 transition-all duration-300 lg:static lg:translate-x-0 ${
           sidebarCollapsed ? "w-20" : "w-64"
         } ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className={`p-5 border-b border-white/5 ${sidebarCollapsed ? "flex justify-center" : ""}`}>
+        <div className={`p-5 border-b border-fg/5 ${sidebarCollapsed ? "flex justify-center" : ""}`}>
           <NavLink
             to="/admin"
             className="inline-flex items-center gap-3"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white text-sm font-black shrink-0">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-on-accent text-sm font-black shrink-0">
               CP
             </span>
             {!sidebarCollapsed && (
               <div>
                 <span className="text-sm font-bold tracking-tight">ADMIN</span>
-                <p className="text-[10px] font-medium text-gray-500 -mt-0.5">Meke V1</p>
+                <p className="text-[10px] font-medium text-fg-subtle -mt-0.5">Meke V1</p>
               </div>
             )}
           </NavLink>
@@ -97,7 +93,7 @@ export default function AdminLayout({ onLogout }) {
         <nav className="flex-1 p-3 space-y-6 overflow-y-auto custom-scrollbar">
           <div>
             {!sidebarCollapsed && (
-              <p className="px-4 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
+              <p className="px-4 mb-2 text-[10px] font-semibold uppercase tracking-widest text-fg-subtle">
                 Navigation
               </p>
             )}
@@ -120,7 +116,7 @@ export default function AdminLayout({ onLogout }) {
 
           <div>
             {!sidebarCollapsed && (
-              <p className="px-4 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
+              <p className="px-4 mb-2 text-[10px] font-semibold uppercase tracking-widest text-fg-subtle">
                 Quick actions
               </p>
             )}
@@ -142,7 +138,7 @@ export default function AdminLayout({ onLogout }) {
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition-all border-l-2 border-transparent ${sidebarCollapsed ? "justify-center px-0 border-l-0" : ""}`}
+                className={`group flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold text-fg-muted hover:text-fg hover:bg-fg/5 transition-all border-l-2 border-transparent ${sidebarCollapsed ? "justify-center px-0 border-l-0" : ""}`}
                 title={sidebarCollapsed ? "View site" : ""}
               >
                 <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2} />
@@ -152,7 +148,7 @@ export default function AdminLayout({ onLogout }) {
           </div>
         </nav>
 
-        <div className="p-3 border-t border-white/5">
+        <div className="p-3 border-t border-fg/5">
           <button
             type="button"
             onClick={onLogout}
@@ -166,27 +162,27 @@ export default function AdminLayout({ onLogout }) {
       </aside>
 
       <div className="relative z-10 flex flex-1 flex-col min-w-0 overflow-hidden transition-all duration-300">
-        <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-white/5 bg-black/30 backdrop-blur-md px-6 lg:px-8">
+        <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-fg/5 bg-canvas/30 backdrop-blur-md px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <button
               type="button"
-              className="lg:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all"
+              className="lg:hidden p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-fg/5 transition-all"
               onClick={() => setMobileOpen((o) => !o)}
             >
               {mobileOpen ? <X className="w-5 h-5" strokeWidth={2} /> : <Menu className="w-5 h-5" strokeWidth={2} />}
             </button>
             <button
               type="button"
-              className="hidden lg:flex p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all"
+              className="hidden lg:flex p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-fg/5 transition-all"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
             >
               {sidebarCollapsed ? <ChevronRight className="w-5 h-5" strokeWidth={2} /> : <ChevronLeft className="w-5 h-5" strokeWidth={2} />}
             </button>
             <div className="min-w-0">
-              <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wider">
+              <p className="text-[10px] font-medium text-fg-subtle uppercase tracking-wider">
                 {activeItem.label === "Dashboard" ? "Overview" : "Management"}
               </p>
-              <h1 className="text-base font-bold text-white tracking-tight">
+              <h1 className="text-base font-bold text-fg tracking-tight">
                 {activeItem.label}
               </h1>
             </div>
@@ -195,7 +191,7 @@ export default function AdminLayout({ onLogout }) {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-on-accent text-xs font-semibold hover:bg-accent-hover transition-all shadow-premium-accent"
           >
             <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} />
             View site

@@ -1,11 +1,114 @@
-/* frontend/src/App.css */
+/* src/App.css */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ──────────────────────────────────────────────────────────────
+   Design tokens
+   Colors are stored as "R G B" channels so Tailwind can apply
+   opacity modifiers (e.g. bg-accent/10). They are exposed to
+   Tailwind in tailwind.config.js — use the semantic classes
+   (bg-canvas, bg-surface, text-fg-muted, border-line, …) rather
+   than raw hex values.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: page → card → inset → raised */
+  --c-canvas: 10 10 10;
+  --c-surface: 17 17 17;
+  --c-surface-2: 26 26 26;
+  --c-surface-3: 34 34 34;
+
+  /* Text ramp: primary → decorative */
+  --c-fg: 240 240 240;
+  --c-fg-soft: 187 187 187;
+  --c-fg-muted: 145 145 145;
+  --c-fg-subtle: 120 120 120;
+  --c-fg-faint: 82 82 82;
+
+  /* Brand accent */
+  --c-accent: 255 69 0;
+  --c-accent-hover: 204 55 0;
+  --c-accent-soft: 255 154 114;
+  --c-on-accent: 255 255 255;
+
+  /* Lines, overlays, shadows */
+  --c-line: 243 240 233;
+  --line-alpha: 0.18;
+  --c-scrim: 0 0 0;
+  --c-shadow: 0 0 0;
+  --shadow-k: 1;
+
+  /* Neo-brutalist details */
+  --c-offset: 255 69 0;
+  --c-offset-btn: 243 240 233;
+  --c-btn-edge: 17 17 17;
+  --radius-card: 0.35rem;
+  --radius-control: 0.2rem;
+
+  /* One-off surfaces */
+  --hero-photo-bg: linear-gradient(160deg, #1c0a00 0%, #110400 60%, #0a0a0a 100%);
+  --hero-photo-vignette: linear-gradient(to top, rgba(10, 5, 0, 0.45) 0%, transparent 100%);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --c-canvas: 231 232 234;
+  --c-surface: 240 241 242;
+  --c-surface-2: 223 225 228;
+  --c-surface-3: 210 213 217;
+
+  --c-fg: 32 36 42;
+  --c-fg-soft: 58 64 72;
+  --c-fg-muted: 82 89 98;
+  --c-fg-subtle: 98 106 115;
+  --c-fg-faint: 138 145 153;
+
+  --c-accent: 224 60 0;
+  --c-accent-hover: 184 50 0;
+  --c-accent-soft: 180 58 8;
+  --c-on-accent: 255 255 255;
+
+  --c-line: 32 36 42;
+  --line-alpha: 0.22;
+  --c-shadow: 31 35 40;
+  --shadow-k: 0.35;
+
+  --c-offset: 32 36 42;
+  --c-offset-btn: 32 36 42;
+
+  --hero-photo-bg: linear-gradient(160deg, #f1e6df 0%, #e8e1de 60%, #dfe1e4 100%);
+  --hero-photo-vignette: linear-gradient(to top, rgba(80, 55, 40, 0.12) 0%, transparent 100%);
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+}
+
+/* Same proportions on every desktop screen.
+   The desktop layout is designed at 1440 CSS px wide with a 16px root. OS
+   display scaling (Windows 125% / 150%), Retina screens and monitor size all
+   end up as a different CSS viewport width, so the root size follows the
+   width: 1px of root per 90px of viewport, kept between 14px and 18px. Almost
+   every size in the UI is in rem, so the whole page scales together.
+   Phones and tablets keep the browser's own size (and their own layouts). */
+@media (min-width: 1024px) {
+  html {
+    font-size: clamp(0.875rem, 1.1111vw, 1.125rem);
+  }
+}
+
+/* Phones: 16px form text stops iOS Safari from zooming in on focus. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
 }
 
 /* Improve consistency across zoom levels */
@@ -20,86 +123,122 @@ img, svg, video {
   text-size-adjust: 100%;
 }
 
-:root {
-  --accent: #ff4500;
-  --accent-dim: #cc3700;
-  --bg: #0a0a0a;
-  --surface: #111111;
-  --surface2: #1a1a1a;
-  --border: rgba(255,255,255,0.08);
-  --text: #f0f0f0;
-  --muted: #888888;
-}
-
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: rgb(var(--c-canvas));
+  color: rgb(var(--c-fg));
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-.section-scroll-container {
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
+/* ── Components ─────────────────────────────────────────────── */
+@layer components {
+  /* Faint grid behind sections. Set opacity on the element; override
+     the cell size with [--grid-size:48px]. */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(var(--c-fg)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-fg)) 1px, transparent 1px);
+    background-size: var(--grid-size, 60px) var(--grid-size, 60px);
+  }
+
+  /* Neo-brutalist panel: surface fill, hairline, hard offset shadow */
+  .neo-card {
+    background-color: rgb(var(--c-surface));
+    border: 1px solid rgb(var(--c-line) / var(--line-alpha));
+    border-radius: var(--radius-card);
+    box-shadow: 5px 5px 0 rgb(var(--c-offset));
+  }
+
+  /* Neo-brutalist outline control: thick hairline, small offset shadow */
+  .neo-outline {
+    border: 2px solid rgb(var(--c-line) / var(--line-alpha));
+    border-radius: var(--radius-control);
+    box-shadow: 3px 3px 0 rgb(var(--c-offset));
+  }
+
+  /* Neo-brutalist primary button */
+  .neo-btn {
+    background-color: rgb(var(--c-accent));
+    color: rgb(var(--c-on-accent));
+    border: 1px solid rgb(var(--c-btn-edge));
+    border-radius: var(--radius-control);
+    box-shadow: 4px 4px 0 rgb(var(--c-offset-btn));
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+  }
+  .neo-btn:hover {
+    background-color: rgb(var(--c-accent-hover));
+  }
+
+  /* Hollow display text (hero surname) */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(var(--c-fg));
+  }
+
+  .hero-photo {
+    background: var(--hero-photo-bg);
+  }
+  .hero-photo-vignette {
+    background: var(--hero-photo-vignette);
+  }
+}
+
+/* ── Public site ────────────────────────────────────────────── */
+.public-site h1,
+.public-site h2,
+.public-site h3 {
+  letter-spacing: -0.045em;
+}
+
+.public-site section {
+  isolation: isolate;
+}
+
+.public-site #contact .contact-panel {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 rgb(var(--c-offset));
+}
+
+.public-site #contact .contact-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  height: 0.25rem;
+  background: rgb(var(--c-accent));
+}
+
+.public-site #contact .contact-panel h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.public-site #contact input,
+.public-site #contact textarea {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.public-site #contact input:focus,
+.public-site #contact textarea:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 rgb(var(--c-offset));
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-canvas)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-accent)); border-radius: 2px; }
 
 /* Selection */
-::selection { background: #ff450033; color: #ff4500; }
+::selection { background: rgb(var(--c-accent) / 0.2); color: rgb(var(--c-accent)); }
 
 /* Blinking cursor animation */
 @keyframes blink {
   0%, 50% { opacity: 1; }
   51%, 100% { opacity: 0; }
-}
-
-@keyframes testimonials-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.testimonial-marquee {
-  animation: testimonials-marquee 32s linear infinite;
-  will-change: transform;
-}
-
-.testimonial-marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes testimonial-backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes testimonial-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.testimonial-modal-backdrop {
-  animation: testimonial-backdrop-in 180ms ease-out;
-}
-
-.testimonial-modal-panel {
-  animation: testimonial-panel-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ── Reduced motion ─────────────────────────────────────── */
@@ -109,21 +248,5 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .testimonial-marquee {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  .testimonial-modal-backdrop,
-  .testimonial-modal-panel {
-    animation: none !important;
-  }
-}
-
-@media (pointer: coarse), (max-width: 768px) {
-  html {
-    scroll-behavior: auto;
   }
 }

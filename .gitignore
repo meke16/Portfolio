@@ -28,5 +28,6 @@ dist-ssr
 src/Test.jsx
 
 .junie
+.vercel
 
-../index.json
+/index.json

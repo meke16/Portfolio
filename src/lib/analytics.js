@@ -33,18 +33,28 @@ function getDeviceInfo() {
 }
 
 let cachedIpInfo = null;
-async function getIpInfo() {
-  if (cachedIpInfo) return cachedIpInfo;
-  try {
-    const res = await fetch("https://ipapi.co/json/");
-    if (res.ok) {
-      cachedIpInfo = await res.json();
-      return cachedIpInfo;
-    }
-  } catch (e) {
-    console.warn("[Analytics] IP fetch failed:", e);
+const VPN_LIKE_NETWORKS = /\b(vpn|proxy|hosting|cloud|digitalocean|amazon|google|microsoft|azure|hetzner|ovh|linode|vultr|oracle|contabo)\b/i;
+
+function getNetworkInfo(ipInfo) {
+  const organization = ipInfo?.org || ipInfo?.organization || "";
+  return {
+    organization,
+    asn: ipInfo?.asn || "",
+    isVpnLike: Boolean(organization && VPN_LIKE_NETWORKS.test(organization)),
+  };
+}
+
+// One lookup per page load, shared by every tracking call (the API rate-limits).
+function getIpInfo() {
+  if (!cachedIpInfo) {
+    cachedIpInfo = fetch("https://ipapi.co/json/")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch((e) => {
+        console.warn("[Analytics] IP fetch failed:", e);
+        return null;
+      });
   }
-  return null;
+  return cachedIpInfo;
 }
 
 export async function trackPageView(page, referrer = document.referrer) {
@@ -72,6 +82,7 @@ export async function trackPageView(page, referrer = document.referrer) {
       countryCode: ipInfo.country_code,
       region: ipInfo.region,
       timezone: ipInfo.timezone,
+      ...getNetworkInfo(ipInfo),
     } : null,
   };
 
@@ -105,6 +116,7 @@ export async function trackPageDuration(page, durationSeconds) {
       city: ipInfo.city,
       country: ipInfo.country_name,
       countryCode: ipInfo.country_code,
+      ...getNetworkInfo(ipInfo),
     } : null,
   };
 

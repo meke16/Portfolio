@@ -17,14 +17,14 @@ import { useFirestorePortfolio } from "../../context/FirestorePortfolioContext";
 
 function StatCard({ title, value, icon: Icon, to, accent }) {
   const inner = (
-    <div className="group relative bg-white/[0.03] backdrop-blur-sm border border-white/5 rounded-xl p-6 hover:bg-white/[0.06] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer h-full min-h-32 shadow-premium-sm hover:shadow-premium">
+    <div className="group relative bg-fg/[0.03] backdrop-blur-sm border border-fg/5 rounded-xl p-6 hover:bg-fg/[0.06] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer h-full min-h-32 shadow-premium-sm hover:shadow-premium">
       <div className="flex h-full flex-col justify-between gap-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <p className="text-xs font-medium text-fg-subtle uppercase tracking-wider">
               {title}
             </p>
-            <p className="text-3xl font-bold text-white mt-1.5 tabular-nums leading-none tracking-tight">
+            <p className="text-3xl font-bold text-fg mt-1.5 tabular-nums leading-none tracking-tight">
               {value}
             </p>
           </div>
@@ -32,7 +32,7 @@ function StatCard({ title, value, icon: Icon, to, accent }) {
             <Icon className="w-5 h-5 text-white" strokeWidth={2} />
           </div>
         </div>
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 group-hover:text-accent transition-colors">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg-subtle group-hover:text-accent transition-colors">
           View details
           <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
         </div>
@@ -169,29 +169,29 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8 pb-10">
       {/* Hero */}
-      <div className="relative rounded-xl bg-gradient-to-br from-accent/10 via-black to-black border border-white/5 p-8 md:p-10 overflow-hidden shadow-premium-lg">
+      <div className="relative rounded-xl bg-gradient-to-br from-accent/10 via-canvas to-canvas border border-fg/5 p-8 md:p-10 overflow-hidden shadow-premium-lg">
         <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
         <div className="relative z-10">
           <p className="text-xs font-semibold uppercase tracking-widest text-accent">
             Portfolio Command Center
           </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mt-2 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-bold text-fg mt-2 tracking-tight">
             Welcome back{info?.name ? `, ${info.name}` : ""}
           </h1>
-          <p className="text-sm text-gray-400 mt-2 max-w-xl">
+          <p className="text-sm text-fg-muted mt-2 max-w-xl">
             System synced. All collections operational.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/admin/projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-on-accent text-sm font-semibold hover:bg-accent-hover transition-all shadow-premium-accent"
             >
               Manage projects
               <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </Link>
             <Link
               to="/admin/messages"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm font-semibold hover:bg-white/10 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm font-semibold hover:bg-fg/10 transition-all"
             >
               Review inbox
               <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -233,48 +233,48 @@ export default function AdminDashboard() {
       </div>
 
       {/* Quick Analytics Widget */}
-      <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+      <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 md:p-8 shadow-premium-sm">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+          <h2 className="text-base font-bold text-fg flex items-center gap-2.5">
             <BarChart3 className="w-5 h-5 text-accent" strokeWidth={2} />
             Quick Analytics
           </h2>
           <Link
             to="/admin/analytics"
-            className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
+            className="text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
           >
             Full report →
           </Link>
         </div>
         {loadingAnalytics ? (
-          <p className="text-sm text-gray-500">Loading analytics...</p>
+          <p className="text-sm text-fg-subtle">Loading analytics...</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div className="bg-white/[0.03] rounded-lg border border-white/5 p-4">
-              <div className="flex items-center gap-2.5 text-gray-400 mb-2">
+            <div className="bg-fg/[0.03] rounded-lg border border-fg/5 p-4">
+              <div className="flex items-center gap-2.5 text-fg-muted mb-2">
                 <Eye className="w-4 h-4" strokeWidth={2} />
                 <span className="text-xs font-medium uppercase tracking-wider">Page Views</span>
               </div>
-              <p className="text-2xl font-bold text-white">{totalPageViews}</p>
-              <p className="text-xs text-gray-500 mt-0.5">Last 7 days</p>
+              <p className="text-2xl font-bold text-fg">{totalPageViews}</p>
+              <p className="text-xs text-fg-subtle mt-0.5">Last 7 days</p>
             </div>
-            <div className="bg-white/[0.03] rounded-lg border border-white/5 p-4">
-              <div className="flex items-center gap-2.5 text-gray-400 mb-2">
+            <div className="bg-fg/[0.03] rounded-lg border border-fg/5 p-4">
+              <div className="flex items-center gap-2.5 text-fg-muted mb-2">
                 <User className="w-4 h-4" strokeWidth={2} />
                 <span className="text-xs font-medium uppercase tracking-wider">Visitors</span>
               </div>
-              <p className="text-2xl font-bold text-white">{uniqueVisitors}</p>
-              <p className="text-xs text-gray-500 mt-0.5">Unique sessions</p>
+              <p className="text-2xl font-bold text-fg">{uniqueVisitors}</p>
+              <p className="text-xs text-fg-subtle mt-0.5">Unique sessions</p>
             </div>
-            <div className="bg-white/[0.03] rounded-lg border border-white/5 p-4">
-              <div className="flex items-center gap-2.5 text-gray-400 mb-2">
+            <div className="bg-fg/[0.03] rounded-lg border border-fg/5 p-4">
+              <div className="flex items-center gap-2.5 text-fg-muted mb-2">
                 <Clock className="w-4 h-4" strokeWidth={2} />
                 <span className="text-xs font-medium uppercase tracking-wider">Avg Duration</span>
               </div>
-              <p className="text-2xl font-bold text-white">
+              <p className="text-2xl font-bold text-fg">
                 {avgDuration < 60 ? `${avgDuration}s` : `${Math.floor(avgDuration / 60)}m ${avgDuration % 60}s`}
               </p>
-              <p className="text-xs text-gray-500 mt-0.5">Per session</p>
+              <p className="text-xs text-fg-subtle mt-0.5">Per session</p>
             </div>
           </div>
         )}
@@ -283,25 +283,25 @@ export default function AdminDashboard() {
       {/* Mini Chart + Activity Feed */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Mini Chart */}
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
-          <h2 className="text-base font-bold text-white flex items-center gap-2.5 mb-6">
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 md:p-8 shadow-premium-sm">
+          <h2 className="text-base font-bold text-fg flex items-center gap-2.5 mb-6">
             <Activity className="w-5 h-5 text-accent" strokeWidth={2} />
             7-Day Page Views
           </h2>
           {loadingAnalytics ? (
-            <p className="text-sm text-gray-500">Loading chart...</p>
+            <p className="text-sm text-fg-subtle">Loading chart...</p>
           ) : weekData.length === 0 || weekData.every((v) => v === 0) ? (
-            <p className="text-sm text-gray-500">No data available yet.</p>
+            <p className="text-sm text-fg-subtle">No data available yet.</p>
           ) : (
             <div className="flex items-end gap-2.5 h-36 pt-2">
               {weekLabels.map((label, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-                  <span className="text-xs font-semibold text-gray-400">{weekData[i]}</span>
+                  <span className="text-xs font-semibold text-fg-muted">{weekData[i]}</span>
                   <div
                     className="w-full rounded-md bg-gradient-to-t from-accent/80 to-accent/30 transition-all duration-500 hover:from-accent hover:to-accent/60"
                     style={{ height: `${(weekData[i] / maxVal) * 100}%`, minHeight: weekData[i] > 0 ? '8px' : '0px' }}
                   />
-                  <span className="text-[10px] font-medium text-gray-500">{label}</span>
+                  <span className="text-[10px] font-medium text-fg-subtle">{label}</span>
                 </div>
               ))}
             </div>
@@ -309,33 +309,33 @@ export default function AdminDashboard() {
         </div>
 
         {/* Activity Feed */}
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 md:p-8 shadow-premium-sm">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+            <h2 className="text-base font-bold text-fg flex items-center gap-2.5">
               <MessageCircle className="w-5 h-5 text-accent" strokeWidth={2} />
               Recent Messages
             </h2>
             <Link
               to="/admin/messages"
-              className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
+              className="text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
             >
               All messages →
             </Link>
           </div>
           {recentMessages.length === 0 ? (
-            <p className="text-sm text-gray-500">No messages yet.</p>
+            <p className="text-sm text-fg-subtle">No messages yet.</p>
           ) : (
             <ul className="space-y-3">
               {recentMessages.map((m) => (
                 <li
                   key={m.id}
-                  className="flex items-start gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg bg-fg/[0.02] border border-fg/5 hover:bg-fg/[0.04] transition-colors"
                 >
-                  <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${m.read ? 'bg-gray-600' : 'bg-accent'}`} />
+                  <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${m.read ? 'bg-fg-faint' : 'bg-accent'}`} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">{m.name || "Anonymous"}</p>
-                    <p className="text-xs text-gray-400 truncate mt-0.5">{m.subject || "No subject"}</p>
-                    <p className="text-[10px] text-gray-600 mt-0.5">{formatTimeAgo(m.createdAt)}</p>
+                    <p className="text-sm font-semibold text-fg truncate">{m.name || "Anonymous"}</p>
+                    <p className="text-xs text-fg-muted truncate mt-0.5">{m.subject || "No subject"}</p>
+                    <p className="text-[10px] text-fg-faint mt-0.5">{formatTimeAgo(m.createdAt)}</p>
                   </div>
                 </li>
               ))}
@@ -345,15 +345,15 @@ export default function AdminDashboard() {
       </div>
 
       {/* Profile Identity */}
-      <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
-        <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+      <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 md:p-8 shadow-premium-sm">
+        <div className="flex items-center justify-between mb-6 border-b border-fg/5 pb-4">
+          <h2 className="text-base font-bold text-fg flex items-center gap-2.5">
             <User className="w-5 h-5 text-accent" strokeWidth={2} />
             Profile Identity
           </h2>
           <Link
             to="/admin/profile"
-            className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
+            className="text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
           >
             Edit profile →
           </Link>
@@ -365,9 +365,9 @@ export default function AdminDashboard() {
             { label: "Email", value: info?.email || "—" },
             { label: "Bio Status", value: info?.bio ? "Active" : "Missing" },
           ].map(({ label, value }) => (
-            <div key={label} className="bg-white/[0.02] rounded-lg border border-white/5 p-4">
-              <dt className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">{label}</dt>
-              <dd className="text-sm font-semibold text-white mt-1.5 truncate">{value}</dd>
+            <div key={label} className="bg-fg/[0.02] rounded-lg border border-fg/5 p-4">
+              <dt className="text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">{label}</dt>
+              <dd className="text-sm font-semibold text-fg mt-1.5 truncate">{value}</dd>
             </div>
           ))}
         </dl>
@@ -376,15 +376,15 @@ export default function AdminDashboard() {
       {/* Projects + Skills */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Featured projects */}
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
-          <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center justify-between mb-6 border-b border-fg/5 pb-4">
+            <h2 className="text-base font-bold text-fg flex items-center gap-2.5">
               <FolderKanban className="w-5 h-5 text-accent" strokeWidth={2} />
               Featured Projects
             </h2>
             <Link
               to="/admin/projects"
-              className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
+              className="text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
             >
               All projects →
             </Link>
@@ -393,55 +393,55 @@ export default function AdminDashboard() {
             {(projects || []).slice(0, 4).map((p) => (
               <li
                 key={p.id}
-                className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors"
+                className="flex items-center gap-3 p-3 rounded-lg bg-fg/[0.02] border border-fg/5 hover:bg-fg/[0.04] transition-colors"
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-white truncate">{p.title}</p>
-                  <p className="text-xs text-gray-500 truncate mt-0.5">
+                  <p className="text-sm font-semibold text-fg truncate">{p.title}</p>
+                  <p className="text-xs text-fg-subtle truncate mt-0.5">
                     {p.technologies || "No stack listed"}
                   </p>
                 </div>
               </li>
             ))}
             {(!projects || projects.length === 0) && (
-              <p className="text-sm text-gray-500">No projects yet.</p>
+              <p className="text-sm text-fg-subtle">No projects yet.</p>
             )}
           </ul>
         </div>
 
         {/* Skills */}
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 p-6 md:p-8 shadow-premium-sm">
-          <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 p-6 md:p-8 shadow-premium-sm">
+          <div className="flex items-center justify-between mb-6 border-b border-fg/5 pb-4">
+            <h2 className="text-base font-bold text-fg flex items-center gap-2.5">
               <Wrench className="w-5 h-5 text-accent" strokeWidth={2} />
               Technical Arsenal
             </h2>
             <Link
               to="/admin/skills"
-              className="text-xs font-semibold text-accent hover:text-accent-dim transition-colors"
+              className="text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
             >
               All skills →
             </Link>
           </div>
           <ul className="space-y-3">
             {(skills || []).slice(0, 5).map((s) => (
-              <li key={s.id} className="p-3 rounded-lg bg-white/[0.02] border border-white/5">
+              <li key={s.id} className="p-3 rounded-lg bg-fg/[0.02] border border-fg/5">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/5 p-1.5 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-fg/5 border border-fg/5 p-1.5 flex items-center justify-center shrink-0">
                     {s.logo ? (
                       <img src={s.logo} alt="" className="w-full h-full object-contain opacity-70" />
                     ) : (
-                      <span className="text-xs font-bold text-gray-400">{s.name?.charAt(0)}</span>
+                      <span className="text-xs font-bold text-fg-muted">{s.name?.charAt(0)}</span>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">{s.name}</p>
-                    <p className="text-[10px] text-gray-500 capitalize">{s.category || "General"}</p>
+                    <p className="text-sm font-semibold text-fg truncate">{s.name}</p>
+                    <p className="text-[10px] text-fg-subtle capitalize">{s.category || "General"}</p>
                   </div>
                   <span className="text-xs font-semibold text-accent">{s.proficiency}%</span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-fg/5 overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-accent to-accent/60 transition-all duration-500"
                     style={{ width: `${s.proficiency}%` }}
@@ -450,7 +450,7 @@ export default function AdminDashboard() {
               </li>
             ))}
             {(!skills || skills.length === 0) && (
-              <p className="text-sm text-gray-500">No skills added yet.</p>
+              <p className="text-sm text-fg-subtle">No skills added yet.</p>
             )}
           </ul>
         </div>

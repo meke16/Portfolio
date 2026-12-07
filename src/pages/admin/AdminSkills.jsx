@@ -110,16 +110,16 @@ export default function AdminSkills() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-10 pb-10">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-fg/10 pb-6">
         <div>
-          <h1 className="text-3xl font-bold text-white">Skills Arsenal</h1>
-          <p className="text-gray-500 text-sm mt-1">Technical capability indexing</p>
+          <h1 className="text-3xl font-bold text-fg">Skills Arsenal</h1>
+          <p className="text-fg-subtle text-sm mt-1">Technical capability indexing</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
           disabled={!db}
-          className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent disabled:opacity-50"
+          className="inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-accent text-on-accent text-sm font-semibold hover:bg-accent-hover transition-all shadow-premium-accent disabled:opacity-50"
         >
           <Plus className="w-4 h-4" strokeWidth={2} />
           Register new skill
@@ -127,9 +127,9 @@ export default function AdminSkills() {
       </div>
 
       {skills.length === 0 ? (
-        <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/5 py-20 text-center shadow-premium-sm">
-          <p className="text-gray-500 text-sm">No assets indexed.</p>
-          <p className="text-xs text-gray-600 mt-2">Initialize your professional stack.</p>
+        <div className="rounded-xl bg-fg/[0.03] backdrop-blur-sm border border-fg/5 py-20 text-center shadow-premium-sm">
+          <p className="text-fg-subtle text-sm">No assets indexed.</p>
+          <p className="text-xs text-fg-faint mt-2">Initialize your professional stack.</p>
         </div>
       ) : (
         <div className="space-y-12">
@@ -138,7 +138,7 @@ export default function AdminSkills() {
             if (!categories.length) return null;
             return (
               <div key={section.key} className="space-y-8">
-                <h2 className="text-2xl font-bold text-white border-l-4 border-accent pl-4">
+                <h2 className="text-2xl font-bold text-fg border-l-4 border-accent pl-4">
                   {section.title}
                 </h2>
                 {categories.map((cat) => {
@@ -146,16 +146,16 @@ export default function AdminSkills() {
                   if (!list.length) return null;
                   return (
                     <div key={`${section.key}-${cat}`} className="space-y-4">
-                      <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">{cat}</h3>
+                      <h3 className="text-xs font-medium text-fg-muted uppercase tracking-wider">{cat}</h3>
                       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {list.map((skill) => (
                           <div
                             key={skill.id}
-                            className="group rounded-lg bg-white/[0.02] border border-white/5 p-5 flex gap-4 shadow-premium-sm transition-all"
+                            className="group rounded-lg bg-fg/[0.02] border border-fg/5 p-5 flex gap-4 shadow-premium-sm transition-all"
                           >
                             <div className="shrink-0">
                               {skill.logo ? (
-                                <div className="w-12 h-12 rounded-lg border border-white/10 bg-white/[0.02] p-2">
+                                <div className="w-12 h-12 rounded-lg border border-fg/10 bg-fg/[0.02] p-2">
                                   <img
                                     src={skill.logo}
                                     alt=""
@@ -163,19 +163,19 @@ export default function AdminSkills() {
                                   />
                                 </div>
                               ) : (
-                                <div className="w-12 h-12 rounded-lg border border-white/10 bg-black flex items-center justify-center text-lg font-bold text-white">
+                                <div className="w-12 h-12 rounded-lg border border-fg/10 bg-canvas flex items-center justify-center text-lg font-bold text-fg">
                                   {skill.name?.charAt(0)}
                                 </div>
                               )}
                             </div>
                             <div className="flex-1 min-w-0 space-y-3">
                               <div className="flex items-start justify-between gap-2">
-                                <h4 className="font-semibold text-sm text-white truncate">{skill.name}</h4>
+                                <h4 className="font-semibold text-sm text-fg truncate">{skill.name}</h4>
                                 <div className="flex gap-1 shrink-0">
                                   <button
                                     type="button"
                                     onClick={() => openEdit(skill)}
-                                    className="p-1.5 rounded border border-white/10 text-gray-300 hover:bg-white/5 transition-all"
+                                    className="p-1.5 rounded border border-fg/10 text-fg-soft hover:bg-fg/5 transition-all"
                                   >
                                     <Pencil className="w-3.5 h-3.5" strokeWidth={1.5} />
                                   </button>
@@ -189,11 +189,11 @@ export default function AdminSkills() {
                                 </div>
                               </div>
                               <div className="space-y-1.5">
-                                <div className="flex justify-between text-xs text-gray-500">
+                                <div className="flex justify-between text-xs text-fg-subtle">
                                   <span>Efficiency</span>
                                   <span className="text-accent">{skill.proficiency}%</span>
                                 </div>
-                                <div className="h-2 rounded-full bg-white/5 overflow-hidden">
+                                <div className="h-2 rounded-full bg-fg/5 overflow-hidden">
                                   <div
                                     className="h-full rounded-full bg-accent transition-all duration-1000"
                                     style={{ width: `${skill.proficiency}%` }}
@@ -214,23 +214,23 @@ export default function AdminSkills() {
       )}
 
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-[2px]">
-          <div className="w-full max-w-md rounded-xl bg-gray-900 border border-white/10 shadow-premium-lg overflow-y-auto max-h-[90vh]">
-            <div className="flex items-center justify-between p-6 border-b border-white/10 sticky top-0 z-10 bg-gray-900">
-              <h2 className="text-xl font-bold text-white">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-scrim/80 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-xl bg-surface border border-fg/10 shadow-premium-lg overflow-y-auto max-h-[90vh]">
+            <div className="flex items-center justify-between p-6 border-b border-fg/10 sticky top-0 z-10 bg-surface">
+              <h2 className="text-xl font-bold text-fg">
                 {editing ? "Modify Skill" : "Define Skill"}
               </h2>
               <button
                 type="button"
                 onClick={close}
-                className="p-2 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition-all"
+                className="p-2 rounded-lg border border-fg/10 text-fg-soft hover:bg-fg/5 transition-all"
               >
                 <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-medium text-gray-400">Archetype</label>
+                <label className="text-xs font-medium text-fg-muted">Archetype</label>
                 <select
                   value={form.skillType}
                   onChange={(e) => {
@@ -241,14 +241,14 @@ export default function AdminSkills() {
                       category: "",
                     });
                   }}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                  className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 >
                   <option value="hard">TECHNICAL ASSET</option>
                   <option value="soft">COGNITIVE ASSET</option>
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-medium text-gray-400">Classification</label>
+                <label className="text-xs font-medium text-fg-muted">Classification</label>
                 <select
                   value={categorySelectValue}
                   onChange={(e) => {
@@ -261,7 +261,7 @@ export default function AdminSkills() {
                     setCategoryMode("existing");
                     setForm({ ...form, category: value });
                   }}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                  className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 >
                   <option value="">SELECT INDEX</option>
                   {typeCategories.map((category) => (
@@ -272,36 +272,36 @@ export default function AdminSkills() {
               </div>
               {categoryMode === "new" && (
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-gray-400">New Index Identity</label>
+                  <label className="text-xs font-medium text-fg-muted">New Index Identity</label>
                   <input
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
                     placeholder="e.g. INFRASTRUCTURE"
-                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                    className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                   />
                 </div>
               )}
               <div className="space-y-2">
-                <label className="text-xs font-medium text-gray-400">Skill Identity *</label>
+                <label className="text-xs font-medium text-fg-muted">Skill Identity *</label>
                 <input
                   required
                   placeholder="e.g. REACT.JS"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                  className="w-full px-4 py-3 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm placeholder:text-fg-faint focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
                 />
               </div>
-              <div className="rounded-lg bg-white/[0.02] border border-white/5 p-6">
+              <div className="rounded-lg bg-fg/[0.02] border border-fg/5 p-6">
                 <ImageUploadField
                   folder="skills"
                   value={form.logo}
                   onChange={(url) => setForm({ ...form, logo: url })}
                 />
-                <p className="text-xs text-gray-500 mt-4">Input stream requirement: SVG/PNG.</p>
+                <p className="text-xs text-fg-subtle mt-4">Input stream requirement: SVG/PNG.</p>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-medium text-gray-400">
+                  <label className="text-xs font-medium text-fg-muted">
                     Efficiency rating
                   </label>
                   <span className="text-xs font-semibold text-accent bg-accent/5 px-2 py-1 rounded border border-accent/10">{form.proficiency}%</span>
@@ -315,20 +315,20 @@ export default function AdminSkills() {
                   onChange={(e) =>
                     setForm({ ...form, proficiency: Number(e.target.value) })
                   }
-                  className="w-full h-2 rounded-full bg-white/5 appearance-none cursor-pointer accent-accent"
+                  className="w-full h-2 rounded-full bg-fg/5 appearance-none cursor-pointer accent-accent"
                 />
               </div>
-              <div className="flex justify-end gap-4 pt-6 border-t border-white/10">
+              <div className="flex justify-end gap-4 pt-6 border-t border-fg/10">
                 <button
                   type="button"
                   onClick={close}
-                  className="px-4 py-2 rounded-lg border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/5 transition-all"
+                  className="px-4 py-2 rounded-lg border border-fg/10 text-sm font-medium text-fg-soft hover:bg-fg/5 transition-all"
                 >
                   Terminate
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all shadow-premium-accent"
+                  className="px-6 py-3 rounded-lg bg-accent text-on-accent text-sm font-semibold hover:bg-accent-hover transition-all shadow-premium-accent"
                 >
                   {editing ? "Update Ledger" : "Commit Entry"}
                 </button>
@@ -339,15 +339,15 @@ export default function AdminSkills() {
       )}
 
       {deleteId != null && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-[2px]">
-          <div className="w-full max-w-md rounded-xl bg-gray-900 border border-white/10 p-6 shadow-premium-lg">
-            <h3 className="text-xl font-bold text-white">Purge Skill?</h3>
-            <p className="text-sm text-gray-400 mt-4">Warning: Irreversible deletion of professional asset.</p>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-scrim/90 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-xl bg-surface border border-fg/10 p-6 shadow-premium-lg">
+            <h3 className="text-xl font-bold text-fg">Purge Skill?</h3>
+            <p className="text-sm text-fg-muted mt-4">Warning: Irreversible deletion of professional asset.</p>
             <div className="flex justify-end gap-4 mt-10">
               <button
                 type="button"
                 onClick={() => setDeleteId(null)}
-                className="px-4 py-2 rounded-lg border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/5 transition-all"
+                className="px-4 py-2 rounded-lg border border-fg/10 text-sm font-medium text-fg-soft hover:bg-fg/5 transition-all"
               >
                 Abort
               </button>

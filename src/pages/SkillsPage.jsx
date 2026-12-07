@@ -2,9 +2,9 @@ import React from "react";
 import { useFirestorePortfolio } from "../context/FirestorePortfolioContext";
 import { SkillsSection } from "../components/SkillsSection";
 
-function SkillsPage() {
+function SkillsPage(props) {
   const { skills } = useFirestorePortfolio();
-  return <SkillsSection skills={skills} />;
+  return <SkillsSection skills={skills} {...props} />;
 }
 
 export { SkillsPage };

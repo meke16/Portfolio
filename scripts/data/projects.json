@@ -1,0 +1,38 @@
+[
+  {
+    "id": "project-sv-dstv-match-tickets",
+    "title": "SV DSTV: Live Match Ticketing for Sport Village",
+    "year": "2026",
+    "order": 10,
+    "featured": true,
+    "url": "https://dstv.husportsvillage.com",
+    "github_url": "",
+    "technologies": "Laravel, Inertia.js, React, Tailwind CSS, PWA",
+    "image": ["/projects/sv-dstv-1.jpg", "/projects/sv-dstv-2.jpg"],
+    "description": "SV DSTV is the ticketing system for live match screenings at Sport Village, Haramaya University. Fans browse upcoming fixtures, book a seat and get a one-time QR pass, and stewards scan it at the gate.\n\nBuilt with a teammate; I led most of the development.\n\n## For fans\n- Live fixture marketplace with instant search and filters by date, league and status.\n- Dates shown in both the Gregorian and Ethiopian calendars, with kick-off times converted to Ethiopian local hours.\n- Book a seat, pay with a local payment method and upload proof, then track the booking with a reference.\n- One-time QR ticket passes, and an installable app (PWA).\n\n## For staff\n- Payment approval desk to review payment proof and approve or reject bookings, with automatic refresh.\n- Gate scanner for stewards that accepts each QR pass only once.\n- Fixtures imported from a football data API, with club sync, seat capacity, sold-out and visibility toggles, and automatic archiving of past matches.\n- Income ledger and expenses, steward accounts, and an audit log of admin and staff actions.\n- Session management, including signing out other devices."
+  },
+  {
+    "id": "project-sports-village-gym",
+    "title": "Sports Village Gym: Member Portal and Gym Management",
+    "year": "2026",
+    "order": 11,
+    "featured": true,
+    "url": "https://gym.husportsvillage.com",
+    "github_url": "",
+    "technologies": "Laravel, React, TypeScript, Tailwind CSS, Sanctum, Chapa, Recharts, PWA",
+    "image": ["/projects/sv-gym-1.jpg", "/projects/sv-gym-2.jpg"],
+    "description": "The membership and operations system for the gym at Sport Village, Haramaya University: a public website and member portal, plus an admin dashboard for running the gym day to day.\n\nBuilt by a team of three; I worked across the Laravel API and the React admin and member apps.\n\n## For members\n- Sign up online and pay through Chapa, Ethiopia's payment gateway; the membership activates once payment is confirmed.\n- Member portal, installable as an app, with membership status, a QR pass for check-in, payment history and progress tracking.\n- Day passes for guests.\n\n## For the gym team\n- Dashboard with attendance, income and membership stats and charts.\n- Quick check-in and attendance records.\n- Members, pending registrations, equipment and maintenance logs, expenses and income.\n- Notifications, audit logs and device sign-in management.\n- Reports exported to Excel and PDF."
+  },
+  {
+    "id": "project-fala-pharmacy-management",
+    "title": "Fala Pharmacy Management: Hospital Pharmacy System",
+    "year": "2026",
+    "order": 12,
+    "featured": true,
+    "url": "https://falapms.mekashatechnologies.com",
+    "github_url": "",
+    "technologies": "Laravel, Inertia.js, React, TypeScript, PostgreSQL, shadcn/ui, Tailwind CSS",
+    "image": ["/projects/fala-pharmacy-1.jpg"],
+    "description": "Fala is a pharmacy management system for a government hospital in Ethiopia, built around the APTS (Auditable Pharmaceutical Transactions and Services) workflow: every dose evaluated, paid for or covered, and traced to its batch. I designed and built it on my own.\n\n## Prescription workflow\n- Dispensers register the paper prescription, and a pharmacist evaluates each line against a checklist: approve, modify, reject or mark unavailable.\n- The system prices it, with program drugs and free-service patients at no cost. Cash patients pay at the cashier, while community health insurance (CBHI), credit and free patients skip payment.\n- Dispensing picks batches first-expiry-first-out (FEFO), records patient counseling, and prints the slip and labels. Partial dispensing and returns are supported.\n\n## Stock you can trust\n- Store-to-unit requisitions: the store approves quantities, a runner picks and delivers, and the receiving unit confirms.\n- Goods receiving with batch, expiry and cost.\n- Damage, loss, expiry write-offs and physical counts only apply after a different user approves them.\n- A single service owns every stock change, with row locks, FEFO, expired stock never picked, and a ledger entry (the bin card) for every movement. A database check stops stock from ever going negative.\n- Role-based access and a full audit log."
+  }
+]

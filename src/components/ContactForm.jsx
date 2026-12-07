@@ -1,31 +1,29 @@
 import React, { useState } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { db } from "../firebase";
+import Section from "./Section";
 
 const genId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
-function ContactForm({ info }) {
-  const firestoreReady = Boolean(db);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+const asList = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => String(x).trim()).filter(Boolean);
 
+const FIELD =
+  "w-full rounded-control border-2 border-line bg-surface-2 px-3.5 py-2.5 text-fg outline-none transition-all placeholder:text-fg-faint focus:border-accent";
+const LABEL = "mb-1.5 block font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-subtle";
+
+function ContactForm({ info, id = "contact", index, label = "Contact" }) {
+  const firestoreReady = Boolean(db);
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState({ message: "", type: "" });
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!firestoreReady) {
-      setStatus({
-        message: "Contact form needs Firebase (configure .env).",
-        type: "error",
-      });
+      setStatus({ message: "Contact form needs Firebase (configure .env).", type: "error" });
       return;
     }
     setIsLoading(true);
@@ -43,7 +41,7 @@ function ContactForm({ info }) {
       });
 
       // Show success immediately — email sends in background
-      setStatus({ message: "Message sent successfully!", type: "success" });
+      setStatus({ message: "Message sent — I'll get back to you soon.", type: "success" });
       setFormData({ name: "", email: "", subject: "", message: "" });
 
       fetch("/api/send-email", {
@@ -57,225 +55,118 @@ function ContactForm({ info }) {
       setIsLoading(false);
     }
 
-    setTimeout(() => setStatus({ message: "", type: "" }), 4000);
+    setTimeout(() => setStatus({ message: "", type: "" }), 5000);
   };
 
-  const badgeColor = {
-    success: "bg-[#ff4500]/15 border border-[#ff4500]/30 text-[#ff6a33]",
-    error: "bg-red-500/15 border border-red-400/30 text-red-300",
-    info: "bg-blue-500/15 border border-blue-400/30 text-blue-300",
+  const statusStyle = {
+    success: "border-accent/40 bg-accent/10 text-accent",
+    error: "border-red-400/40 bg-red-500/10 text-red-400",
+    info: "border-line bg-fg/5 text-fg-muted",
   };
+
+  const emails = asList(info?.email);
+  const phones = asList(info?.phones);
+  const locations = asList(info?.locations);
+  const channels = [
+    ...emails.map((v) => ({ icon: Mail, label: "Email", value: v, href: `mailto:${v}` })),
+    ...phones.map((v) => ({ icon: Phone, label: "Phone", value: v, href: `tel:${v.replace(/\s+/g, "")}` })),
+    ...locations.map((v) => ({ icon: MapPin, label: "Location", value: v })),
+  ];
 
   return (
-    <section id="contact" className="min-h-screen flex flex-col pt-16 pb-0 relative bg-[#0a0a0a] overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.025]"
-        style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#ff4500]/8 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-        <div className="mb-10 max-w-3xl">
-          <p className="text-xs font-mono tracking-[0.2em] text-[#ff4500] uppercase mb-2">Get in touch</p>
-          <h2 className="text-3xl md:text-4xl font-black text-white">
-            Let&apos;s Stay in Touch
-          </h2>
-          <div className="mt-3 w-10 h-0.5 bg-[#ff4500]" />
-          <p className="mt-4 text-[#999] text-base max-w-2xl">
-            Interested in collaborating or have a question? Drop your message below and I&apos;ll respond shortly.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <span className="px-3 py-1 rounded-full border border-white/[0.08] bg-white/[0.03] text-xs font-mono text-[#a8a8a8]">
-              Fast response
-            </span>
-            <span className="px-3 py-1 rounded-full border border-[#ff4500]/20 bg-[#ff4500]/10 text-xs font-mono text-[#ff9a72]">
-              Serious inquiries preferred
-            </span>
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-12 gap-5 xl:gap-6 items-start justify-center">
-          <div className="lg:col-span-5 rounded-2xl border border-white/[0.07] bg-[#111] p-5 space-y-6 shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
-            <div className="space-y-3">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <span className="w-5 h-0.5 bg-[#ff4500]" />
-                Contact Details
-              </h3>
-              <p className="text-[#888] text-sm leading-relaxed">
-                Feel free to use the form or reach out through any alternatives below.
-              </p>
-            </div>
-
-            <div className="rounded-lg border border-[#ff4500]/25 bg-[#ff4500]/10 px-3 py-2.5">
-              <p className="text-sm text-[#ff6a33] font-medium">Typical response time</p>
-              <p className="text-xs text-[#ff8c66]/80 mt-0.5">Within 24 hours for serious inquiries.</p>
-            </div>
-
-            <div className="space-y-4">
-              {info?.email && (
-                <div className="flex items-start gap-4 p-4 rounded-lg bg-[#0a0a0a] border border-white/[0.07]">
-                  <div className="w-10 h-10 rounded-md bg-[#ff4500]/10 flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-[#ff4500]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#555] font-mono uppercase tracking-wider mb-1">Email</p>
-                    <p className="text-white font-semibold break-all">
-                      {Array.isArray(info.email) ? info.email.join(", ") : info.email}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {info?.phones && (
-                <div className="flex items-start gap-4 p-4 rounded-lg bg-[#0a0a0a] border border-white/[0.07]">
-                  <div className="w-10 h-10 rounded-md bg-[#ff4500]/10 flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-[#ff4500]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#555] font-mono uppercase tracking-wider mb-1">Phone</p>
-                    {Array.isArray(info.phones) ? (
-                      <div className="space-y-1">
-                        {info.phones.map((p, i) => (
-                          <p key={i} className="text-white font-semibold">
-                            {p}
-                          </p>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-white font-semibold">{info.phones}</p>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {info?.locations && (
-                <div className="flex items-start gap-4 p-4 rounded-lg bg-[#0a0a0a] border border-white/[0.07]">
-                  <div className="w-10 h-10 rounded-md bg-[#ff4500]/10 flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-[#ff4500]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#555] font-mono uppercase tracking-wider mb-1">Location</p>
-                    {Array.isArray(info.locations) ? (
-                      info.locations.map((loc, i) => (
-                        <p key={i} className="text-white font-semibold">
-                          {loc}
-                        </p>
-                      ))
-                    ) : (
-                      <p className="text-white font-semibold">{info.locations}</p>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 p-5 rounded-2xl border border-white/[0.07] bg-[#111] shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
-            <form className="space-y-5" onSubmit={handleSubmit}>
-              <div className="space-y-1">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-0.5 bg-[#ff4500]" />
-                  Send a message
-                </h3>
-                <p className="text-xs text-[#555] font-mono">Please include context, timeline, and goals for faster help.</p>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-mono uppercase tracking-wider text-[#555] mb-1.5 block">Name *</label>
-                  <input
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3.5 py-2.5 rounded-lg text-white bg-[#0a0a0a] border border-white/[0.07] focus:ring-2 focus:ring-[#ff4500] focus:border-[#ff4500] outline-none transition-all placeholder:text-[#444]"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-mono uppercase tracking-wider text-[#555] mb-1.5 block">Email *</label>
-                  <input
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3.5 py-2.5 text-white rounded-lg bg-[#0a0a0a] border border-white/[0.07] focus:ring-2 focus:ring-[#ff4500] focus:border-[#ff4500] outline-none transition-all placeholder:text-[#444]"
-                    placeholder="you@example.com"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-mono uppercase tracking-wider text-[#555] mb-1.5 block">Subject *</label>
-                <input
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full mt-1 px-3.5 py-2.5 text-white rounded-lg bg-[#0a0a0a] border border-white/[0.07] focus:ring-2 focus:ring-[#ff4500] focus:border-[#ff4500] outline-none transition-all placeholder:text-[#444]"
-                  placeholder="Project inquiry, collaboration..."
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-mono uppercase tracking-wider text-[#555] mb-1.5 block">Message *</label>
-                <textarea
-                  name="message"
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  className="w-full mt-1 px-3.5 py-2.5 text-white rounded-lg bg-[#0a0a0a] border border-white/[0.07] focus:ring-2 focus:ring-[#ff4500] focus:border-[#ff4500] outline-none transition-all resize-none placeholder:text-[#444]"
-                  placeholder="Tell me about your idea..."
-                />
-              </div>
-
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full py-3 rounded-md font-semibold text-white bg-[#ff4500] hover:bg-[#cc3700] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_10px_25px_rgba(255,69,0,0.18)]"
-                >
-                {isLoading ? (
+    <Section
+      id={id}
+      index={index}
+      label={label}
+      title="Let's work together"
+      intro="Have a project, a role, or just a question? Send a message — include some context, a timeline, and your goals and I'll reply within 24 hours."
+    >
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        {channels.length > 0 && (
+          <div className="space-y-6 lg:col-span-5">
+            <ul className="neo-outline divide-y divide-line">
+              {channels.map(({ icon: Icon, label: name, value, href }) => {
+                const body = (
                   <>
-                    <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    Sending...
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-accent/10 text-accent">
+                      <Icon className="h-[18px] w-[18px]" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-subtle">{name}</span>
+                      <span className="block font-medium text-fg [overflow-wrap:anywhere] max-sm:text-sm">{value}</span>
+                    </span>
                   </>
-                ) : (
-                  <span>Send Message</span>
-                )}
-              </button>
-
-              {status.message && (
-                <div className={`mt-4 px-4 py-3 rounded-lg text-sm font-medium ${badgeColor[status.type]}`}>
-                  {status.message}
-                </div>
-              )}
-            </form>
+                );
+                return (
+                  <li key={`${name}-${value}`}>
+                    {href ? (
+                      <a href={href} className="flex items-center gap-4 p-4 transition-colors hover:bg-fg/[0.04]">
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-4 p-4">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-subtle">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden="true" />
+              Usually replies within 24 hours
+            </p>
           </div>
-        </div>
-        </div>
-      <div className="flex-1"></div>
-      <div className="text-center pb-0">
-        <span style={{
-          fontFamily: "'Georgia', 'Times New Roman', serif",
-          fontSize: "clamp(2.8rem, 10vw, 6rem)",
-          fontWeight: "800",
-          color: "#ff2d20",
-          letterSpacing: "0.15em",
-          lineHeight: 1,
-        }}>
-          Cherinet
-        </span>
+        )}
+
+        <form
+          onSubmit={handleSubmit}
+          className={`contact-panel neo-card space-y-5 p-6 sm:p-8 ${channels.length ? "lg:col-span-7" : "lg:col-span-12"}`}
+        >
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="contact-name" className={LABEL}>Name *</label>
+              <input id="contact-name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required className={FIELD} placeholder="Your name" />
+            </div>
+            <div>
+              <label htmlFor="contact-email" className={LABEL}>Email *</label>
+              <input id="contact-email" name="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} required className={FIELD} placeholder="you@example.com" />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="contact-subject" className={LABEL}>Subject *</label>
+            <input id="contact-subject" name="subject" value={formData.subject} onChange={handleChange} required className={FIELD} placeholder="Project inquiry, collaboration…" />
+          </div>
+          <div>
+            <label htmlFor="contact-message" className={LABEL}>Message *</label>
+            <textarea id="contact-message" name="message" rows={6} value={formData.message} onChange={handleChange} required className={`${FIELD} resize-none`} placeholder="Tell me about your idea…" />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="neo-btn flex w-full items-center justify-center gap-2 py-3 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isLoading ? (
+              <>
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-on-accent border-t-transparent" aria-hidden="true" />
+                Sending…
+              </>
+            ) : (
+              <>
+                Send message
+                <Send className="h-4 w-4" />
+              </>
+            )}
+          </button>
+
+          <div aria-live="polite">
+            {status.message && (
+              <p className={`border px-4 py-3 text-sm font-medium ${statusStyle[status.type]}`}>{status.message}</p>
+            )}
+          </div>
+        </form>
       </div>
-      </div>
-    </section>
-    );
+    </Section>
+  );
 }
 
 export { ContactForm };

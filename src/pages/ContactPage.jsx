@@ -2,11 +2,11 @@ import React from "react";
 import { useFirestorePortfolio } from "../context/FirestorePortfolioContext";
 import { ContactForm } from "../components/ContactForm";
 
-function ContactPage() {
+function ContactPage(props) {
   const { info } = useFirestorePortfolio();
   return (
     <>
-      <ContactForm info={info} />
+      <ContactForm info={info} {...props} />
     </>
   );
 }

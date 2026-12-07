@@ -1,4 +1,11 @@
-// frontend/tailwind.config.js
+// tailwind.config.js
+
+// Theme-aware color backed by an "R G B" CSS variable from src/App.css,
+// so opacity modifiers (bg-accent/10) keep working.
+const token = (name) => `rgb(var(${name}) / <alpha-value>)`;
+
+// Neutral shadow that softens automatically in light mode (--shadow-k).
+const shade = (alpha) => `rgb(var(--c-shadow) / calc(${alpha} * var(--shadow-k)))`;
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -10,20 +17,43 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       colors: {
-        accent: {
-          DEFAULT: '#ff4500',
-          dim: '#cc3700',
-          glow: 'rgba(255, 69, 0, 0.4)',
-        },
+        canvas: token('--c-canvas'),
         surface: {
-          DEFAULT: '#111111',
-          2: '#1a1a1a',
-          3: '#222222',
+          DEFAULT: token('--c-surface'),
+          2: token('--c-surface-2'),
+          3: token('--c-surface-3'),
         },
+        fg: {
+          DEFAULT: token('--c-fg'),
+          soft: token('--c-fg-soft'),
+          muted: token('--c-fg-muted'),
+          subtle: token('--c-fg-subtle'),
+          faint: token('--c-fg-faint'),
+        },
+        accent: {
+          DEFAULT: token('--c-accent'),
+          hover: token('--c-accent-hover'),
+          soft: token('--c-accent-soft'),
+        },
+        'on-accent': token('--c-on-accent'),
+        // Hairline at the theme's default strength (no opacity modifier).
+        line: 'rgb(var(--c-line) / var(--line-alpha))',
+        // Stays dark in both themes: modal backdrops, overlays on images.
+        scrim: token('--c-scrim'),
+      },
+      borderRadius: {
+        card: 'var(--radius-card)',
+        control: 'var(--radius-control)',
+      },
+      // Extra steps used by section glows (bg-accent/6, /8) and the nav indicator (/12).
+      opacity: {
+        6: '0.06',
+        8: '0.08',
+        12: '0.12',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -60,26 +90,22 @@ export default {
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
         glowPulse: {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(255, 69, 0, 0.3)' },
-          '50%': { boxShadow: '0 0 40px rgba(255, 69, 0, 0.5)' },
+          '0%, 100%': { boxShadow: '0 0 20px rgb(var(--c-accent) / 0.3)' },
+          '50%': { boxShadow: '0 0 40px rgb(var(--c-accent) / 0.5)' },
         },
       },
       boxShadow: {
-        'glass': '0 8px 32px rgba(0, 0, 0, 0.3)',
-        'glow': '0 0 30px rgba(255, 69, 0, 0.3)',
-        'glow-lg': '0 0 60px rgba(255, 69, 0, 0.4)',
-        'premium-sm': '0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3)',
-        'premium': '0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2)',
-        'premium-lg': '0 10px 40px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.2)',
-        'premium-accent': '0 4px 20px rgba(255, 69, 0, 0.25)',
-        'brutalist-sm': '2px 2px 0px 0px rgba(0, 0, 0, 1)',
-        'brutalist': '4px 4px 0px 0px rgba(0, 0, 0, 1)',
-        'brutalist-lg': '8px 8px 0px 0px rgba(0, 0, 0, 1)',
-        'brutalist-white-sm': '2px 2px 0px 0px rgba(255, 255, 255, 1)',
-        'brutalist-white': '4px 4px 0px 0px rgba(255, 255, 255, 1)',
-        'brutalist-white-lg': '8px 8px 0px 0px rgba(255, 255, 255, 1)',
-        'brutalist-accent': '4px 4px 0px 0px #ff4500',
-        'brutalist-accent-lg': '8px 8px 0px 0px #ff4500',
+        'glass': `0 8px 32px ${shade(0.3)}`,
+        'glow': '0 0 30px rgb(var(--c-accent) / 0.3)',
+        'glow-lg': '0 0 60px rgb(var(--c-accent) / 0.4)',
+        'premium-sm': `0 1px 3px ${shade(0.5)}, 0 1px 2px ${shade(0.3)}`,
+        'premium': `0 4px 12px ${shade(0.4)}, 0 2px 4px ${shade(0.2)}`,
+        'premium-lg': `0 10px 40px ${shade(0.5)}, 0 4px 12px ${shade(0.2)}`,
+        'premium-accent': '0 4px 20px rgb(var(--c-accent) / 0.25)',
+        // Neo-brutalist hard shadows (color follows the theme)
+        'offset-sm': '3px 3px 0 rgb(var(--c-offset))',
+        'offset': '5px 5px 0 rgb(var(--c-offset))',
+        'offset-btn': '4px 4px 0 rgb(var(--c-offset-btn))',
       },
       backdropBlur: {
         xs: '2px',

@@ -45,7 +45,7 @@ export default function UploadToCpanelButton({
         type="button"
         onClick={openPicker}
         disabled={uploading}
-        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accent-dim transition-all disabled:opacity-50 shadow-premium-accent ${className}`}
+        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-on-accent text-xs font-semibold hover:bg-accent-hover transition-all disabled:opacity-50 shadow-premium-accent ${className}`}
       >
         {uploading ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} /> : <Upload className="w-4 h-4" strokeWidth={2} />}
         {uploading ? "Uploading..." : label}

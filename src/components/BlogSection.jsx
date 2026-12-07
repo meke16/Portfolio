@@ -1,89 +1,185 @@
-import React from "react";
-import { ExternalLink, BookOpen } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import Section from "./Section";
+import RichText from "./RichText";
+import { excerpt } from "../lib/content";
+import { useFirestorePortfolio } from "../context/FirestorePortfolioContext";
 
-function BlogSection({ blogs }) {
-  if (!blogs?.length)
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0a0a0a] gap-4">
-        <BookOpen className="w-12 h-12 text-[#333]" />
-        <p className="text-[#555] font-mono">No blog posts yet.</p>
+function formatDate(value, long = false) {
+  const d = value ? new Date(value) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en", long ? { day: "numeric", month: "long", year: "numeric" } : { month: "short", year: "numeric" });
+}
+
+/** Full-screen reader for posts written on the site (no external link). */
+function PostReader({ post, author, onClose }) {
+  const closeRef = useRef(null);
+
+  // Once per opening: focus the close button, lock page scroll, restore both on close.
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    closeRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const meta = [post.category, formatDate(post.publishedAt, true), post.readTime].filter(Boolean);
+
+  return createPortal(
+    <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="post-reader-title"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18 }}
+      className="fixed inset-0 z-[100] flex flex-col bg-canvas text-fg"
+    >
+      <div className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-line px-4 sm:px-6">
+        <button
+          type="button"
+          onClick={onClose}
+          className="inline-flex items-center gap-2 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          All posts
+        </button>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close post"
+          className="neo-outline flex h-9 w-9 items-center justify-center text-fg-muted transition-colors hover:text-fg"
+        >
+          <X className="h-4 w-4" />
+        </button>
       </div>
-    );
+
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <article className="mx-auto w-full max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
+          {meta.length > 0 && (
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-accent">{meta.join(" · ")}</p>
+          )}
+          <h2 id="post-reader-title" className="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl">
+            {post.title}
+          </h2>
+          {post.excerpt && <p className="mt-5 text-lg leading-relaxed text-fg-soft">{post.excerpt}</p>}
+          {post.coverImage && (
+            <img src={post.coverImage} alt="" className="mt-8 w-full border border-line object-cover" />
+          )}
+          <div className="mt-10 border-t border-line pt-10">
+            <RichText text={post.content} className="text-base [&_p]:leading-[1.8]" />
+          </div>
+          <p className="mt-12 border-t border-line pt-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-fg-subtle">
+            Written by {author}
+          </p>
+        </article>
+      </div>
+    </motion.div>,
+    document.body
+  );
+}
+
+function BlogSection({ blogs, id = "blog", index, label = "Blog" }) {
+  const { info } = useFirestorePortfolio();
+  const [openId, setOpenId] = useState(null);
+
+  // Newest first; undated posts last.
+  const posts = useMemo(
+    () =>
+      [...(blogs || [])].sort(
+        (a, b) => (new Date(b.publishedAt).getTime() || 0) - (new Date(a.publishedAt).getTime() || 0)
+      ),
+    [blogs]
+  );
+  const openPost = posts.find((p) => p.id === openId);
 
   return (
-    <section className="min-h-screen py-16 bg-[#0a0a0a] relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.025]"
-        style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#ff4500]/6 rounded-full blur-[120px] pointer-events-none" />
+    <Section
+      id={id}
+      index={index}
+      label={label}
+      title="Writing"
+      intro="Notes, experiments, and explanations — how I think about building and improving software."
+      aside={
+        posts.length > 0 && (
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-fg-subtle">{posts.length} posts</p>
+        )
+      }
+    >
+      {!posts.length ? (
+        <p className="neo-outline p-8 text-center text-fg-subtle">No posts yet.</p>
+      ) : (
+        <ul className="border-t-2 border-line">
+          {posts.map((blog, i) => {
+            const meta = [formatDate(blog.publishedAt), blog.readTime].filter(Boolean);
+            const external = Boolean(blog.externalUrl);
+            const readable = !external && Boolean(blog.content);
+            const Wrapper = external ? "a" : readable ? "button" : "div";
+            const props = external
+              ? { href: blog.externalUrl, target: "_blank", rel: "noopener noreferrer" }
+              : readable
+                ? { type: "button", onClick: () => setOpenId(blog.id) }
+                : {};
+            return (
+              <li key={blog.id || i} className="border-b-2 border-line">
+                <Wrapper
+                  {...props}
+                  className="group grid w-full grid-cols-1 gap-4 py-8 text-left sm:grid-cols-12 sm:items-center sm:gap-8"
+                >
+                  <div className="space-y-1 font-mono text-[0.6875rem] uppercase tracking-[0.18em] sm:col-span-3">
+                    {blog.category && <p className="text-accent">{blog.category}</p>}
+                    {meta.length > 0 && <p className="text-fg-subtle">{meta.join(" · ")}</p>}
+                  </div>
+                  <div className="sm:col-span-7">
+                    <h3 className="font-display text-2xl font-bold leading-tight text-fg transition-colors group-hover:text-accent">
+                      {blog.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed text-fg-muted">
+                      {blog.excerpt || excerpt(blog.content)}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 sm:col-span-2 sm:justify-end">
+                    {blog.coverImage && (
+                      <img
+                        src={blog.coverImage}
+                        alt=""
+                        loading="lazy"
+                        className="aspect-[4/3] w-28 border border-line object-cover sm:hidden lg:block"
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                      />
+                    )}
+                    {external && (
+                      <ArrowUpRight className="h-6 w-6 shrink-0 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    )}
+                    {readable && (
+                      <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
+                        Read
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </span>
+                    )}
+                  </div>
+                </Wrapper>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-5xl mx-auto">
-        <div className="mb-10 max-w-3xl">
-          <p className="text-xs font-mono tracking-[0.2em] text-[#ff4500] uppercase mb-2">Insights & articles</p>
-          <h2 className="text-3xl md:text-4xl font-black text-white">Blog</h2>
-          <div className="mt-3 w-10 h-0.5 bg-[#ff4500]" />
-          <p className="mt-4 text-sm md:text-base text-[#8f8f8f] leading-relaxed max-w-2xl">
-            A small collection of notes, experiments, and explanations. These posts show how I think about building and improving software.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <span className="px-3 py-1 rounded-full border border-white/[0.08] bg-white/[0.03] text-xs font-mono text-[#a8a8a8]">
-              {blogs.length} articles
-            </span>
-            <span className="px-3 py-1 rounded-full border border-[#ff4500]/20 bg-[#ff4500]/10 text-xs font-mono text-[#ff9a72]">
-              Open in new tab
-            </span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
-          {blogs.map((blog, idx) => (
-            <a
-              key={blog.id || idx}
-              href={blog.externalUrl || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-            className="group rounded-xl border border-white/[0.07] bg-[#111] p-6 flex flex-col hover:border-[#ff4500]/30 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(255,69,0,0.10)] transition-all duration-300"
-          >
-              {blog.coverImage && (
-                <div className="h-40 -mx-6 -mt-6 mb-6 overflow-hidden rounded-t-xl">
-                  <img
-                    src={blog.coverImage}
-                    alt={blog.title}
-                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-                    onError={(e) => { e.target.parentElement.style.display = "none"; }}
-                  />
-                </div>
-              )}
-
-              <div className="flex items-center gap-2 mb-3">
-                {blog.category && (
-                  <span className="text-xs px-2.5 py-1 bg-[#ff4500]/10 text-[#ff4500] rounded font-mono">
-                    {blog.category}
-                  </span>
-                )}
-                {blog.readTime && (
-                  <span className="text-xs text-[#555] font-mono">{blog.readTime}</span>
-                )}
-              </div>
-
-              <h3 className="text-white font-bold text-lg mb-3 group-hover:text-[#ff4500] transition-colors duration-200">
-                {blog.title}
-              </h3>
-
-              <p className="text-[#777] text-sm leading-relaxed flex-grow mb-4 line-clamp-3">
-                {blog.excerpt || blog.content?.slice(0, 150)}
-              </p>
-
-              <div className="flex items-center gap-2 text-[#ff4500] text-sm font-medium mt-auto pt-4 border-t border-white/[0.05]">
-                <ExternalLink size={14} />
-                <span>Read more</span>
-              </div>
-            </a>
-          ))}
-        </div>
-        </div>
-      </div>
-    </section>
+      {openPost && <PostReader post={openPost} author={info?.name || "Cherinet Habtamu"} onClose={() => setOpenId(null)} />}
+    </Section>
   );
 }
 
